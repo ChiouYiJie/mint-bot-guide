@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Mint Bot 指令生成器</title>
+  <title>Mint Bot 指令工具</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     body {
@@ -11,7 +11,7 @@
       background: #f2f4f7;
       color: #1f2329;
       padding: 12px;
-      line-height: 1.4;
+      line-height: 1.45;
     }
     .container {
       max-width: 480px;
@@ -23,17 +23,20 @@
       align-items: center;
       margin-bottom: 10px;
       padding: 0 2px;
+      gap: 8px;
     }
     .app-title {
       font-size: 16px;
       font-weight: 700;
       color: #1f2329;
+      white-space: nowrap;
     }
     .lang-switch {
       display: inline-flex;
       background: #e4e7ed;
       border-radius: 6px;
       padding: 2px;
+      flex-shrink: 0;
     }
     .lang-btn {
       border: none;
@@ -50,6 +53,44 @@
       color: #07c160;
       box-shadow: 0 1px 2px rgba(0,0,0,0.1);
     }
+
+    /* 4 分頁導航列 */
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+      background: #e9ecef;
+      padding: 4px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+    .nav-tab {
+      border: none;
+      background: transparent;
+      padding: 8px 4px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #4e5969;
+      cursor: pointer;
+      transition: all 0.15s;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .nav-tab.active {
+      background: #ffffff;
+      color: #07c160;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    }
+
+    .view-section {
+      display: none;
+    }
+    .view-section.active {
+      display: block;
+    }
+
     .card {
       background: #ffffff;
       border-radius: 12px;
@@ -65,24 +106,104 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-    }
-    .bank-group {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
       gap: 8px;
     }
-    .bank-item {
+
+    /* 目錄卡片 */
+    .menu-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .menu-item {
+      width: 100%;
+      text-align: left;
+      background: #f8f9fa;
+      border: 1.5px solid #e5e6eb;
+      border-radius: 10px;
+      padding: 11px 13px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.15s;
+    }
+    .menu-item:hover {
+      border-color: #07c160;
+      background: #f2fbf6;
+    }
+    .menu-item-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #1f2329;
+      margin-bottom: 2px;
+    }
+    .menu-item-desc {
+      font-size: 12px;
+      color: #646a73;
+    }
+    .menu-badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #e8f8f0;
+      color: #06ad56;
+      flex-shrink: 0;
+    }
+
+    /* 說明列表 */
+    .guide-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 13px;
+      color: #373c43;
+    }
+    .guide-list li {
+      padding-left: 14px;
+      position: relative;
+    }
+    .guide-list li::before {
+      content: "•";
+      position: absolute;
+      left: 2px;
+      color: #07c160;
+      font-weight: bold;
+    }
+    .code-inline {
+      font-family: Consolas, Monaco, monospace;
+      background: #f2f4f7;
+      padding: 1px 5px;
+      border-radius: 4px;
+      color: #06ad56;
+      font-size: 12px;
+    }
+
+    .bank-group, .mode-group {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    .prefix-5-group {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+    }
+    .bank-item, .mode-item {
       position: relative;
       cursor: pointer;
     }
-    .bank-item input {
+    .bank-item input, .mode-item input {
       position: absolute;
       opacity: 0;
     }
-    .bank-label {
+    .bank-label, .mode-label {
       display: block;
       text-align: center;
-      padding: 9px 4px;
+      padding: 9px 6px;
       background: #f5f6f7;
       border: 1.5px solid #dee0e3;
       border-radius: 8px;
@@ -91,11 +212,51 @@
       color: #373c43;
       transition: all 0.15s;
     }
-    .bank-item input:checked + .bank-label {
+    .prefix-5-group .bank-label {
+      padding: 8px 2px;
+      font-size: 12px;
+    }
+    .bank-item input:checked + .bank-label,
+    .mode-item input:checked + .mode-label {
       background: #e8f8f0;
       border-color: #07c160;
       color: #06ad56;
     }
+
+    .multi-bank-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    .multi-bank-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #f8f9fa;
+      border: 1.5px solid #e5e6eb;
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+    .bank-prefix-tag {
+      font-family: Consolas, Monaco, monospace;
+      font-size: 12px;
+      font-weight: 600;
+      color: #06ad56;
+      background: #e8f8f0;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    .player-toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+    .player-input-wrap.disabled {
+      opacity: 0.55;
+    }
+
     .text-input {
       width: 100%;
       padding: 10px 12px;
@@ -108,6 +269,10 @@
     .text-input:focus {
       border-color: #07c160;
     }
+    .text-input:disabled {
+      background: #f5f6f7;
+      cursor: not-allowed;
+    }
     .name-hint {
       font-size: 12px;
       color: #8f959e;
@@ -118,6 +283,188 @@
       font-family: monospace;
       font-weight: 600;
     }
+
+    /* 第 4 頁搜尋類別、資源類型、魔物單選框、等級 */
+    .cat-group {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+    }
+    .cat-item {
+      position: relative;
+      cursor: pointer;
+    }
+    .cat-item input {
+      position: absolute;
+      opacity: 0;
+    }
+    .cat-label {
+      display: block;
+      text-align: center;
+      padding: 8px 4px;
+      background: #f5f6f7;
+      border: 1.5px solid #dee0e3;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #373c43;
+      transition: all 0.15s;
+    }
+    .cat-item input:checked + .cat-label {
+      background: #e8f8f0;
+      border-color: #07c160;
+      color: #06ad56;
+    }
+
+    .type-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+    .type-item {
+      position: relative;
+      cursor: pointer;
+    }
+    .type-item input {
+      position: absolute;
+      opacity: 0;
+    }
+    .type-label {
+      display: block;
+      text-align: center;
+      padding: 7px 3px;
+      background: #f5f6f7;
+      border: 1.5px solid #dee0e3;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #373c43;
+      transition: all 0.15s;
+    }
+    .type-item input:checked + .type-label {
+      background: #e8f8f0;
+      border-color: #07c160;
+      color: #06ad56;
+    }
+
+    .monster-radio-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      max-height: 230px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+    .monster-radio-item {
+      position: relative;
+      cursor: pointer;
+    }
+    .monster-radio-item input {
+      position: absolute;
+      opacity: 0;
+    }
+    .monster-radio-label {
+      display: block;
+      text-align: center;
+      padding: 7px 4px;
+      background: #f5f6f7;
+      border: 1.5px solid #dee0e3;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #373c43;
+      transition: all 0.15s;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .monster-radio-item input:checked + .monster-radio-label {
+      background: #e8f8f0;
+      border-color: #07c160;
+      color: #06ad56;
+    }
+
+    .lv-group {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+    }
+    .lv-item {
+      position: relative;
+      cursor: pointer;
+    }
+    .lv-item input {
+      position: absolute;
+      opacity: 0;
+    }
+    .lv-label {
+      display: block;
+      text-align: center;
+      padding: 8px 1px;
+      background: #f5f6f7;
+      border: 1.5px solid #dee0e3;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #373c43;
+      transition: all 0.15s;
+    }
+    .lv-item input:checked + .lv-label {
+      background: #e8f8f0;
+      border-color: #07c160;
+      color: #06ad56;
+    }
+    .lv-item input:disabled + .lv-label {
+      background: #f2f3f5;
+      color: #b5bac2;
+      border-color: #e5e6eb;
+      cursor: not-allowed;
+    }
+
+    .option-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 0;
+      gap: 10px;
+    }
+    .option-row + .option-row {
+      border-top: 1px dashed #f0f1f2;
+      margin-top: 4px;
+      padding-top: 10px;
+    }
+    .option-note {
+      font-size: 12px;
+      color: #8f959e;
+      text-align: right;
+    }
+    .count-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed #f0f1f2;
+    }
+    .count-input {
+      width: 78px;
+      padding: 6px 8px;
+      font-size: 14px;
+      font-weight: 600;
+      border: 1.5px solid #dee0e3;
+      border-radius: 7px;
+      text-align: right;
+      outline: none;
+    }
+    .count-input:focus {
+      border-color: #07c160;
+    }
+    .count-input:disabled {
+      background: #f5f6f7;
+      color: #9aa0a8;
+    }
+
     .all-row {
       display: flex;
       align-items: center;
@@ -140,7 +487,7 @@
       align-items: center;
       gap: 8px;
       cursor: pointer;
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 500;
       user-select: none;
     }
@@ -149,6 +496,7 @@
       height: 18px;
       accent-color: #07c160;
       cursor: pointer;
+      flex-shrink: 0;
     }
     .amount-box {
       display: flex;
@@ -257,7 +605,7 @@
 
 <div class="container">
   <div class="top-bar">
-    <div class="app-title" id="t_appTitle">Mint Bot 指令生成器</div>
+    <div class="app-title" id="t_appTitle">Mint Bot 指令工具</div>
     <div class="lang-switch">
       <button type="button" class="lang-btn active" data-lang="zh-TW">繁</button>
       <button type="button" class="lang-btn" data-lang="zh-CN">简</button>
@@ -265,152 +613,465 @@
     </div>
   </div>
 
-  <div class="card">
-    <div class="section-title" id="t_bankTitle">1. 選擇銀行 (Bank Prefix)</div>
-    <div class="bank-group">
-      <label class="bank-item">
-        <input type="radio" name="bank" value="7" checked>
-        <span class="bank-label">Mint Bank 007</span>
-      </label>
-      <label class="bank-item">
-        <input type="radio" name="bank" value="8">
-        <span class="bank-label">Mint Bank 008</span>
-      </label>
-      <label class="bank-item">
-        <input type="radio" name="bank" value="9">
-        <span class="bank-label">Mint Bank 009</span>
-      </label>
-    </div>
+  <!-- 1 / 2 / 3 / 4 導航列 -->
+  <div class="nav-tabs" role="tablist">
+    <button type="button" class="nav-tab active" data-view="guide" id="tab_guide">1. 說明</button>
+    <button type="button" class="nav-tab" data-view="setbal" id="tab_setbal">2. 設置餘額</button>
+    <button type="button" class="nav-tab" data-view="query" id="tab_query">3. 查詢餘額</button>
+    <button type="button" class="nav-tab" data-view="find" id="tab_find">4. 搜尋指令</button>
   </div>
 
-  <div class="card">
-    <div class="section-title" id="t_playerTitle">2. 玩家名稱 (Player Name)</div>
-    <input type="text" id="playerName" class="text-input" placeholder="輸入玩家名稱（空格自動轉 _ ）" autocomplete="off">
-    <div class="name-hint"><span id="t_previewLabel">格式化預覽：</span><span id="formattedName">Player_Name</span></div>
-  </div>
-
-  <div class="card">
-    <div class="section-title">
-      <span id="t_rssTitle">3. 資源類型與數量 (預設 500m)</span>
-      <span id="t_stepHint" style="font-weight:400;font-size:12px;">▲▼ 每次 ±100</span>
-    </div>
-
-    <div class="all-row">
-      <label class="chk-label">
-        <input type="checkbox" id="chkAll" checked>
-        <span id="t_allLabel">All (全選所有資源)</span>
-      </label>
-      <span style="font-size:12px;color:#8f959e;">1000m = 1b</span>
-    </div>
-
-    <div id="rssList">
-      <div class="rss-row">
-        <label class="chk-label">
-          <input type="checkbox" class="rss-chk" data-rss="food" checked>
-          <span id="t_food">Food (糧食)</span>
-        </label>
-        <div class="amount-box">
-          <div class="spinner-wrap">
-            <input type="number" class="spin-input" data-rss="food" value="500" step="100" min="0" inputmode="numeric">
-            <div class="spin-btns">
-              <button type="button" class="spin-btn btn-up">▲</button>
-              <button type="button" class="spin-btn btn-down">▼</button>
-            </div>
+  <!-- 1. 說明與功能目錄 -->
+  <section id="view-guide" class="view-section active">
+    <div class="card">
+      <div class="section-title" id="t_menuTitle">功能目錄</div>
+      <div class="menu-list">
+        <button type="button" class="menu-item" data-jump="setbal">
+          <div>
+            <div class="menu-item-title" id="t_menuSetbalTitle">2. 設置餘額 (setbal)</div>
+            <div class="menu-item-desc" id="t_menuSetbalDesc">Bank 001、007-9 前綴，選擇玩家與資源數量</div>
           </div>
-          <span class="unit-preview" id="unit_food">500m</span>
-        </div>
-      </div>
+          <span class="menu-badge" id="t_badgeReady1">可用</span>
+        </button>
 
-      <div class="rss-row">
-        <label class="chk-label">
-          <input type="checkbox" class="rss-chk" data-rss="stone" checked>
-          <span id="t_stone">Stone (石頭)</span>
-        </label>
-        <div class="amount-box">
-          <div class="spinner-wrap">
-            <input type="number" class="spin-input" data-rss="stone" value="500" step="100" min="0" inputmode="numeric">
-            <div class="spin-btns">
-              <button type="button" class="spin-btn btn-up">▲</button>
-              <button type="button" class="spin-btn btn-down">▼</button>
-            </div>
+        <button type="button" class="menu-item" data-jump="query">
+          <div>
+            <div class="menu-item-title" id="t_menuQueryTitle">3. 查詢餘額 (bal / adminbal)</div>
+            <div class="menu-item-desc" id="t_menuQueryDesc">支援 Bank 001、007-9 與 &amp; 前綴查詢</div>
           </div>
-          <span class="unit-preview" id="unit_stone">500m</span>
-        </div>
-      </div>
+          <span class="menu-badge" id="t_badgeReady2">可用</span>
+        </button>
 
-      <div class="rss-row">
-        <label class="chk-label">
-          <input type="checkbox" class="rss-chk" data-rss="wood" checked>
-          <span id="t_wood">Wood (木材)</span>
-        </label>
-        <div class="amount-box">
-          <div class="spinner-wrap">
-            <input type="number" class="spin-input" data-rss="wood" value="500" step="100" min="0" inputmode="numeric">
-            <div class="spin-btns">
-              <button type="button" class="spin-btn btn-up">▲</button>
-              <button type="button" class="spin-btn btn-down">▼</button>
-            </div>
+        <button type="button" class="menu-item" data-jump="find">
+          <div>
+            <div class="menu-item-title" id="t_menuFindTitle">4. 搜尋指令 (findtile / monster / nest)</div>
+            <div class="menu-item-desc" id="t_menuFindDesc">支援 Bank 001、007-9 與 &amp; 前綴，一次一種範圍</div>
           </div>
-          <span class="unit-preview" id="unit_wood">500m</span>
-        </div>
-      </div>
-
-      <div class="rss-row">
-        <label class="chk-label">
-          <input type="checkbox" class="rss-chk" data-rss="ore" checked>
-          <span id="t_ore">Ore (鐵礦)</span>
-        </label>
-        <div class="amount-box">
-          <div class="spinner-wrap">
-            <input type="number" class="spin-input" data-rss="ore" value="500" step="100" min="0" inputmode="numeric">
-            <div class="spin-btns">
-              <button type="button" class="spin-btn btn-up">▲</button>
-              <button type="button" class="spin-btn btn-down">▼</button>
-            </div>
-          </div>
-          <span class="unit-preview" id="unit_ore">500m</span>
-        </div>
-      </div>
-
-      <div class="rss-row">
-        <label class="chk-label">
-          <input type="checkbox" class="rss-chk" data-rss="gold" checked>
-          <span id="t_gold">Gold (金幣)</span>
-        </label>
-        <div class="amount-box">
-          <div class="spinner-wrap">
-            <input type="number" class="spin-input" data-rss="gold" value="500" step="100" min="0" inputmode="numeric">
-            <div class="spin-btns">
-              <button type="button" class="spin-btn btn-up">▲</button>
-              <button type="button" class="spin-btn btn-down">▼</button>
-            </div>
-          </div>
-          <span class="unit-preview" id="unit_gold">500m</span>
-        </div>
+          <span class="menu-badge" id="t_badgeReady3">可用</span>
+        </button>
       </div>
     </div>
-  </div>
 
-  <div class="card">
-    <div class="section-title">
-      <span id="t_outTitle">4. 生成指令 (最多 5 行)</span>
-      <span id="lineCount">5 / 5</span>
+    <div class="card">
+      <div class="section-title" id="t_guideCardTitle">使用說明</div>
+      <ul class="guide-list">
+        <li id="t_guide1">所有指令皆帶前綴：設置餘額用 <span class="code-inline">Bank 001 / 007-9</span>；查詢與搜尋皆可使用 <span class="code-inline">Bank 001 / 007-9</span> 或 <span class="code-inline">&amp;</span>。</li>
+        <li id="t_guide2">玩家名稱空白自動轉 <span class="code-inline">_</span>；資源滿 <span class="code-inline">1000m</span> 自動換算為 <span class="code-inline">1b</span>（例如 <span class="code-inline">1500</span> → <span class="code-inline">1.5b</span>）。</li>
+        <li id="t_guide3">巢穴等級為 <span class="code-inline">1-6</span>，魔物與資源田為 <span class="code-inline">1-5</span>（深渊领主僅限 LV1）；魔物指令一律帶入簡體中文名稱，單次最多 <span class="code-inline">5</span> 行。</li>
+      </ul>
     </div>
-    <textarea id="outputBox" class="output-area" readonly></textarea>
-    <button id="copyBtn" class="btn-copy">一鍵複製指令</button>
-  </div>
+  </section>
+
+  <!-- 2. 設置餘額（Bank 001, 007-9） -->
+  <section id="view-setbal" class="view-section">
+    <div class="card">
+      <div class="section-title" id="t_bankTitle">1. 選擇銀行前綴 (Bank 001, 007-9)</div>
+      <div class="bank-group">
+        <label class="bank-item">
+          <input type="radio" name="bank" value="1" checked>
+          <span class="bank-label">Mint Bank 001</span>
+        </label>
+        <label class="bank-item">
+          <input type="radio" name="bank" value="7">
+          <span class="bank-label">Mint Bank 007</span>
+        </label>
+        <label class="bank-item">
+          <input type="radio" name="bank" value="8">
+          <span class="bank-label">Mint Bank 008</span>
+        </label>
+        <label class="bank-item">
+          <input type="radio" name="bank" value="9">
+          <span class="bank-label">Mint Bank 009</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-title" id="t_playerTitle">2. 玩家名稱 (Player Name)</div>
+      <input type="text" id="playerName" class="text-input" placeholder="輸入玩家名稱（空格自動轉 _ ）" autocomplete="off">
+      <div class="name-hint"><span id="t_previewLabel">格式化預覽：</span><span id="formattedName">Player_Name</span></div>
+    </div>
+
+    <div class="card">
+      <div class="section-title">
+        <span id="t_rssTitle">3. 資源類型與數量 (預設 500m)</span>
+        <span id="t_stepHint" style="font-weight:400;font-size:12px;">▲▼ 每次 ±100</span>
+      </div>
+
+      <div class="all-row">
+        <label class="chk-label">
+          <input type="checkbox" id="chkAll" checked>
+          <span id="t_allLabel">All (全選所有資源)</span>
+        </label>
+        <span style="font-size:12px;color:#8f959e;">1000m = 1b</span>
+      </div>
+
+      <div id="rssList">
+        <div class="rss-row">
+          <label class="chk-label">
+            <input type="checkbox" class="rss-chk" data-rss="food" checked>
+            <span id="t_food">Food (糧食)</span>
+          </label>
+          <div class="amount-box">
+            <div class="spinner-wrap">
+              <input type="number" class="spin-input" data-rss="food" value="500" step="100" min="0" inputmode="numeric">
+              <div class="spin-btns">
+                <button type="button" class="spin-btn btn-up">▲</button>
+                <button type="button" class="spin-btn btn-down">▼</button>
+              </div>
+            </div>
+            <span class="unit-preview" id="unit_food">500m</span>
+          </div>
+        </div>
+
+        <div class="rss-row">
+          <label class="chk-label">
+            <input type="checkbox" class="rss-chk" data-rss="stone" checked>
+            <span id="t_stone">Stone (石頭)</span>
+          </label>
+          <div class="amount-box">
+            <div class="spinner-wrap">
+              <input type="number" class="spin-input" data-rss="stone" value="500" step="100" min="0" inputmode="numeric">
+              <div class="spin-btns">
+                <button type="button" class="spin-btn btn-up">▲</button>
+                <button type="button" class="spin-btn btn-down">▼</button>
+              </div>
+            </div>
+            <span class="unit-preview" id="unit_stone">500m</span>
+          </div>
+        </div>
+
+        <div class="rss-row">
+          <label class="chk-label">
+            <input type="checkbox" class="rss-chk" data-rss="wood" checked>
+            <span id="t_wood">Wood (木材)</span>
+          </label>
+          <div class="amount-box">
+            <div class="spinner-wrap">
+              <input type="number" class="spin-input" data-rss="wood" value="500" step="100" min="0" inputmode="numeric">
+              <div class="spin-btns">
+                <button type="button" class="spin-btn btn-up">▲</button>
+                <button type="button" class="spin-btn btn-down">▼</button>
+              </div>
+            </div>
+            <span class="unit-preview" id="unit_wood">500m</span>
+          </div>
+        </div>
+
+        <div class="rss-row">
+          <label class="chk-label">
+            <input type="checkbox" class="rss-chk" data-rss="ore" checked>
+            <span id="t_ore">Ore (鐵礦)</span>
+          </label>
+          <div class="amount-box">
+            <div class="spinner-wrap">
+              <input type="number" class="spin-input" data-rss="ore" value="500" step="100" min="0" inputmode="numeric">
+              <div class="spin-btns">
+                <button type="button" class="spin-btn btn-up">▲</button>
+                <button type="button" class="spin-btn btn-down">▼</button>
+              </div>
+            </div>
+            <span class="unit-preview" id="unit_ore">500m</span>
+          </div>
+        </div>
+
+        <div class="rss-row">
+          <label class="chk-label">
+            <input type="checkbox" class="rss-chk" data-rss="gold" checked>
+            <span id="t_gold">Gold (金幣)</span>
+          </label>
+          <div class="amount-box">
+            <div class="spinner-wrap">
+              <input type="number" class="spin-input" data-rss="gold" value="500" step="100" min="0" inputmode="numeric">
+              <div class="spin-btns">
+                <button type="button" class="spin-btn btn-up">▲</button>
+                <button type="button" class="spin-btn btn-down">▼</button>
+              </div>
+            </div>
+            <span class="unit-preview" id="unit_gold">500m</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-title">
+        <span id="t_outTitle">4. 生成指令 (最多 5 行)</span>
+        <span id="lineCount">5 / 5 行</span>
+      </div>
+      <textarea id="outputBox" class="output-area" readonly></textarea>
+      <button id="copyBtn" class="btn-copy">一鍵複製指令</button>
+    </div>
+  </section>
+
+  <!-- 3. 查詢餘額（Bank 001, 007-9 與 &） -->
+  <section id="view-query" class="view-section">
+    <div class="card">
+      <div class="section-title" id="t_qPrefixTitle">1. 選擇前綴 (Bank 001, 007-9 或 &amp;)</div>
+      <div class="prefix-5-group" id="qPrefixGroup">
+        <label class="bank-item"><input type="radio" name="qPrefix" value="&" checked><span class="bank-label">&amp;</span></label>
+        <label class="bank-item"><input type="radio" name="qPrefix" value="1"><span class="bank-label">001</span></label>
+        <label class="bank-item"><input type="radio" name="qPrefix" value="7"><span class="bank-label">007</span></label>
+        <label class="bank-item"><input type="radio" name="qPrefix" value="8"><span class="bank-label">008</span></label>
+        <label class="bank-item"><input type="radio" name="qPrefix" value="9"><span class="bank-label">009</span></label>
+      </div>
+
+      <div style="margin-top:10px;padding-top:10px;border-top:1px dashed #f0f1f2;">
+        <div class="section-title" id="t_qModeTitle" style="margin-bottom:7px;">查詢類型</div>
+        <div class="mode-group">
+          <label class="mode-item">
+            <input type="radio" name="qMode" value="bal" checked>
+            <span class="mode-label" id="t_qModeBal">自身餘額 (bal)</span>
+          </label>
+          <label class="mode-item">
+            <input type="radio" name="qMode" value="adminbal">
+            <span class="mode-label" id="t_qModeAdmin">多倉／管理員 (adminbal)</span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" id="qBanksCard">
+      <div class="section-title">
+        <span id="t_qBanksTitle">2. 選擇銀行／倉號（支援多選）</span>
+        <span style="font-size:12px;color:#8f959e;font-weight:400;" id="t_qMaxHint">最多 5 行</span>
+      </div>
+      <div class="multi-bank-grid">
+        <label class="multi-bank-box">
+          <span class="chk-label">
+            <input type="checkbox" class="q-bank-chk" value="1">
+            <span>Bank 001</span>
+          </span>
+          <span class="bank-prefix-tag">1adminbal</span>
+        </label>
+        <label class="multi-bank-box">
+          <span class="chk-label">
+            <input type="checkbox" class="q-bank-chk" value="7" checked>
+            <span>Bank 007</span>
+          </span>
+          <span class="bank-prefix-tag">7adminbal</span>
+        </label>
+        <label class="multi-bank-box">
+          <span class="chk-label">
+            <input type="checkbox" class="q-bank-chk" value="8" checked>
+            <span>Bank 008</span>
+          </span>
+          <span class="bank-prefix-tag">8adminbal</span>
+        </label>
+        <label class="multi-bank-box">
+          <span class="chk-label">
+            <input type="checkbox" class="q-bank-chk" value="9" checked>
+            <span>Bank 009</span>
+          </span>
+          <span class="bank-prefix-tag">9adminbal</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="card" id="qPlayerCard">
+      <div class="player-toggle-row">
+        <label class="chk-label">
+          <input type="checkbox" id="qUsePlayerChk">
+          <span id="t_qUsePlayerLabel">3. 附帶玩家名稱查詢</span>
+        </label>
+        <span style="font-size:12px;color:#8f959e;" id="t_qPlayerStatus">未勾選（查銀行資源量）</span>
+      </div>
+      <div id="qPlayerInputWrap" class="player-input-wrap disabled">
+        <input type="text" id="qPlayerName" class="text-input" placeholder="輸入玩家名稱（空格自動轉 _ ）" autocomplete="off" disabled>
+        <div class="name-hint"><span id="t_qPreviewLabel">格式化預覽：</span><span id="qFormattedName">Player_Name</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-title">
+        <span id="t_qOutTitle">4. 生成查詢指令 (最多 5 行)</span>
+        <span id="qLineCount">1 / 5 行</span>
+      </div>
+      <textarea id="qOutputBox" class="output-area" readonly></textarea>
+      <button id="qCopyBtn" class="btn-copy">一鍵複製指令</button>
+    </div>
+  </section>
+
+  <!-- 4. 搜尋指令（Bank 001, 007-9 與 & 前綴） -->
+  <section id="view-find" class="view-section">
+    <div class="card">
+      <div class="section-title" id="t_fPrefixTitle">1. 選擇前綴 (Bank 001, 007-9 或 &amp;)</div>
+      <div class="prefix-5-group" id="fPrefixGroup">
+        <label class="bank-item"><input type="radio" name="fPrefix" value="&" checked><span class="bank-label">&amp;</span></label>
+        <label class="bank-item"><input type="radio" name="fPrefix" value="1"><span class="bank-label">001</span></label>
+        <label class="bank-item"><input type="radio" name="fPrefix" value="7"><span class="bank-label">007</span></label>
+        <label class="bank-item"><input type="radio" name="fPrefix" value="8"><span class="bank-label">008</span></label>
+        <label class="bank-item"><input type="radio" name="fPrefix" value="9"><span class="bank-label">009</span></label>
+      </div>
+
+      <div style="margin-top:10px;padding-top:10px;border-top:1px dashed #f0f1f2;">
+        <div class="section-title" id="t_fCatTitle" style="margin-bottom:7px;">搜尋目標類型</div>
+        <div class="cat-group" id="fCatGroup">
+          <label class="cat-item">
+            <input type="radio" name="fCat" value="tile" checked>
+            <span class="cat-label" id="t_fCatTile">資源田 (tile)</span>
+          </label>
+          <label class="cat-item">
+            <input type="radio" name="fCat" value="monster">
+            <span class="cat-label" id="t_fCatMonster">魔物 (monster)</span>
+          </label>
+          <label class="cat-item">
+            <input type="radio" name="fCat" value="nest">
+            <span class="cat-label" id="t_fCatNest">巢穴 (nest)</span>
+          </label>
+        </div>
+      </div>
+
+      <div style="margin-top:10px;padding-top:10px;border-top:1px dashed #f0f1f2;">
+        <div class="section-title" id="t_fScopeTitle" style="margin-bottom:7px;">搜尋範圍（一次只能一種）</div>
+        <div class="mode-group" id="fScopeGroup">
+          <label class="mode-item">
+            <input type="radio" name="fScope" value="local" checked>
+            <span class="mode-label" id="t_fScopeLocal">我附近 (local)</span>
+          </label>
+          <label class="mode-item">
+            <input type="radio" name="fScope" value="bot">
+            <span class="mode-label" id="t_fScopeBot">機器人附近（無 local）</span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- 資源田專屬：type -->
+    <div class="card" id="fTileTypeCard">
+      <div class="section-title" id="t_fTypeTitle">2. 資源田類型 (type)</div>
+      <div class="type-grid" id="fTypeGroup">
+        <label class="type-item"><input type="radio" name="fType" value="food" checked><span class="type-label">food</span></label>
+        <label class="type-item"><input type="radio" name="fType" value="stone"><span class="type-label">stone</span></label>
+        <label class="type-item"><input type="radio" name="fType" value="wood"><span class="type-label">wood</span></label>
+        <label class="type-item"><input type="radio" name="fType" value="ore"><span class="type-label">ore</span></label>
+        <label class="type-item"><input type="radio" name="fType" value="gold"><span class="type-label">gold</span></label>
+        <label class="type-item"><input type="radio" name="fType" value="gems"><span class="type-label">gems</span></label>
+        <label class="type-item"><input type="radio" name="fType" value="any"><span class="type-label">any</span></label>
+      </div>
+    </div>
+
+    <!-- 魔物專屬：單選框（指令一律帶出簡體中文） -->
+    <div class="card" id="fMonsterCard" style="display:none;">
+      <div class="section-title">
+        <span id="t_fMonsterTitle">2. 選擇魔物（指令生成簡中）</span>
+        <span style="font-size:12px;color:#07c160;font-weight:600;" id="t_fMonsterCmdPreview">冰霜翼龙</span>
+      </div>
+      <div class="monster-radio-grid" id="fMonsterGrid"></div>
+    </div>
+
+    <!-- 等級 1-6 或 any -->
+    <div class="card">
+      <div class="section-title">
+        <span id="t_fLvTitle">3. 等級 (level)</span>
+        <span style="font-size:12px;color:#e67e22;font-weight:600;display:none;" id="t_fLvLockHint">僅限 LV1</span>
+      </div>
+      <div class="lv-group" id="fLvGroup">
+        <label class="lv-item"><input type="radio" name="fLv" value="1"><span class="lv-label">1</span></label>
+        <label class="lv-item"><input type="radio" name="fLv" value="2"><span class="lv-label">2</span></label>
+        <label class="lv-item"><input type="radio" name="fLv" value="3"><span class="lv-label">3</span></label>
+        <label class="lv-item"><input type="radio" name="fLv" value="4" checked><span class="lv-label">4</span></label>
+        <label class="lv-item"><input type="radio" name="fLv" value="5"><span class="lv-label">5</span></label>
+        <label class="lv-item"><input type="radio" name="fLv" value="6"><span class="lv-label">6</span></label>
+        <label class="lv-item"><input type="radio" name="fLv" value="any"><span class="lv-label">any</span></label>
+      </div>
+    </div>
+
+    <!-- chat / count / 延伸 -->
+    <div class="card">
+      <div class="section-title" id="t_fExtrasTitle">4. 發送方式、筆數與延伸</div>
+
+      <div class="option-row">
+        <label class="chk-label">
+          <input type="checkbox" id="fChatChk" checked>
+          <span id="t_fChatLabel">發送至聊天頻道 (chat)</span>
+        </label>
+        <span class="option-note" id="t_fChatNote">不勾選則改用寄信方式</span>
+      </div>
+
+      <div class="count-row" id="fCountRow">
+        <label class="chk-label">
+          <input type="checkbox" id="fUseCountChk">
+          <span id="t_fUseCountLabel">指定結果筆數 (count 1-15)</span>
+        </label>
+        <input type="number" id="fCountInput" class="count-input" min="1" max="15" value="10" disabled>
+      </div>
+
+      <div class="option-row">
+        <label class="chk-label">
+          <input type="checkbox" id="fHigherLvChk">
+          <span id="t_fHigherLvLabel">同時帶出 +1 等級搜尋</span>
+        </label>
+        <span class="option-note" id="t_fHigherLvNote">數字等級時有效</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-title">
+        <span id="t_fOutTitle">5. 生成搜尋指令 (最多 5 行)</span>
+        <span id="fLineCount">1 / 5 行</span>
+      </div>
+      <textarea id="fOutputBox" class="output-area" readonly></textarea>
+      <button id="fCopyBtn" class="btn-copy">一鍵複製指令</button>
+    </div>
+  </section>
 </div>
 
 <script>
   (() => {
-    const STORAGE_KEY = 'mint_bot_setbal_state_v2';
+    const STORAGE_KEY = 'mint_bot_cmd_tool_v13';
     const STEP_UNIT = 100;
     const MAX_LINES = 5;
 
+    const MONSTERS = [
+      { id: 'any', cn: 'any', tw: '全部魔物 (any)', sc: '全部魔物 (any)', en: 'any', maxLv: 5 },
+      { id: '1', cn: '冰霜翼龙', tw: '1. 冰霜翼龍', sc: '1. 冰霜翼龙', en: '1. Frostwing', maxLv: 5 },
+      { id: '2', cn: '独眼巨人', tw: '2. 獨眼巨人', sc: '2. 独眼巨人', en: '2. Gargantua', maxLv: 5 },
+      { id: '3', cn: '大脚雪怪', tw: '3. 大腳雪怪', sc: '3. 大脚雪怪', en: '3. Snow Beast', maxLv: 5 },
+      { id: '4', cn: '翡翠云蛟', tw: '4. 翡翠雲蛟', sc: '4. 翡翠云蛟', en: '4. Jade Wyrm', maxLv: 5 },
+      { id: '5', cn: '格里芬', tw: '5. 格里芬', sc: '5. 格里芬', en: '5. Gryphon', maxLv: 5 },
+      { id: '6', cn: '掘地蛆虫', tw: '6. 掘地蛆蟲', sc: '6. 掘地蛆虫', en: '6. Mega Maggot', maxLv: 5 },
+      { id: '7', cn: '荆棘花妖', tw: '7. 荊棘花妖', sc: '7. 荆棘花妖', en: '7. Terrorthorn', maxLv: 5 },
+      { id: '8', cn: '地狱公爵', tw: '8. 地獄公爵', sc: '8. 地狱公爵', en: '8. Hell Drider', maxLv: 5 },
+      { id: '9', cn: '哈普刚啃', tw: '9. 哈普剛啃', sc: '9. 哈普刚啃', en: '9. Noceros', maxLv: 5 },
+      { id: '10', cn: '夺魂使者', tw: '10. 奪魂使者', sc: '10. 夺魂使者', en: '10. Grim Reaper', maxLv: 5 },
+      { id: '11', cn: '布莱斯', tw: '11. 布萊斯', sc: '11. 布莱斯', en: '11. Saberfang', maxLv: 5 },
+      { id: '12', cn: '远古魔像', tw: '12. 遠古魔像', sc: '12. 远古魔像', en: '12. Hardrox', maxLv: 5 },
+      { id: '13', cn: '潮汐巨人', tw: '13. 潮汐巨人', sc: '13. 潮汐巨人', en: '13. Tidal Titan', maxLv: 5 },
+      { id: '14', cn: '贪食天使', tw: '14. 貪食天使', sc: '14. 贪食天使', en: '14. Bon Appeti', maxLv: 5 },
+      { id: '15', cn: '女王蜂', tw: '15. 女王蜂', sc: '15. 女王蜂', en: '15. Queen Bee', maxLv: 5 },
+      { id: '16', cn: '双头冥龙', tw: '16. 雙頭冥龍', sc: '16. 双头冥龙', en: '16. Blackwing', maxLv: 5 },
+      { id: '17', cn: '机关木马', tw: '17. 機關木馬', sc: '17. 机关木马', en: '17. Mecha Trojan', maxLv: 5 },
+      { id: '18', cn: '沙漠蛇王', tw: '18. 沙漠蛇王', sc: '18. 沙漠蛇王', en: '18. Serpent Gladiator', maxLv: 5 },
+      { id: '19', cn: '腐化僵尸', tw: '19. 腐化殭屍', sc: '19. 腐化僵尸', en: '19. Necrosis', maxLv: 5 },
+      { id: '20', cn: '巫毒萨满', tw: '20. 巫毒薩滿', sc: '20. 巫毒萨满', en: '20. Voodoo Shaman', maxLv: 5 },
+      { id: '21', cn: '阿萨库苏', tw: '21. 阿薩庫蘇', sc: '21. 阿萨库苏', en: '21. Hootclaw', maxLv: 5 },
+      { id: '22', cn: '怪怪屋', tw: '22. 怪怪屋', sc: '22. 怪怪屋', en: '22. Cottageroar', maxLv: 5 },
+      { id: '23', cn: '大长鲸', tw: '23. 大長鯨', sc: '23. 大长鲸', en: '23. Arctic Flipper', maxLv: 5 },
+      { id: '24', cn: '玛鲁巴顿', tw: '24. 瑪魯巴頓', sc: '24. 玛鲁巴顿', en: '24. Gawrilla', maxLv: 5 },
+      { id: '25', cn: '深渊领主', tw: '25. 深淵領主', sc: '25. 深渊领主', en: '25. Phantom Knight', maxLv: 1 }
+    ];
+
     const I18N = {
       'zh-TW': {
-        appTitle: 'Mint Bot 指令生成器',
-        bankTitle: '1. 選擇銀行 (Bank Prefix)',
+        appTitle: 'Mint Bot 指令工具',
+        tabGuide: '1. 說明',
+        tabSetbal: '2. 設置餘額',
+        tabQuery: '3. 查詢餘額',
+        tabFind: '4. 搜尋指令',
+        menuTitle: '功能目錄',
+        menuSetbalTitle: '2. 設置餘額 (setbal)',
+        menuSetbalDesc: 'Bank 001、007-9 前綴，選擇玩家與資源數量',
+        menuQueryTitle: '3. 查詢餘額 (bal / adminbal)',
+        menuQueryDesc: '支援 Bank 001、007-9 與 & 前綴查詢',
+        menuFindTitle: '4. 搜尋指令 (findtile / monster / nest)',
+        menuFindDesc: '支援 Bank 001、007-9 與 & 前綴，一次一種範圍',
+        badgeReady: '可用',
+        guideCardTitle: '使用說明',
+        guide1: '所有指令皆帶前綴：設置餘額用 <span class="code-inline">Bank 001 / 007-9</span>；查詢與搜尋皆可使用 <span class="code-inline">Bank 001 / 007-9</span> 或 <span class="code-inline">&amp;</span>。',
+        guide2: '玩家名稱空白自動轉 <span class="code-inline">_</span>；資源滿 <span class="code-inline">1000m</span> 自動換算為 <span class="code-inline">1b</span>（例如 <span class="code-inline">1500</span> → <span class="code-inline">1.5b</span>）。',
+        guide3: '巢穴等級為 <span class="code-inline">1-6</span>，魔物與資源田為 <span class="code-inline">1-5</span>（深渊领主僅限 LV1）；魔物指令一律帶入簡體中文名稱，單次最多 <span class="code-inline">5</span> 行。',
+        bankTitle: '1. 選擇銀行前綴 (Bank 001, 007-9)',
         playerTitle: '2. 玩家名稱 (Player Name)',
         playerPlaceholder: '輸入玩家名稱（空格自動轉 _ ）',
         previewLabel: '格式化預覽：',
@@ -423,14 +1084,61 @@
         ore: 'Ore (鐵礦)',
         gold: 'Gold (金幣)',
         outTitle: '4. 生成指令 (最多 5 行)',
+        qPrefixTitle: '1. 選擇前綴 (Bank 001, 007-9 或 &)',
+        qModeTitle: '查詢類型',
+        qModeBal: '自身餘額 (bal)',
+        qModeAdmin: '多倉／管理員 (adminbal)',
+        qBanksTitle: '2. 選擇銀行／倉號（支援多選）',
+        qMaxHint: '最多 5 行',
+        qUsePlayerLabel: '3. 附帶玩家名稱查詢',
+        qPlayerEnabled: '已勾選（帶入玩家名）',
+        qPlayerDisabled: '未勾選（查銀行資源量）',
+        qPlayerPlaceholder: '輸入玩家名稱（空格自動轉 _ ）',
+        qPreviewLabel: '格式化預覽：',
+        qOutTitle: '4. 生成查詢指令 (最多 5 行)',
+        fPrefixTitle: '1. 選擇前綴 (Bank 001, 007-9 或 &)',
+        fCatTitle: '搜尋目標類型',
+        fCatTile: '資源田 (tile)',
+        fCatMonster: '魔物 (monster)',
+        fCatNest: '巢穴 (nest)',
+        fScopeTitle: '搜尋範圍（一次只能一種）',
+        fScopeLocal: '我附近 (local)',
+        fScopeBot: '機器人附近（無 local）',
+        fTypeTitle: '2. 資源田類型 (type)',
+        fMonsterTitle: '2. 選擇魔物（指令生成簡中）',
+        fLvTitle: '3. 等級 (level)',
+        fLvLockHint: '僅限 LV1',
+        fExtrasTitle: '4. 發送方式、筆數與延伸',
+        fChatLabel: '發送至聊天頻道 (chat)',
+        fChatNote: '不勾選則改用寄信方式',
+        fUseCountLabel: '指定結果筆數 (count 1-15)',
+        fHigherLvLabel: '同時帶出 +1 等級搜尋',
+        fHigherLvNote: '數字等級時有效',
+        fOutTitle: '5. 生成搜尋指令 (最多 5 行)',
         lineSuffix: ' 行',
         copyBtn: '一鍵複製指令',
         copiedBtn: '已複製指令 ✓',
         copyFail: '複製失敗，請長按指令框手動複製'
       },
       'zh-CN': {
-        appTitle: 'Mint Bot 指令生成器',
-        bankTitle: '1. 选择银行 (Bank Prefix)',
+        appTitle: 'Mint Bot 指令工具',
+        tabGuide: '1. 说明',
+        tabSetbal: '2. 设置余额',
+        tabQuery: '3. 查询余额',
+        tabFind: '4. 搜索指令',
+        menuTitle: '功能目录',
+        menuSetbalTitle: '2. 设置余额 (setbal)',
+        menuSetbalDesc: 'Bank 001、007-9 前缀，选择玩家与资源数量',
+        menuQueryTitle: '3. 查询余额 (bal / adminbal)',
+        menuQueryDesc: '支持 Bank 001、007-9 与 & 前缀查询',
+        menuFindTitle: '4. 搜索指令 (findtile / monster / nest)',
+        menuFindDesc: '支持 Bank 001、007-9 与 & 前缀，一次一种范围',
+        badgeReady: '可用',
+        guideCardTitle: '使用说明',
+        guide1: '所有指令皆带前缀：设置余额用 <span class="code-inline">Bank 001 / 007-9</span>；查询与搜索皆可使用 <span class="code-inline">Bank 001 / 007-9</span> 或 <span class="code-inline">&amp;</span>。',
+        guide2: '玩家名称空格自动转 <span class="code-inline">_</span>；资源满 <span class="code-inline">1000m</span> 自动换算为 <span class="code-inline">1b</span>（例如 <span class="code-inline">1500</span> → <span class="code-inline">1.5b</span>）。',
+        guide3: '巢穴等级为 <span class="code-inline">1-6</span>，魔物与资源田为 <span class="code-inline">1-5</span>（深渊领主仅限 LV1）；魔物指令一律带入简体中文名称，单次最多 <span class="code-inline">5</span> 行。',
+        bankTitle: '1. 选择银行前缀 (Bank 001, 007-9)',
         playerTitle: '2. 玩家名称 (Player Name)',
         playerPlaceholder: '输入玩家名称（空格自动转 _ ）',
         previewLabel: '格式化预览：',
@@ -443,14 +1151,61 @@
         ore: 'Ore (铁矿)',
         gold: 'Gold (金币)',
         outTitle: '4. 生成指令 (最多 5 行)',
+        qPrefixTitle: '1. 选择前缀 (Bank 001, 007-9 或 &)',
+        qModeTitle: '查询类型',
+        qModeBal: '自身余额 (bal)',
+        qModeAdmin: '多仓／管理员 (adminbal)',
+        qBanksTitle: '2. 选择银行／仓号（支持多选）',
+        qMaxHint: '最多 5 行',
+        qUsePlayerLabel: '3. 附带玩家名称查询',
+        qPlayerEnabled: '已勾选（带入玩家名）',
+        qPlayerDisabled: '未勾选（查银行资源量）',
+        qPlayerPlaceholder: '输入玩家名称（空格自动转 _ ）',
+        qPreviewLabel: '格式化预览：',
+        qOutTitle: '4. 生成查询指令 (最多 5 行)',
+        fPrefixTitle: '1. 选择前缀 (Bank 001, 007-9 或 &)',
+        fCatTitle: '搜索目标类型',
+        fCatTile: '资源田 (tile)',
+        fCatMonster: '魔物 (monster)',
+        fCatNest: '巢穴 (nest)',
+        fScopeTitle: '搜索范围（一次只能一种）',
+        fScopeLocal: '我附近 (local)',
+        fScopeBot: '机器人附近（无 local）',
+        fTypeTitle: '2. 资源田类型 (type)',
+        fMonsterTitle: '2. 选择魔物（指令生成简中）',
+        fLvTitle: '3. 等级 (level)',
+        fLvLockHint: '仅限 LV1',
+        fExtrasTitle: '4. 发送方式、笔数与延伸',
+        fChatLabel: '发送到聊天频道 (chat)',
+        fChatNote: '不勾选则改用寄信方式',
+        fUseCountLabel: '指定结果笔数 (count 1-15)',
+        fHigherLvLabel: '同时带出 +1 等级搜索',
+        fHigherLvNote: '数字等级时有效',
+        fOutTitle: '5. 生成搜索指令 (最多 5 行)',
         lineSuffix: ' 行',
         copyBtn: '一键复制指令',
         copiedBtn: '已复制指令 ✓',
         copyFail: '复制失败，请长按指令框手动复制'
       },
       'en': {
-        appTitle: 'Mint Bot Command Generator',
-        bankTitle: '1. Select Bank (Bank Prefix)',
+        appTitle: 'Mint Bot Command Tool',
+        tabGuide: '1. Guide',
+        tabSetbal: '2. Set Balance',
+        tabQuery: '3. Query Balance',
+        tabFind: '4. Search',
+        menuTitle: 'Directory',
+        menuSetbalTitle: '2. Set Balance (setbal)',
+        menuSetbalDesc: 'Bank 001, 007-9 prefixes, player name & amounts',
+        menuQueryTitle: '3. Query Balance (bal / adminbal)',
+        menuQueryDesc: 'Supports Bank 001, 007-9 & & prefixes',
+        menuFindTitle: '4. Search Commands (findtile / monster / nest)',
+        menuFindDesc: 'Supports Bank 001, 007-9 & & prefixes, one scope at a time',
+        badgeReady: 'Ready',
+        guideCardTitle: 'How to Use',
+        guide1: 'All commands include a prefix: Set Balance uses <span class="code-inline">Bank 001 / 007-9</span>; Query and Search support <span class="code-inline">Bank 001 / 007-9</span> or <span class="code-inline">&amp;</span>.',
+        guide2: 'Spaces in player names become <span class="code-inline">_</span>; <span class="code-inline">1000m</span> or more converts to <span class="code-inline">b</span> (e.g., <span class="code-inline">1500</span> → <span class="code-inline">1.5b</span>).',
+        guide3: 'Nests use levels <span class="code-inline">1-6</span>, tiles and monsters use <span class="code-inline">1-5</span> (Phantom Knight LV1 only). Monster commands use Simplified Chinese names, up to <span class="code-inline">5</span> lines.',
+        bankTitle: '1. Select Bank Prefix (Bank 001, 007-9)',
         playerTitle: '2. Player Name',
         playerPlaceholder: 'Enter player name (spaces become _ )',
         previewLabel: 'Formatted: ',
@@ -463,6 +1218,37 @@
         ore: 'Ore',
         gold: 'Gold',
         outTitle: '4. Generated Commands (Max 5 Lines)',
+        qPrefixTitle: '1. Select Prefix (Bank 001, 007-9 or &)',
+        qModeTitle: 'Query Mode',
+        qModeBal: 'Own Balance (bal)',
+        qModeAdmin: 'Multi-Bank / Admin (adminbal)',
+        qBanksTitle: '2. Select Banks (Multi-select)',
+        qMaxHint: 'Max 5 lines',
+        qUsePlayerLabel: '3. Include Player Name',
+        qPlayerEnabled: 'Checked (include player)',
+        qPlayerDisabled: 'Unchecked (bank stock)',
+        qPlayerPlaceholder: 'Enter player name (spaces become _ )',
+        qPreviewLabel: 'Formatted: ',
+        qOutTitle: '4. Generated Query Commands (Max 5 Lines)',
+        fPrefixTitle: '1. Select Prefix (Bank 001, 007-9 or &)',
+        fCatTitle: 'Search Target',
+        fCatTile: 'Tile (tile)',
+        fCatMonster: 'Monster (monster)',
+        fCatNest: 'Nest (nest)',
+        fScopeTitle: 'Search Scope (One at a time)',
+        fScopeLocal: 'Near Me (local)',
+        fScopeBot: 'Near Bot (no local)',
+        fTypeTitle: '2. Tile Type (type)',
+        fMonsterTitle: '2. Select Monster (Outputs CN)',
+        fLvTitle: '3. Level',
+        fLvLockHint: 'LV1 Only',
+        fExtrasTitle: '4. Delivery, Count & Extras',
+        fChatLabel: 'Send to Chat Channel (chat)',
+        fChatNote: 'Uncheck to use mail delivery',
+        fUseCountLabel: 'Specify Result Count (count 1-15)',
+        fHigherLvLabel: 'Also include +1 Level',
+        fHigherLvNote: 'For numeric levels',
+        fOutTitle: '5. Generated Search Commands (Max 5 Lines)',
         lineSuffix: ' lines',
         copyBtn: 'Copy Commands',
         copiedBtn: 'Copied ✓',
@@ -478,12 +1264,71 @@
       outputBox: document.getElementById('outputBox'),
       lineCount: document.getElementById('lineCount'),
       copyBtn: document.getElementById('copyBtn'),
+
+      qPrefixRadios: Array.from(document.querySelectorAll('input[name="qPrefix"]')),
+      qModeRadios: Array.from(document.querySelectorAll('input[name="qMode"]')),
+      qBanksCard: document.getElementById('qBanksCard'),
+      qPlayerCard: document.getElementById('qPlayerCard'),
+      qBankChks: Array.from(document.querySelectorAll('.q-bank-chk')),
+      qUsePlayerChk: document.getElementById('qUsePlayerChk'),
+      qPlayerInputWrap: document.getElementById('qPlayerInputWrap'),
+      qPlayerInput: document.getElementById('qPlayerName'),
+      qFormattedName: document.getElementById('qFormattedName'),
+      qOutputBox: document.getElementById('qOutputBox'),
+      qLineCount: document.getElementById('qLineCount'),
+      qCopyBtn: document.getElementById('qCopyBtn'),
+
+      fPrefixRadios: Array.from(document.querySelectorAll('input[name="fPrefix"]')),
+      fCatRadios: Array.from(document.querySelectorAll('input[name="fCat"]')),
+      fScopeRadios: Array.from(document.querySelectorAll('input[name="fScope"]')),
+      fTileTypeCard: document.getElementById('fTileTypeCard'),
+      fTypeRadios: Array.from(document.querySelectorAll('input[name="fType"]')),
+      fMonsterCard: document.getElementById('fMonsterCard'),
+      fMonsterGrid: document.getElementById('fMonsterGrid'),
+      fMonsterCmdPreview: document.getElementById('t_fMonsterCmdPreview'),
+      fLvRadios: Array.from(document.querySelectorAll('input[name="fLv"]')),
+      fLvLockHint: document.getElementById('t_fLvLockHint'),
+      fChatChk: document.getElementById('fChatChk'),
+      fUseCountChk: document.getElementById('fUseCountChk'),
+      fCountInput: document.getElementById('fCountInput'),
+      fHigherLvChk: document.getElementById('fHigherLvChk'),
+      fOutputBox: document.getElementById('fOutputBox'),
+      fLineCount: document.getElementById('fLineCount'),
+      fCopyBtn: document.getElementById('fCopyBtn'),
+
       langBtns: Array.from(document.querySelectorAll('.lang-btn')),
+      navTabs: Array.from(document.querySelectorAll('.nav-tab')),
+      views: Array.from(document.querySelectorAll('.view-section')),
+      jumpBtns: Array.from(document.querySelectorAll('[data-jump]')),
       bankRadios: Array.from(document.querySelectorAll('input[name="bank"]'))
     };
 
     let currentLang = 'zh-TW';
+    let currentView = 'guide';
     let copyTimer = null;
+    let qCopyTimer = null;
+    let fCopyTimer = null;
+
+    function renderMonsterRadios() {
+      dom.fMonsterGrid.innerHTML = MONSTERS.map((m, idx) => `
+        <label class="monster-radio-item" title="${m.cn}">
+          <input type="radio" name="fMonster" value="${m.id}" ${idx === 1 ? 'checked' : ''}>
+          <span class="monster-radio-label" data-id="${m.id}">${m.tw}</span>
+        </label>
+      `).join('');
+    }
+
+    function updateMonsterLabels(lang) {
+      const prop = lang === 'en' ? 'en' : (lang === 'zh-CN' ? 'sc' : 'tw');
+      dom.fMonsterGrid.querySelectorAll('.monster-radio-label').forEach(span => {
+        const item = MONSTERS.find(m => m.id === span.dataset.id);
+        if (item) span.textContent = item[prop];
+      });
+    }
+
+    function getMonsterRadios() {
+      return Array.from(document.querySelectorAll('input[name="fMonster"]'));
+    }
 
     function getRows() {
       return Array.from(dom.rssList.querySelectorAll('.rss-row'));
@@ -498,9 +1343,22 @@
       return num + 'm';
     }
 
-    function formatPlayerName(rawVal) {
+    function formatPlayerName(rawVal, fallback = 'Player_Name') {
       const trimmed = (rawVal || '').trim();
-      return trimmed ? trimmed.replace(/\s+/g, '_') : 'Player_Name';
+      return trimmed ? trimmed.replace(/\s+/g, '_') : fallback;
+    }
+
+    function switchView(viewName) {
+      const validViews = dom.views.map(v => v.id.replace('view-', ''));
+      currentView = validViews.includes(viewName) ? viewName : 'guide';
+
+      dom.views.forEach(v => {
+        v.classList.toggle('active', v.id === `view-${currentView}`);
+      });
+      dom.navTabs.forEach(tab => {
+        tab.classList.toggle('active', tab.dataset.view === currentView);
+      });
+      saveState();
     }
 
     function applyLanguage(lang) {
@@ -509,6 +1367,27 @@
 
       document.title = dict.appTitle;
       document.getElementById('t_appTitle').textContent = dict.appTitle;
+      document.getElementById('tab_guide').textContent = dict.tabGuide;
+      document.getElementById('tab_setbal').textContent = dict.tabSetbal;
+      document.getElementById('tab_query').textContent = dict.tabQuery;
+      document.getElementById('tab_find').textContent = dict.tabFind;
+
+      document.getElementById('t_menuTitle').textContent = dict.menuTitle;
+      document.getElementById('t_menuSetbalTitle').textContent = dict.menuSetbalTitle;
+      document.getElementById('t_menuSetbalDesc').textContent = dict.menuSetbalDesc;
+      document.getElementById('t_menuQueryTitle').textContent = dict.menuQueryTitle;
+      document.getElementById('t_menuQueryDesc').textContent = dict.menuQueryDesc;
+      document.getElementById('t_menuFindTitle').textContent = dict.menuFindTitle;
+      document.getElementById('t_menuFindDesc').textContent = dict.menuFindDesc;
+      document.getElementById('t_badgeReady1').textContent = dict.badgeReady;
+      document.getElementById('t_badgeReady2').textContent = dict.badgeReady;
+      document.getElementById('t_badgeReady3').textContent = dict.badgeReady;
+
+      document.getElementById('t_guideCardTitle').textContent = dict.guideCardTitle;
+      document.getElementById('t_guide1').innerHTML = dict.guide1;
+      document.getElementById('t_guide2').innerHTML = dict.guide2;
+      document.getElementById('t_guide3').innerHTML = dict.guide3;
+
       document.getElementById('t_bankTitle').textContent = dict.bankTitle;
       document.getElementById('t_playerTitle').textContent = dict.playerTitle;
       dom.playerInput.placeholder = dict.playerPlaceholder;
@@ -523,9 +1402,47 @@
       document.getElementById('t_gold').textContent = dict.gold;
       document.getElementById('t_outTitle').textContent = dict.outTitle;
 
-      if (!dom.copyBtn.classList.contains('copied')) {
-        dom.copyBtn.textContent = dict.copyBtn;
-      }
+      document.getElementById('t_qPrefixTitle').textContent = dict.qPrefixTitle;
+      document.getElementById('t_qModeTitle').textContent = dict.qModeTitle;
+      document.getElementById('t_qModeBal').textContent = dict.qModeBal;
+      document.getElementById('t_qModeAdmin').textContent = dict.qModeAdmin;
+      document.getElementById('t_qBanksTitle').textContent = dict.qBanksTitle;
+      document.getElementById('t_qMaxHint').textContent = dict.qMaxHint;
+      document.getElementById('t_qUsePlayerLabel').textContent = dict.qUsePlayerLabel;
+      document.getElementById('t_qPlayerStatus').textContent = dom.qUsePlayerChk.checked
+        ? dict.qPlayerEnabled
+        : dict.qPlayerDisabled;
+      dom.qPlayerInput.placeholder = dict.qPlayerPlaceholder;
+      document.getElementById('t_qPreviewLabel').textContent = dict.qPreviewLabel;
+      document.getElementById('t_qOutTitle').textContent = dict.qOutTitle;
+
+      document.getElementById('t_fPrefixTitle').textContent = dict.fPrefixTitle;
+      document.getElementById('t_fCatTitle').textContent = dict.fCatTitle;
+      document.getElementById('t_fCatTile').textContent = dict.fCatTile;
+      document.getElementById('t_fCatMonster').textContent = dict.fCatMonster;
+      document.getElementById('t_fCatNest').textContent = dict.fCatNest;
+      document.getElementById('t_fScopeTitle').textContent = dict.fScopeTitle;
+      document.getElementById('t_fScopeLocal').textContent = dict.fScopeLocal;
+      document.getElementById('t_fScopeBot').textContent = dict.fScopeBot;
+      document.getElementById('t_fTypeTitle').textContent = dict.fTypeTitle;
+      document.getElementById('t_fMonsterTitle').textContent = dict.fMonsterTitle;
+      document.getElementById('t_fLvTitle').textContent = dict.fLvTitle;
+      dom.fLvLockHint.textContent = dict.fLvLockHint;
+      document.getElementById('t_fExtrasTitle').textContent = dict.fExtrasTitle;
+      document.getElementById('t_fChatLabel').textContent = dict.fChatLabel;
+      document.getElementById('t_fChatNote').textContent = dict.fChatNote;
+      document.getElementById('t_fUseCountLabel').textContent = dict.fUseCountLabel;
+      document.getElementById('t_fHigherLvLabel').textContent = dict.fHigherLvLabel;
+      document.getElementById('t_fHigherLvNote').textContent = dict.fHigherLvNote;
+      document.getElementById('t_fOutTitle').textContent = dict.fOutTitle;
+
+      updateMonsterLabels(currentLang);
+
+      [dom.copyBtn, dom.qCopyBtn, dom.fCopyBtn].forEach(btn => {
+        if (!btn.classList.contains('copied')) {
+          btn.textContent = dict.copyBtn;
+        }
+      });
 
       dom.langBtns.forEach(btn => {
         btn.classList.toggle('active', btn.dataset.lang === currentLang);
@@ -535,7 +1452,17 @@
     function saveState() {
       try {
         const activeBank = dom.bankRadios.find(r => r.checked);
+        const activeQPrefix = dom.qPrefixRadios.find(r => r.checked);
+        const activeQMode = dom.qModeRadios.find(r => r.checked);
+        const selectedQBanks = dom.qBankChks.filter(c => c.checked).map(c => c.value);
+        const activeFPrefix = dom.fPrefixRadios.find(r => r.checked);
+        const activeFCat = dom.fCatRadios.find(r => r.checked);
+        const activeFScope = dom.fScopeRadios.find(r => r.checked);
+        const activeFType = dom.fTypeRadios.find(r => r.checked);
+        const activeMonster = getMonsterRadios().find(r => r.checked);
+        const activeFLv = dom.fLvRadios.find(r => r.checked);
         const rss = {};
+
         getRows().forEach(row => {
           const chk = row.querySelector('.rss-chk');
           const input = row.querySelector('.spin-input');
@@ -547,9 +1474,25 @@
 
         localStorage.setItem(STORAGE_KEY, JSON.stringify({
           lang: currentLang,
-          bank: activeBank ? activeBank.value : '7',
+          view: currentView,
+          bank: activeBank ? activeBank.value : '1',
           playerName: dom.playerInput.value,
-          rss
+          rss,
+          qPrefix: activeQPrefix ? activeQPrefix.value : '&',
+          qMode: activeQMode ? activeQMode.value : 'bal',
+          qBanks: selectedQBanks,
+          qUsePlayer: dom.qUsePlayerChk.checked,
+          qPlayerName: dom.qPlayerInput.value,
+          fPrefix: activeFPrefix ? activeFPrefix.value : '&',
+          fCat: activeFCat ? activeFCat.value : 'tile',
+          fScope: activeFScope ? activeFScope.value : 'local',
+          fType: activeFType ? activeFType.value : 'food',
+          fMonster: activeMonster ? activeMonster.value : '1',
+          fLv: activeFLv ? activeFLv.value : '4',
+          fChat: dom.fChatChk.checked,
+          fUseCount: dom.fUseCountChk.checked,
+          fCount: dom.fCountInput.value,
+          fHigherLv: dom.fHigherLvChk.checked
         }));
       } catch (_) {}
     }
@@ -561,6 +1504,7 @@
         const state = JSON.parse(raw);
 
         if (state.lang) currentLang = state.lang;
+        if (state.view) currentView = state.view;
         if (state.bank) {
           const target = dom.bankRadios.find(r => r.value === String(state.bank));
           if (target) target.checked = true;
@@ -582,6 +1526,55 @@
           });
         }
 
+        if (state.qPrefix) {
+          const qpTarget = dom.qPrefixRadios.find(r => r.value === String(state.qPrefix));
+          if (qpTarget) qpTarget.checked = true;
+        }
+        if (state.qMode) {
+          const modeTarget = dom.qModeRadios.find(r => r.value === String(state.qMode));
+          if (modeTarget) modeTarget.checked = true;
+        }
+        if (Array.isArray(state.qBanks)) {
+          dom.qBankChks.forEach(chk => {
+            chk.checked = state.qBanks.includes(chk.value);
+          });
+        }
+        if (typeof state.qUsePlayer === 'boolean') {
+          dom.qUsePlayerChk.checked = state.qUsePlayer;
+        }
+        if (typeof state.qPlayerName === 'string') {
+          dom.qPlayerInput.value = state.qPlayerName;
+        }
+
+        if (state.fPrefix) {
+          const fpTarget = dom.fPrefixRadios.find(r => r.value === String(state.fPrefix));
+          if (fpTarget) fpTarget.checked = true;
+        }
+        if (state.fCat) {
+          const cTarget = dom.fCatRadios.find(r => r.value === String(state.fCat));
+          if (cTarget) cTarget.checked = true;
+        }
+        if (state.fScope) {
+          const sTarget = dom.fScopeRadios.find(r => r.value === String(state.fScope));
+          if (sTarget) sTarget.checked = true;
+        }
+        if (state.fType) {
+          const tTarget = dom.fTypeRadios.find(r => r.value === String(state.fType));
+          if (tTarget) tTarget.checked = true;
+        }
+        if (state.fMonster) {
+          const mTarget = getMonsterRadios().find(r => r.value === String(state.fMonster));
+          if (mTarget) mTarget.checked = true;
+        }
+        if (state.fLv) {
+          const lTarget = dom.fLvRadios.find(r => r.value === String(state.fLv));
+          if (lTarget) lTarget.checked = true;
+        }
+        if (typeof state.fChat === 'boolean') dom.fChatChk.checked = state.fChat;
+        if (typeof state.fUseCount === 'boolean') dom.fUseCountChk.checked = state.fUseCount;
+        if (state.fCount !== undefined && state.fCount !== '') dom.fCountInput.value = state.fCount;
+        if (typeof state.fHigherLv === 'boolean') dom.fHigherLvChk.checked = state.fHigherLv;
+
         const allChks = getRows().map(r => r.querySelector('.rss-chk'));
         dom.chkAll.checked = allChks.every(c => c.checked);
       } catch (_) {}
@@ -589,8 +1582,8 @@
 
     function syncCommands() {
       const activeBank = dom.bankRadios.find(r => r.checked);
-      const bankPrefix = activeBank ? activeBank.value : '7';
-      const playerName = formatPlayerName(dom.playerInput.value);
+      const bankPrefix = activeBank ? activeBank.value : '1';
+      const playerName = formatPlayerName(dom.playerInput.value, 'Player_Name');
       dom.formattedName.textContent = playerName;
 
       const lines = [];
@@ -608,42 +1601,214 @@
 
       dom.outputBox.value = lines.join('\n');
       dom.lineCount.textContent = `${lines.length} / ${MAX_LINES}${I18N[currentLang].lineSuffix}`;
+    }
+
+    function syncQueryCommands() {
+      const activePrefix = dom.qPrefixRadios.find(r => r.checked);
+      const prefix = activePrefix ? activePrefix.value : '&';
+      const activeMode = dom.qModeRadios.find(r => r.checked);
+      const mode = activeMode ? activeMode.value : 'bal';
+      const usePlayer = dom.qUsePlayerChk.checked;
+      const formattedQPlayer = formatPlayerName(dom.qPlayerInput.value, 'Player_Name');
+
+      dom.qPlayerInput.disabled = !usePlayer;
+      dom.qPlayerInputWrap.classList.toggle('disabled', !usePlayer);
+      document.getElementById('t_qPlayerStatus').textContent = usePlayer
+        ? I18N[currentLang].qPlayerEnabled
+        : I18N[currentLang].qPlayerDisabled;
+      dom.qFormattedName.textContent = formattedQPlayer;
+
+      dom.qBanksCard.style.display = mode === 'adminbal' ? 'block' : 'none';
+      dom.qPlayerCard.style.display = mode === 'adminbal' ? 'block' : 'none';
+
+      const lines = [];
+      if (mode === 'bal') {
+        lines.push(`${prefix}bal`);
+      } else {
+        dom.qBankChks.forEach(chk => {
+          if (chk.checked && lines.length < MAX_LINES) {
+            const cmd = usePlayer
+              ? `${prefix}adminbal ${formattedQPlayer} bank:${chk.value}`
+              : `${prefix}adminbal bank:${chk.value}`;
+            lines.push(cmd);
+          }
+        });
+      }
+
+      dom.qOutputBox.value = lines.join('\n');
+      dom.qLineCount.textContent = `${lines.length} / ${MAX_LINES}${I18N[currentLang].lineSuffix}`;
+    }
+
+    function sanitizeCount(rawVal) {
+      const n = parseInt(rawVal, 10);
+      if (isNaN(n)) return 10;
+      return Math.min(15, Math.max(1, n));
+    }
+
+    function buildSearchCmd(prefix, cat, isLocal, typeVal, monsterCn, lvVal, isChat, useCount, countVal) {
+      const baseCmd = isLocal ? `find${cat}local` : `find${cat}`;
+      const parts = [`${prefix}${baseCmd}`];
+
+      if (cat === 'tile') {
+        parts.push(typeVal);
+      } else if (cat === 'monster') {
+        parts.push(monsterCn.replace(/\s+/g, '_'));
+      }
+
+      parts.push(String(lvVal));
+
+      if (isChat) {
+        parts.push('chat');
+        const isNumericLv = /^[1-6]$/.test(String(lvVal));
+        if (cat === 'tile' && useCount && isNumericLv) {
+          parts.push(String(countVal));
+        }
+      }
+
+      return parts.join(' ');
+    }
+
+    function syncFindCommands() {
+      const activePrefix = dom.fPrefixRadios.find(r => r.checked);
+      const activeCat = dom.fCatRadios.find(r => r.checked);
+      const activeScope = dom.fScopeRadios.find(r => r.checked);
+      const activeType = dom.fTypeRadios.find(r => r.checked);
+      const activeMonsterRadio = getMonsterRadios().find(r => r.checked);
+
+      const prefix = activePrefix ? activePrefix.value : '&';
+      const cat = activeCat ? activeCat.value : 'tile';
+      const isLocal = (activeScope ? activeScope.value : 'local') === 'local';
+      const typeVal = activeType ? activeType.value : 'food';
+      const monsterObj = MONSTERS.find(m => m.id === (activeMonsterRadio ? activeMonsterRadio.value : '1')) || MONSTERS[1];
+
+      const maxLv = cat === 'nest' ? 6 : (cat === 'monster' ? monsterObj.maxLv : 5);
+      const isLv1Only = cat === 'monster' && monsterObj.maxLv === 1;
+
+      dom.fLvLockHint.style.display = isLv1Only ? 'inline' : 'none';
+      dom.fLvRadios.forEach(radio => {
+        if (radio.value === 'any') {
+          radio.disabled = isLv1Only;
+          if (isLv1Only && radio.checked) {
+            const lv1 = dom.fLvRadios.find(r => r.value === '1');
+            if (lv1) lv1.checked = true;
+          }
+          return;
+        }
+        const lvNum = parseInt(radio.value, 10);
+        if (isLv1Only) {
+          radio.disabled = lvNum !== 1;
+          if (lvNum === 1) radio.checked = true;
+        } else {
+          radio.disabled = lvNum > maxLv;
+          if (radio.checked && lvNum > maxLv) {
+            const fallbackRadio = dom.fLvRadios.find(r => r.value === String(maxLv)) || dom.fLvRadios[0];
+            if (fallbackRadio) fallbackRadio.checked = true;
+          }
+        }
+      });
+
+      const activeLv = dom.fLvRadios.find(r => r.checked && !r.disabled) || dom.fLvRadios[0];
+      const baseLv = isLv1Only ? '1' : (activeLv ? activeLv.value : '4');
+
+      const isChat = dom.fChatChk.checked;
+      const useCount = dom.fUseCountChk.checked;
+      const countVal = sanitizeCount(dom.fCountInput.value);
+      const includeHigherLv = !isLv1Only && dom.fHigherLvChk.checked;
+
+      dom.fTileTypeCard.style.display = cat === 'tile' ? 'block' : 'none';
+      dom.fMonsterCard.style.display = cat === 'monster' ? 'block' : 'none';
+      dom.fMonsterCmdPreview.textContent = monsterObj.cn;
+
+      const isNumericLv = /^[1-6]$/.test(baseLv);
+      dom.fUseCountChk.disabled = !(cat === 'tile' && isChat && isNumericLv);
+      dom.fCountInput.disabled = !(cat === 'tile' && isChat && isNumericLv && useCount);
+      dom.fHigherLvChk.disabled = isLv1Only || !isNumericLv;
+
+      const levels = [baseLv];
+      if (includeHigherLv && isNumericLv) {
+        const nextLv = parseInt(baseLv, 10) + 1;
+        if (nextLv <= maxLv) levels.push(String(nextLv));
+      }
+
+      const lines = [];
+      const seen = new Set();
+
+      const pushUnique = cmd => {
+        if (lines.length < MAX_LINES && !seen.has(cmd)) {
+          seen.add(cmd);
+          lines.push(cmd);
+        }
+      };
+
+      for (const lv of levels) {
+        pushUnique(buildSearchCmd(prefix, cat, isLocal, typeVal, monsterObj.cn, lv, isChat, useCount, countVal));
+      }
+
+      dom.fOutputBox.value = lines.join('\n');
+      dom.fLineCount.textContent = `${lines.length} / ${MAX_LINES}${I18N[currentLang].lineSuffix}`;
+    }
+
+    function syncAll() {
+      syncCommands();
+      syncQueryCommands();
+      syncFindCommands();
       saveState();
     }
 
-    function showCopied() {
-      dom.copyBtn.textContent = I18N[currentLang].copiedBtn;
-      dom.copyBtn.classList.add('copied');
-      clearTimeout(copyTimer);
-      copyTimer = setTimeout(() => {
-        dom.copyBtn.textContent = I18N[currentLang].copyBtn;
-        dom.copyBtn.classList.remove('copied');
-      }, 1200);
-    }
+    function triggerCopy(text, btnEl, slot) {
+      if (!text) return;
+      const done = () => {
+        btnEl.textContent = I18N[currentLang].copiedBtn;
+        btnEl.classList.add('copied');
+        const prevTimer = slot === 'q' ? qCopyTimer : slot === 'f' ? fCopyTimer : copyTimer;
+        clearTimeout(prevTimer);
+        const nextTimer = setTimeout(() => {
+          btnEl.textContent = I18N[currentLang].copyBtn;
+          btnEl.classList.remove('copied');
+        }, 1200);
+        if (slot === 'q') qCopyTimer = nextTimer;
+        else if (slot === 'f') fCopyTimer = nextTimer;
+        else copyTimer = nextTimer;
+      };
 
-    function fallbackCopy(text) {
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.focus();
-      ta.select();
-      ta.setSelectionRange(0, ta.value.length);
-      try {
-        document.execCommand('copy');
-        showCopied();
-      } catch (_) {
-        alert(I18N[currentLang].copyFail);
+      const fallback = () => {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        ta.setSelectionRange(0, ta.value.length);
+        try {
+          document.execCommand('copy');
+          done();
+        } catch (_) {
+          alert(I18N[currentLang].copyFail);
+        }
+        document.body.removeChild(ta);
+      };
+
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(done).catch(fallback);
+      } else {
+        fallback();
       }
-      document.body.removeChild(ta);
     }
 
     function bindEvents() {
+      dom.navTabs.forEach(tab => {
+        tab.addEventListener('click', () => switchView(tab.dataset.view));
+      });
+
+      dom.jumpBtns.forEach(btn => {
+        btn.addEventListener('click', () => switchView(btn.dataset.jump));
+      });
+
       dom.langBtns.forEach(btn => {
         btn.addEventListener('click', () => {
           applyLanguage(btn.dataset.lang);
-          syncCommands();
+          syncAll();
         });
       });
 
@@ -654,47 +1819,60 @@
         let val = parseFloat(input.value) || 0;
         val = btn.classList.contains('btn-up') ? val + STEP_UNIT : Math.max(0, val - STEP_UNIT);
         input.value = val;
-        syncCommands();
+        syncAll();
       });
 
       dom.chkAll.addEventListener('change', () => {
         getRows().forEach(row => {
           row.querySelector('.rss-chk').checked = dom.chkAll.checked;
         });
-        syncCommands();
+        syncAll();
       });
 
       dom.rssList.addEventListener('change', e => {
         if (e.target.classList.contains('rss-chk')) {
           dom.chkAll.checked = getRows().every(row => row.querySelector('.rss-chk').checked);
-          syncCommands();
+          syncAll();
         }
       });
 
       dom.rssList.addEventListener('input', e => {
         if (e.target.classList.contains('spin-input')) {
-          syncCommands();
+          syncAll();
         }
       });
 
-      dom.bankRadios.forEach(radio => radio.addEventListener('change', syncCommands));
-      dom.playerInput.addEventListener('input', syncCommands);
+      dom.bankRadios.forEach(radio => radio.addEventListener('change', syncAll));
+      dom.playerInput.addEventListener('input', syncAll);
 
-      dom.copyBtn.addEventListener('click', () => {
-        const text = dom.outputBox.value;
-        if (!text) return;
-        if (navigator.clipboard && window.isSecureContext) {
-          navigator.clipboard.writeText(text).then(showCopied).catch(() => fallbackCopy(text));
-        } else {
-          fallbackCopy(text);
-        }
+      dom.qPrefixRadios.forEach(radio => radio.addEventListener('change', syncAll));
+      dom.qModeRadios.forEach(radio => radio.addEventListener('change', syncAll));
+      dom.qBankChks.forEach(chk => chk.addEventListener('change', syncAll));
+      dom.qUsePlayerChk.addEventListener('change', syncAll);
+      dom.qPlayerInput.addEventListener('input', syncAll);
+
+      dom.fPrefixRadios.forEach(radio => radio.addEventListener('change', syncAll));
+      dom.fCatRadios.forEach(radio => radio.addEventListener('change', syncAll));
+      dom.fScopeRadios.forEach(radio => radio.addEventListener('change', syncAll));
+      dom.fTypeRadios.forEach(radio => radio.addEventListener('change', syncAll));
+      dom.fMonsterGrid.addEventListener('change', syncAll);
+      dom.fLvRadios.forEach(radio => radio.addEventListener('change', syncAll));
+      dom.fCountInput.addEventListener('input', syncAll);
+      [dom.fChatChk, dom.fUseCountChk, dom.fHigherLvChk].forEach(chk => {
+        chk.addEventListener('change', syncAll);
       });
+
+      dom.copyBtn.addEventListener('click', () => triggerCopy(dom.outputBox.value, dom.copyBtn, 's'));
+      dom.qCopyBtn.addEventListener('click', () => triggerCopy(dom.qOutputBox.value, dom.qCopyBtn, 'q'));
+      dom.fCopyBtn.addEventListener('click', () => triggerCopy(dom.fOutputBox.value, dom.fCopyBtn, 'f'));
     }
 
+    renderMonsterRadios();
     loadState();
     applyLanguage(currentLang);
+    switchView(currentView);
     bindEvents();
-    syncCommands();
+    syncAll();
   })();
 </script>
 </body>
