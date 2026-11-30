@@ -54,11 +54,11 @@
       box-shadow: 0 1px 2px rgba(0,0,0,0.1);
     }
 
-    /* 4 分頁導航列 */
+    /* 5 分頁導航列 */
     .nav-tabs {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 5px;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
       background: #e9ecef;
       padding: 4px;
       border-radius: 10px;
@@ -67,9 +67,9 @@
     .nav-tab {
       border: none;
       background: transparent;
-      padding: 8px 4px;
+      padding: 7px 2px;
       border-radius: 7px;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 600;
       color: #4e5969;
       cursor: pointer;
@@ -187,6 +187,11 @@
       grid-template-columns: repeat(2, 1fr);
       gap: 8px;
     }
+    .mode-group-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
     .prefix-5-group {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
@@ -211,6 +216,10 @@
       font-weight: 600;
       color: #373c43;
       transition: all 0.15s;
+    }
+    .mode-group-3 .mode-label {
+      padding: 8px 4px;
+      font-size: 12px;
     }
     .prefix-5-group .bank-label {
       padding: 8px 2px;
@@ -247,12 +256,6 @@
       border-radius: 4px;
     }
 
-    .player-toggle-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 8px;
-    }
     .player-input-wrap.disabled {
       opacity: 0.55;
     }
@@ -427,11 +430,6 @@
       justify-content: space-between;
       padding: 6px 0;
       gap: 10px;
-    }
-    .option-row + .option-row {
-      border-top: 1px dashed #f0f1f2;
-      margin-top: 4px;
-      padding-top: 10px;
     }
     .option-note {
       font-size: 12px;
@@ -613,12 +611,13 @@
     </div>
   </div>
 
-  <!-- 1 / 2 / 3 / 4 導航列 -->
+  <!-- 1 / 2 / 3 / 4 / 5 導航列 -->
   <div class="nav-tabs" role="tablist">
     <button type="button" class="nav-tab active" data-view="guide" id="tab_guide">1. 說明</button>
     <button type="button" class="nav-tab" data-view="setbal" id="tab_setbal">2. 設置餘額</button>
     <button type="button" class="nav-tab" data-view="query" id="tab_query">3. 查詢餘額</button>
     <button type="button" class="nav-tab" data-view="find" id="tab_find">4. 搜尋指令</button>
+    <button type="button" class="nav-tab" data-view="stats" id="tab_stats">5. 禮物統計</button>
   </div>
 
   <!-- 1. 說明與功能目錄 -->
@@ -637,7 +636,7 @@
         <button type="button" class="menu-item" data-jump="query">
           <div>
             <div class="menu-item-title" id="t_menuQueryTitle">3. 查詢餘額 (bal / adminbal)</div>
-            <div class="menu-item-desc" id="t_menuQueryDesc">支援 Bank 001、007-9 與 &amp; 前綴查詢</div>
+            <div class="menu-item-desc" id="t_menuQueryDesc">自身用 bal，銀行用 adminbal，指定玩家用 adminbal player_name</div>
           </div>
           <span class="menu-badge" id="t_badgeReady2">可用</span>
         </button>
@@ -649,15 +648,23 @@
           </div>
           <span class="menu-badge" id="t_badgeReady3">可用</span>
         </button>
+
+        <button type="button" class="menu-item" data-jump="stats">
+          <div>
+            <div class="menu-item-title" id="t_menuStatsTitle">5. 禮物統計 (stats / pstats)</div>
+            <div class="menu-item-desc" id="t_menuStatsDesc">盟友打怪與買禮包統計：自身 stats、全盟 stats all、指定玩家 pstats</div>
+          </div>
+          <span class="menu-badge" id="t_badgeReady4">可用</span>
+        </button>
       </div>
     </div>
 
     <div class="card">
       <div class="section-title" id="t_guideCardTitle">使用說明</div>
       <ul class="guide-list">
-        <li id="t_guide1">所有指令皆帶前綴：設置餘額用 <span class="code-inline">Bank 001 / 007-9</span>；查詢與搜尋皆可使用 <span class="code-inline">Bank 001 / 007-9</span> 或 <span class="code-inline">&amp;</span>。</li>
-        <li id="t_guide2">玩家名稱空白自動轉 <span class="code-inline">_</span>；資源滿 <span class="code-inline">1000m</span> 自動換算為 <span class="code-inline">1b</span>（例如 <span class="code-inline">1500</span> → <span class="code-inline">1.5b</span>）。</li>
-        <li id="t_guide3">巢穴等級為 <span class="code-inline">1-6</span>，魔物與資源田為 <span class="code-inline">1-5</span>（深渊领主僅限 LV1）；魔物指令一律帶入簡體中文名稱，單次最多 <span class="code-inline">5</span> 行。</li>
+        <li id="t_guide1">查自身餘額用 <span class="code-inline">bal</span>（如 <span class="code-inline">7bal</span>）；查銀行餘額用 <span class="code-inline">adminbal</span>（如 <span class="code-inline">7adminbal</span>，可選配 <span class="code-inline">chat</span>）；指定玩家查餘額用 <span class="code-inline">adminbal player_name</span>（如 <span class="code-inline">7adminbal Player_1</span>）。</li>
+        <li id="t_guide2">禮物統計（打怪與買禮包）：查自己用 <span class="code-inline">stats</span>、查全盟摘要用 <span class="code-inline">stats all</span>、查特定玩家用 <span class="code-inline">pstats &lt;player&gt;</span>（如 <span class="code-inline">&amp;pstats Player_2</span>）。</li>
+        <li id="t_guide3">玩家名稱空白自動轉 <span class="code-inline">_</span>；資源滿 <span class="code-inline">1000m</span> 自動換算為 <span class="code-inline">1b</span>（例如 <span class="code-inline">1500</span> → <span class="code-inline">1.5b</span>）；巢穴等級 <span class="code-inline">1-6</span>，魔物與資源田 <span class="code-inline">1-5</span>（深渊领主僅限 LV1）。</li>
       </ul>
     </div>
   </section>
@@ -804,36 +811,11 @@
     </div>
   </section>
 
-  <!-- 3. 查詢餘額（Bank 001, 007-9 與 &） -->
+  <!-- 3. 查詢餘額（自身 bal / 銀行 adminbal / 指定玩家 adminbal player_name） -->
   <section id="view-query" class="view-section">
-    <div class="card">
-      <div class="section-title" id="t_qPrefixTitle">1. 選擇前綴 (Bank 001, 007-9 或 &amp;)</div>
-      <div class="prefix-5-group" id="qPrefixGroup">
-        <label class="bank-item"><input type="radio" name="qPrefix" value="&" checked><span class="bank-label">&amp;</span></label>
-        <label class="bank-item"><input type="radio" name="qPrefix" value="1"><span class="bank-label">001</span></label>
-        <label class="bank-item"><input type="radio" name="qPrefix" value="7"><span class="bank-label">007</span></label>
-        <label class="bank-item"><input type="radio" name="qPrefix" value="8"><span class="bank-label">008</span></label>
-        <label class="bank-item"><input type="radio" name="qPrefix" value="9"><span class="bank-label">009</span></label>
-      </div>
-
-      <div style="margin-top:10px;padding-top:10px;border-top:1px dashed #f0f1f2;">
-        <div class="section-title" id="t_qModeTitle" style="margin-bottom:7px;">查詢類型</div>
-        <div class="mode-group">
-          <label class="mode-item">
-            <input type="radio" name="qMode" value="bal" checked>
-            <span class="mode-label" id="t_qModeBal">自身餘額 (bal)</span>
-          </label>
-          <label class="mode-item">
-            <input type="radio" name="qMode" value="adminbal">
-            <span class="mode-label" id="t_qModeAdmin">多倉／管理員 (adminbal)</span>
-          </label>
-        </div>
-      </div>
-    </div>
-
     <div class="card" id="qBanksCard">
       <div class="section-title">
-        <span id="t_qBanksTitle">2. 選擇銀行／倉號（支援多選）</span>
+        <span id="t_qBanksTitle">1. 選擇銀行／倉號（支援多選）</span>
         <span style="font-size:12px;color:#8f959e;font-weight:400;" id="t_qMaxHint">最多 5 行</span>
       </div>
       <div class="multi-bank-grid">
@@ -842,50 +824,70 @@
             <input type="checkbox" class="q-bank-chk" value="1">
             <span>Bank 001</span>
           </span>
-          <span class="bank-prefix-tag">1adminbal</span>
+          <span class="bank-prefix-tag" data-bank-tag="1">1bal</span>
         </label>
         <label class="multi-bank-box">
           <span class="chk-label">
             <input type="checkbox" class="q-bank-chk" value="7" checked>
             <span>Bank 007</span>
           </span>
-          <span class="bank-prefix-tag">7adminbal</span>
+          <span class="bank-prefix-tag" data-bank-tag="7">7bal</span>
         </label>
         <label class="multi-bank-box">
           <span class="chk-label">
             <input type="checkbox" class="q-bank-chk" value="8" checked>
             <span>Bank 008</span>
           </span>
-          <span class="bank-prefix-tag">8adminbal</span>
+          <span class="bank-prefix-tag" data-bank-tag="8">8bal</span>
         </label>
         <label class="multi-bank-box">
           <span class="chk-label">
             <input type="checkbox" class="q-bank-chk" value="9" checked>
             <span>Bank 009</span>
           </span>
-          <span class="bank-prefix-tag">9adminbal</span>
+          <span class="bank-prefix-tag" data-bank-tag="9">9bal</span>
         </label>
+      </div>
+
+      <div style="margin-top:10px;padding-top:10px;border-top:1px dashed #f0f1f2;">
+        <div class="section-title" id="t_qModeTitle" style="margin-bottom:7px;">查詢對象</div>
+        <div class="mode-group-3" id="qModeGroup">
+          <label class="mode-item">
+            <input type="radio" name="qMode" value="self" checked>
+            <span class="mode-label" id="t_qModeSelf">自身 (bal)</span>
+          </label>
+          <label class="mode-item">
+            <input type="radio" name="qMode" value="bank">
+            <span class="mode-label" id="t_qModeBank">銀行 (adminbal)</span>
+          </label>
+          <label class="mode-item">
+            <input type="radio" name="qMode" value="player">
+            <span class="mode-label" id="t_qModePlayer">玩家 (adminbal)</span>
+          </label>
+        </div>
       </div>
     </div>
 
-    <div class="card" id="qPlayerCard">
-      <div class="player-toggle-row">
-        <label class="chk-label">
-          <input type="checkbox" id="qUsePlayerChk">
-          <span id="t_qUsePlayerLabel">3. 附帶玩家名稱查詢</span>
-        </label>
-        <span style="font-size:12px;color:#8f959e;" id="t_qPlayerStatus">未勾選（查銀行資源量）</span>
-      </div>
+    <div class="card" id="qDetailCard">
       <div id="qPlayerInputWrap" class="player-input-wrap disabled">
+        <div class="section-title" id="t_qPlayerTitle">2. 玩家名稱 (adminbal player_name)</div>
         <input type="text" id="qPlayerName" class="text-input" placeholder="輸入玩家名稱（空格自動轉 _ ）" autocomplete="off" disabled>
-        <div class="name-hint"><span id="t_qPreviewLabel">格式化預覽：</span><span id="qFormattedName">Player_Name</span></div>
+        <div class="name-hint"><span id="t_qPreviewLabel">格式化預覽：</span><span id="qFormattedName">Player_1</span></div>
+      </div>
+
+      <div class="count-row" id="qChatRow">
+        <label class="chk-label">
+          <input type="checkbox" id="qChatChk" disabled>
+          <span id="t_qChatLabel">發在聯盟聊天中 (chat)</span>
+        </label>
+        <span class="option-note" id="t_qChatNote">僅「查銀行 (adminbal)」可用</span>
       </div>
     </div>
 
     <div class="card">
       <div class="section-title">
-        <span id="t_qOutTitle">4. 生成查詢指令 (最多 5 行)</span>
-        <span id="qLineCount">1 / 5 行</span>
+        <span id="t_qOutTitle">3. 生成查詢指令 (最多 5 行)</span>
+        <span id="qLineCount">3 / 5 行</span>
       </div>
       <textarea id="qOutputBox" class="output-area" readonly></textarea>
       <button id="qCopyBtn" class="btn-copy">一鍵複製指令</button>
@@ -977,9 +979,9 @@
       </div>
     </div>
 
-    <!-- chat / count / 延伸 -->
+    <!-- chat / count -->
     <div class="card">
-      <div class="section-title" id="t_fExtrasTitle">4. 發送方式、筆數與延伸</div>
+      <div class="section-title" id="t_fExtrasTitle">4. 發送方式與筆數</div>
 
       <div class="option-row">
         <label class="chk-label">
@@ -996,30 +998,72 @@
         </label>
         <input type="number" id="fCountInput" class="count-input" min="1" max="15" value="10" disabled>
       </div>
-
-      <div class="option-row">
-        <label class="chk-label">
-          <input type="checkbox" id="fHigherLvChk">
-          <span id="t_fHigherLvLabel">同時帶出 +1 等級搜尋</span>
-        </label>
-        <span class="option-note" id="t_fHigherLvNote">數字等級時有效</span>
-      </div>
     </div>
 
     <div class="card">
       <div class="section-title">
-        <span id="t_fOutTitle">5. 生成搜尋指令 (最多 5 行)</span>
+        <span id="t_fOutTitle">5. 生成搜尋指令</span>
         <span id="fLineCount">1 / 5 行</span>
       </div>
       <textarea id="fOutputBox" class="output-area" readonly></textarea>
       <button id="fCopyBtn" class="btn-copy">一鍵複製指令</button>
     </div>
   </section>
+
+  <!-- 5. 禮物統計（打怪與買禮包：stats / stats all / pstats <player>） -->
+  <section id="view-stats" class="view-section">
+    <div class="card">
+      <div class="section-title" id="t_stPrefixTitle">1. 選擇前綴 (Bank 001, 007-9 或 &amp;)</div>
+      <div class="prefix-5-group" id="stPrefixGroup">
+        <label class="bank-item"><input type="radio" name="stPrefix" value="&" checked><span class="bank-label">&amp;</span></label>
+        <label class="bank-item"><input type="radio" name="stPrefix" value="1"><span class="bank-label">001</span></label>
+        <label class="bank-item"><input type="radio" name="stPrefix" value="7"><span class="bank-label">007</span></label>
+        <label class="bank-item"><input type="radio" name="stPrefix" value="8"><span class="bank-label">008</span></label>
+        <label class="bank-item"><input type="radio" name="stPrefix" value="9"><span class="bank-label">009</span></label>
+      </div>
+
+      <div style="margin-top:10px;padding-top:10px;border-top:1px dashed #f0f1f2;">
+        <div class="section-title" id="t_stModeTitle" style="margin-bottom:7px;">統計範圍（狩獵與購買禮包）</div>
+        <div class="mode-group-3" id="stModeGroup">
+          <label class="mode-item">
+            <input type="radio" name="stMode" value="self" checked>
+            <span class="mode-label" id="t_stModeSelf">自己 (stats)</span>
+          </label>
+          <label class="mode-item">
+            <input type="radio" name="stMode" value="all">
+            <span class="mode-label" id="t_stModeAll">全盟 (stats all)</span>
+          </label>
+          <label class="mode-item">
+            <input type="radio" name="stMode" value="player">
+            <span class="mode-label" id="t_stModePlayer">玩家 (pstats)</span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" id="stPlayerCard">
+      <div id="stPlayerInputWrap" class="player-input-wrap disabled">
+        <div class="section-title" id="t_stPlayerTitle">2. 盟友玩家名稱 (pstats &lt;player&gt;)</div>
+        <input type="text" id="stPlayerName" class="text-input" placeholder="輸入玩家名稱（空格自動轉 _ ）" autocomplete="off" disabled>
+        <div class="name-hint"><span id="t_stPreviewLabel">格式化預覽：</span><span id="stFormattedName">Player_2</span></div>
+      </div>
+      <div class="name-hint" style="margin-top:8px;" id="t_stMailHint">機器人會透過郵件寄送禮物統計（狩獵與購買）；若開啟「上傳統計數據」，stats all 可改以檔案上傳。</div>
+    </div>
+
+    <div class="card">
+      <div class="section-title">
+        <span id="t_stOutTitle">3. 生成統計指令</span>
+        <span id="stLineCount">1 / 5 行</span>
+      </div>
+      <textarea id="stOutputBox" class="output-area" readonly></textarea>
+      <button id="stCopyBtn" class="btn-copy">一鍵複製指令</button>
+    </div>
+  </section>
 </div>
 
 <script>
   (() => {
-    const STORAGE_KEY = 'mint_bot_cmd_tool_v13';
+    const STORAGE_KEY = 'mint_bot_cmd_tool_v19';
     const STEP_UNIT = 100;
     const MAX_LINES = 5;
 
@@ -1059,18 +1103,21 @@
         tabSetbal: '2. 設置餘額',
         tabQuery: '3. 查詢餘額',
         tabFind: '4. 搜尋指令',
+        tabStats: '5. 禮物統計',
         menuTitle: '功能目錄',
         menuSetbalTitle: '2. 設置餘額 (setbal)',
         menuSetbalDesc: 'Bank 001、007-9 前綴，選擇玩家與資源數量',
         menuQueryTitle: '3. 查詢餘額 (bal / adminbal)',
-        menuQueryDesc: '支援 Bank 001、007-9 與 & 前綴查詢',
+        menuQueryDesc: '自身用 bal，銀行用 adminbal，指定玩家用 adminbal player_name',
         menuFindTitle: '4. 搜尋指令 (findtile / monster / nest)',
         menuFindDesc: '支援 Bank 001、007-9 與 & 前綴，一次一種範圍',
+        menuStatsTitle: '5. 禮物統計 (stats / pstats)',
+        menuStatsDesc: '盟友打怪與買禮包統計：自身 stats、全盟 stats all、指定玩家 pstats',
         badgeReady: '可用',
         guideCardTitle: '使用說明',
-        guide1: '所有指令皆帶前綴：設置餘額用 <span class="code-inline">Bank 001 / 007-9</span>；查詢與搜尋皆可使用 <span class="code-inline">Bank 001 / 007-9</span> 或 <span class="code-inline">&amp;</span>。',
-        guide2: '玩家名稱空白自動轉 <span class="code-inline">_</span>；資源滿 <span class="code-inline">1000m</span> 自動換算為 <span class="code-inline">1b</span>（例如 <span class="code-inline">1500</span> → <span class="code-inline">1.5b</span>）。',
-        guide3: '巢穴等級為 <span class="code-inline">1-6</span>，魔物與資源田為 <span class="code-inline">1-5</span>（深渊领主僅限 LV1）；魔物指令一律帶入簡體中文名稱，單次最多 <span class="code-inline">5</span> 行。',
+        guide1: '查自身餘額用 <span class="code-inline">bal</span>（如 <span class="code-inline">7bal</span>）；查銀行餘額用 <span class="code-inline">adminbal</span>（如 <span class="code-inline">7adminbal</span>，可選配 <span class="code-inline">chat</span>）；指定玩家查餘額用 <span class="code-inline">adminbal player_name</span>（如 <span class="code-inline">7adminbal Player_1</span>）。',
+        guide2: '禮物統計（狩獵與購買禮包）：查自己用 <span class="code-inline">stats</span>、查全盟摘要用 <span class="code-inline">stats all</span>、查特定玩家用 <span class="code-inline">pstats &lt;player&gt;</span>（如 <span class="code-inline">&amp;pstats Player_2</span>）。',
+        guide3: '玩家名稱空白自動轉 <span class="code-inline">_</span>；資源滿 <span class="code-inline">1000m</span> 自動換算為 <span class="code-inline">1b</span>（例如 <span class="code-inline">1500</span> → <span class="code-inline">1.5b</span>）；巢穴等級 <span class="code-inline">1-6</span>，魔物與資源田 <span class="code-inline">1-5</span>（深渊领主僅限 LV1）。',
         bankTitle: '1. 選擇銀行前綴 (Bank 001, 007-9)',
         playerTitle: '2. 玩家名稱 (Player Name)',
         playerPlaceholder: '輸入玩家名稱（空格自動轉 _ ）',
@@ -1084,18 +1131,18 @@
         ore: 'Ore (鐵礦)',
         gold: 'Gold (金幣)',
         outTitle: '4. 生成指令 (最多 5 行)',
-        qPrefixTitle: '1. 選擇前綴 (Bank 001, 007-9 或 &)',
-        qModeTitle: '查詢類型',
-        qModeBal: '自身餘額 (bal)',
-        qModeAdmin: '多倉／管理員 (adminbal)',
-        qBanksTitle: '2. 選擇銀行／倉號（支援多選）',
+        qBanksTitle: '1. 選擇銀行／倉號（支援多選）',
         qMaxHint: '最多 5 行',
-        qUsePlayerLabel: '3. 附帶玩家名稱查詢',
-        qPlayerEnabled: '已勾選（帶入玩家名）',
-        qPlayerDisabled: '未勾選（查銀行資源量）',
+        qModeTitle: '查詢對象',
+        qModeSelf: '自身 (bal)',
+        qModeBank: '銀行 (adminbal)',
+        qModePlayer: '玩家 (adminbal)',
+        qPlayerTitle: '2. 玩家名稱 (adminbal player_name)',
         qPlayerPlaceholder: '輸入玩家名稱（空格自動轉 _ ）',
         qPreviewLabel: '格式化預覽：',
-        qOutTitle: '4. 生成查詢指令 (最多 5 行)',
+        qChatLabel: '發在聯盟聊天中 (chat)',
+        qChatNote: '僅「查銀行 (adminbal)」可用',
+        qOutTitle: '3. 生成查詢指令 (最多 5 行)',
         fPrefixTitle: '1. 選擇前綴 (Bank 001, 007-9 或 &)',
         fCatTitle: '搜尋目標類型',
         fCatTile: '資源田 (tile)',
@@ -1108,13 +1155,21 @@
         fMonsterTitle: '2. 選擇魔物（指令生成簡中）',
         fLvTitle: '3. 等級 (level)',
         fLvLockHint: '僅限 LV1',
-        fExtrasTitle: '4. 發送方式、筆數與延伸',
+        fExtrasTitle: '4. 發送方式與筆數',
         fChatLabel: '發送至聊天頻道 (chat)',
         fChatNote: '不勾選則改用寄信方式',
         fUseCountLabel: '指定結果筆數 (count 1-15)',
-        fHigherLvLabel: '同時帶出 +1 等級搜尋',
-        fHigherLvNote: '數字等級時有效',
-        fOutTitle: '5. 生成搜尋指令 (最多 5 行)',
+        fOutTitle: '5. 生成搜尋指令',
+        stPrefixTitle: '1. 選擇前綴 (Bank 001, 007-9 或 &)',
+        stModeTitle: '統計範圍（狩獵與購買禮包）',
+        stModeSelf: '自己 (stats)',
+        stModeAll: '全盟 (stats all)',
+        stModePlayer: '玩家 (pstats)',
+        stPlayerTitle: '2. 盟友玩家名稱 (pstats <player>)',
+        stPlayerPlaceholder: '輸入玩家名稱（空格自動轉 _ ）',
+        stPreviewLabel: '格式化預覽：',
+        stMailHint: '機器人會透過郵件寄送禮物統計（狩獵與購買）；若開啟「上傳統計數據」，stats all 可改以檔案上傳。',
+        stOutTitle: '3. 生成統計指令',
         lineSuffix: ' 行',
         copyBtn: '一鍵複製指令',
         copiedBtn: '已複製指令 ✓',
@@ -1126,18 +1181,21 @@
         tabSetbal: '2. 设置余额',
         tabQuery: '3. 查询余额',
         tabFind: '4. 搜索指令',
+        tabStats: '5. 礼物统计',
         menuTitle: '功能目录',
         menuSetbalTitle: '2. 设置余额 (setbal)',
         menuSetbalDesc: 'Bank 001、007-9 前缀，选择玩家与资源数量',
         menuQueryTitle: '3. 查询余额 (bal / adminbal)',
-        menuQueryDesc: '支持 Bank 001、007-9 与 & 前缀查询',
+        menuQueryDesc: '自身用 bal，银行用 adminbal，指定玩家用 adminbal player_name',
         menuFindTitle: '4. 搜索指令 (findtile / monster / nest)',
         menuFindDesc: '支持 Bank 001、007-9 与 & 前缀，一次一种范围',
+        menuStatsTitle: '5. 礼物统计 (stats / pstats)',
+        menuStatsDesc: '盟友打怪与买礼包统计：自身 stats、全盟 stats all、指定玩家 pstats',
         badgeReady: '可用',
         guideCardTitle: '使用说明',
-        guide1: '所有指令皆带前缀：设置余额用 <span class="code-inline">Bank 001 / 007-9</span>；查询与搜索皆可使用 <span class="code-inline">Bank 001 / 007-9</span> 或 <span class="code-inline">&amp;</span>。',
-        guide2: '玩家名称空格自动转 <span class="code-inline">_</span>；资源满 <span class="code-inline">1000m</span> 自动换算为 <span class="code-inline">1b</span>（例如 <span class="code-inline">1500</span> → <span class="code-inline">1.5b</span>）。',
-        guide3: '巢穴等级为 <span class="code-inline">1-6</span>，魔物与资源田为 <span class="code-inline">1-5</span>（深渊领主仅限 LV1）；魔物指令一律带入简体中文名称，单次最多 <span class="code-inline">5</span> 行。',
+        guide1: '查自身余额用 <span class="code-inline">bal</span>（如 <span class="code-inline">7bal</span>）；查银行余额用 <span class="code-inline">adminbal</span>（如 <span class="code-inline">7adminbal</span>，可选配 <span class="code-inline">chat</span>）；指定玩家查余额用 <span class="code-inline">adminbal player_name</span>（如 <span class="code-inline">7adminbal Player_1</span>）。',
+        guide2: '礼物统计（狩猎与购买礼包）：查自己用 <span class="code-inline">stats</span>、查全盟摘要用 <span class="code-inline">stats all</span>、查特定玩家用 <span class="code-inline">pstats &lt;player&gt;</span>（如 <span class="code-inline">&amp;pstats Player_2</span>）。',
+        guide3: '玩家名称空格自动转 <span class="code-inline">_</span>；资源满 <span class="code-inline">1000m</span> 自动换算为 <span class="code-inline">1b</span>（例如 <span class="code-inline">1500</span> → <span class="code-inline">1.5b</span>）；巢穴等级 <span class="code-inline">1-6</span>，魔物与资源田 <span class="code-inline">1-5</span>（深渊领主仅限 LV1）。',
         bankTitle: '1. 选择银行前缀 (Bank 001, 007-9)',
         playerTitle: '2. 玩家名称 (Player Name)',
         playerPlaceholder: '输入玩家名称（空格自动转 _ ）',
@@ -1151,18 +1209,18 @@
         ore: 'Ore (铁矿)',
         gold: 'Gold (金币)',
         outTitle: '4. 生成指令 (最多 5 行)',
-        qPrefixTitle: '1. 选择前缀 (Bank 001, 007-9 或 &)',
-        qModeTitle: '查询类型',
-        qModeBal: '自身余额 (bal)',
-        qModeAdmin: '多仓／管理员 (adminbal)',
-        qBanksTitle: '2. 选择银行／仓号（支持多选）',
+        qBanksTitle: '1. 选择银行／仓号（支持多选）',
         qMaxHint: '最多 5 行',
-        qUsePlayerLabel: '3. 附带玩家名称查询',
-        qPlayerEnabled: '已勾选（带入玩家名）',
-        qPlayerDisabled: '未勾选（查银行资源量）',
+        qModeTitle: '查询对象',
+        qModeSelf: '自身 (bal)',
+        qModeBank: '银行 (adminbal)',
+        qModePlayer: '玩家 (adminbal)',
+        qPlayerTitle: '2. 玩家名称 (adminbal player_name)',
         qPlayerPlaceholder: '输入玩家名称（空格自动转 _ ）',
         qPreviewLabel: '格式化预览：',
-        qOutTitle: '4. 生成查询指令 (最多 5 行)',
+        qChatLabel: '发在联盟聊天中 (chat)',
+        qChatNote: '仅「查银行 (adminbal)」可用',
+        qOutTitle: '3. 生成查询指令 (最多 5 行)',
         fPrefixTitle: '1. 选择前缀 (Bank 001, 007-9 或 &)',
         fCatTitle: '搜索目标类型',
         fCatTile: '资源田 (tile)',
@@ -1175,13 +1233,21 @@
         fMonsterTitle: '2. 选择魔物（指令生成简中）',
         fLvTitle: '3. 等级 (level)',
         fLvLockHint: '仅限 LV1',
-        fExtrasTitle: '4. 发送方式、笔数与延伸',
+        fExtrasTitle: '4. 发送方式与笔数',
         fChatLabel: '发送到聊天频道 (chat)',
         fChatNote: '不勾选则改用寄信方式',
         fUseCountLabel: '指定结果笔数 (count 1-15)',
-        fHigherLvLabel: '同时带出 +1 等级搜索',
-        fHigherLvNote: '数字等级时有效',
-        fOutTitle: '5. 生成搜索指令 (最多 5 行)',
+        fOutTitle: '5. 生成搜索指令',
+        stPrefixTitle: '1. 选择前缀 (Bank 001, 007-9 或 &)',
+        stModeTitle: '统计范围（狩猎与购买礼包）',
+        stModeSelf: '自己 (stats)',
+        stModeAll: '全盟 (stats all)',
+        stModePlayer: '玩家 (pstats)',
+        stPlayerTitle: '2. 盟友玩家名称 (pstats <player>)',
+        stPlayerPlaceholder: '输入玩家名称（空格自动转 _ ）',
+        stPreviewLabel: '格式化预览：',
+        stMailHint: '机器人会通过邮件寄送礼物统计（狩猎与购买）；若开启「上传统计数据」，stats all 可改以文件上传。',
+        stOutTitle: '3. 生成统计指令',
         lineSuffix: ' 行',
         copyBtn: '一键复制指令',
         copiedBtn: '已复制指令 ✓',
@@ -1193,18 +1259,21 @@
         tabSetbal: '2. Set Balance',
         tabQuery: '3. Query Balance',
         tabFind: '4. Search',
+        tabStats: '5. Gift Stats',
         menuTitle: 'Directory',
         menuSetbalTitle: '2. Set Balance (setbal)',
         menuSetbalDesc: 'Bank 001, 007-9 prefixes, player name & amounts',
         menuQueryTitle: '3. Query Balance (bal / adminbal)',
-        menuQueryDesc: 'Supports Bank 001, 007-9 & & prefixes',
+        menuQueryDesc: 'bal for self, adminbal for bank, adminbal player_name for player',
         menuFindTitle: '4. Search Commands (findtile / monster / nest)',
         menuFindDesc: 'Supports Bank 001, 007-9 & & prefixes, one scope at a time',
+        menuStatsTitle: '5. Gift Stats (stats / pstats)',
+        menuStatsDesc: 'Hunt & pack gift stats: self stats, guild stats all, player pstats',
         badgeReady: 'Ready',
         guideCardTitle: 'How to Use',
-        guide1: 'All commands include a prefix: Set Balance uses <span class="code-inline">Bank 001 / 007-9</span>; Query and Search support <span class="code-inline">Bank 001 / 007-9</span> or <span class="code-inline">&amp;</span>.',
-        guide2: 'Spaces in player names become <span class="code-inline">_</span>; <span class="code-inline">1000m</span> or more converts to <span class="code-inline">b</span> (e.g., <span class="code-inline">1500</span> → <span class="code-inline">1.5b</span>).',
-        guide3: 'Nests use levels <span class="code-inline">1-6</span>, tiles and monsters use <span class="code-inline">1-5</span> (Phantom Knight LV1 only). Monster commands use Simplified Chinese names, up to <span class="code-inline">5</span> lines.',
+        guide1: 'Use <span class="code-inline">bal</span> for own balance (e.g. <span class="code-inline">7bal</span>), <span class="code-inline">adminbal</span> for bank balance (e.g. <span class="code-inline">7adminbal</span>, optional <span class="code-inline">chat</span>), and <span class="code-inline">adminbal player_name</span> for a player (e.g. <span class="code-inline">7adminbal Player_1</span>).',
+        guide2: 'Gift stats (hunts &amp; purchases): <span class="code-inline">stats</span> for self, <span class="code-inline">stats all</span> for guild summary, and <span class="code-inline">pstats &lt;player&gt;</span> for a member (e.g. <span class="code-inline">&amp;pstats Player_2</span>).',
+        guide3: 'Spaces in player names become <span class="code-inline">_</span>; <span class="code-inline">1000m</span> or more converts to <span class="code-inline">b</span> (e.g., <span class="code-inline">1500</span> → <span class="code-inline">1.5b</span>); nests <span class="code-inline">1-6</span>, tiles &amp; monsters <span class="code-inline">1-5</span> (Phantom Knight LV1 only).',
         bankTitle: '1. Select Bank Prefix (Bank 001, 007-9)',
         playerTitle: '2. Player Name',
         playerPlaceholder: 'Enter player name (spaces become _ )',
@@ -1218,18 +1287,18 @@
         ore: 'Ore',
         gold: 'Gold',
         outTitle: '4. Generated Commands (Max 5 Lines)',
-        qPrefixTitle: '1. Select Prefix (Bank 001, 007-9 or &)',
-        qModeTitle: 'Query Mode',
-        qModeBal: 'Own Balance (bal)',
-        qModeAdmin: 'Multi-Bank / Admin (adminbal)',
-        qBanksTitle: '2. Select Banks (Multi-select)',
+        qBanksTitle: '1. Select Banks (Multi-select)',
         qMaxHint: 'Max 5 lines',
-        qUsePlayerLabel: '3. Include Player Name',
-        qPlayerEnabled: 'Checked (include player)',
-        qPlayerDisabled: 'Unchecked (bank stock)',
+        qModeTitle: 'Query Target',
+        qModeSelf: 'Self (bal)',
+        qModeBank: 'Bank (adminbal)',
+        qModePlayer: 'Player (adminbal)',
+        qPlayerTitle: '2. Player Name (adminbal player_name)',
         qPlayerPlaceholder: 'Enter player name (spaces become _ )',
         qPreviewLabel: 'Formatted: ',
-        qOutTitle: '4. Generated Query Commands (Max 5 Lines)',
+        qChatLabel: 'Post in guild chat (chat)',
+        qChatNote: 'Available for bank (adminbal)',
+        qOutTitle: '3. Generated Query Commands (Max 5 Lines)',
         fPrefixTitle: '1. Select Prefix (Bank 001, 007-9 or &)',
         fCatTitle: 'Search Target',
         fCatTile: 'Tile (tile)',
@@ -1242,13 +1311,21 @@
         fMonsterTitle: '2. Select Monster (Outputs CN)',
         fLvTitle: '3. Level',
         fLvLockHint: 'LV1 Only',
-        fExtrasTitle: '4. Delivery, Count & Extras',
+        fExtrasTitle: '4. Delivery & Count',
         fChatLabel: 'Send to Chat Channel (chat)',
         fChatNote: 'Uncheck to use mail delivery',
         fUseCountLabel: 'Specify Result Count (count 1-15)',
-        fHigherLvLabel: 'Also include +1 Level',
-        fHigherLvNote: 'For numeric levels',
-        fOutTitle: '5. Generated Search Commands (Max 5 Lines)',
+        fOutTitle: '5. Generated Search Commands',
+        stPrefixTitle: '1. Select Prefix (Bank 001, 007-9 or &)',
+        stModeTitle: 'Stats Scope (Hunts & Purchases)',
+        stModeSelf: 'Self (stats)',
+        stModeAll: 'Guild (stats all)',
+        stModePlayer: 'Player (pstats)',
+        stPlayerTitle: '2. Member Name (pstats <player>)',
+        stPlayerPlaceholder: 'Enter player name (spaces become _ )',
+        stPreviewLabel: 'Formatted: ',
+        stMailHint: 'Sent via in-game mail (hunts &amp; purchases); stats all may upload a file if enabled.',
+        stOutTitle: '3. Generated Stats Command',
         lineSuffix: ' lines',
         copyBtn: 'Copy Commands',
         copiedBtn: 'Copied ✓',
@@ -1265,15 +1342,15 @@
       lineCount: document.getElementById('lineCount'),
       copyBtn: document.getElementById('copyBtn'),
 
-      qPrefixRadios: Array.from(document.querySelectorAll('input[name="qPrefix"]')),
-      qModeRadios: Array.from(document.querySelectorAll('input[name="qMode"]')),
       qBanksCard: document.getElementById('qBanksCard'),
-      qPlayerCard: document.getElementById('qPlayerCard'),
+      qDetailCard: document.getElementById('qDetailCard'),
       qBankChks: Array.from(document.querySelectorAll('.q-bank-chk')),
-      qUsePlayerChk: document.getElementById('qUsePlayerChk'),
+      qBankTags: Array.from(document.querySelectorAll('[data-bank-tag]')),
+      qModeRadios: Array.from(document.querySelectorAll('input[name="qMode"]')),
       qPlayerInputWrap: document.getElementById('qPlayerInputWrap'),
       qPlayerInput: document.getElementById('qPlayerName'),
       qFormattedName: document.getElementById('qFormattedName'),
+      qChatChk: document.getElementById('qChatChk'),
       qOutputBox: document.getElementById('qOutputBox'),
       qLineCount: document.getElementById('qLineCount'),
       qCopyBtn: document.getElementById('qCopyBtn'),
@@ -1291,10 +1368,18 @@
       fChatChk: document.getElementById('fChatChk'),
       fUseCountChk: document.getElementById('fUseCountChk'),
       fCountInput: document.getElementById('fCountInput'),
-      fHigherLvChk: document.getElementById('fHigherLvChk'),
       fOutputBox: document.getElementById('fOutputBox'),
       fLineCount: document.getElementById('fLineCount'),
       fCopyBtn: document.getElementById('fCopyBtn'),
+
+      stPrefixRadios: Array.from(document.querySelectorAll('input[name="stPrefix"]')),
+      stModeRadios: Array.from(document.querySelectorAll('input[name="stMode"]')),
+      stPlayerInputWrap: document.getElementById('stPlayerInputWrap'),
+      stPlayerInput: document.getElementById('stPlayerName'),
+      stFormattedName: document.getElementById('stFormattedName'),
+      stOutputBox: document.getElementById('stOutputBox'),
+      stLineCount: document.getElementById('stLineCount'),
+      stCopyBtn: document.getElementById('stCopyBtn'),
 
       langBtns: Array.from(document.querySelectorAll('.lang-btn')),
       navTabs: Array.from(document.querySelectorAll('.nav-tab')),
@@ -1308,6 +1393,7 @@
     let copyTimer = null;
     let qCopyTimer = null;
     let fCopyTimer = null;
+    let stCopyTimer = null;
 
     function renderMonsterRadios() {
       dom.fMonsterGrid.innerHTML = MONSTERS.map((m, idx) => `
@@ -1343,7 +1429,7 @@
       return num + 'm';
     }
 
-    function formatPlayerName(rawVal, fallback = 'Player_Name') {
+    function formatPlayerName(rawVal, fallback = 'Player_1') {
       const trimmed = (rawVal || '').trim();
       return trimmed ? trimmed.replace(/\s+/g, '_') : fallback;
     }
@@ -1371,6 +1457,7 @@
       document.getElementById('tab_setbal').textContent = dict.tabSetbal;
       document.getElementById('tab_query').textContent = dict.tabQuery;
       document.getElementById('tab_find').textContent = dict.tabFind;
+      document.getElementById('tab_stats').textContent = dict.tabStats;
 
       document.getElementById('t_menuTitle').textContent = dict.menuTitle;
       document.getElementById('t_menuSetbalTitle').textContent = dict.menuSetbalTitle;
@@ -1379,9 +1466,12 @@
       document.getElementById('t_menuQueryDesc').textContent = dict.menuQueryDesc;
       document.getElementById('t_menuFindTitle').textContent = dict.menuFindTitle;
       document.getElementById('t_menuFindDesc').textContent = dict.menuFindDesc;
+      document.getElementById('t_menuStatsTitle').textContent = dict.menuStatsTitle;
+      document.getElementById('t_menuStatsDesc').textContent = dict.menuStatsDesc;
       document.getElementById('t_badgeReady1').textContent = dict.badgeReady;
       document.getElementById('t_badgeReady2').textContent = dict.badgeReady;
       document.getElementById('t_badgeReady3').textContent = dict.badgeReady;
+      document.getElementById('t_badgeReady4').textContent = dict.badgeReady;
 
       document.getElementById('t_guideCardTitle').textContent = dict.guideCardTitle;
       document.getElementById('t_guide1').innerHTML = dict.guide1;
@@ -1402,18 +1492,17 @@
       document.getElementById('t_gold').textContent = dict.gold;
       document.getElementById('t_outTitle').textContent = dict.outTitle;
 
-      document.getElementById('t_qPrefixTitle').textContent = dict.qPrefixTitle;
-      document.getElementById('t_qModeTitle').textContent = dict.qModeTitle;
-      document.getElementById('t_qModeBal').textContent = dict.qModeBal;
-      document.getElementById('t_qModeAdmin').textContent = dict.qModeAdmin;
       document.getElementById('t_qBanksTitle').textContent = dict.qBanksTitle;
       document.getElementById('t_qMaxHint').textContent = dict.qMaxHint;
-      document.getElementById('t_qUsePlayerLabel').textContent = dict.qUsePlayerLabel;
-      document.getElementById('t_qPlayerStatus').textContent = dom.qUsePlayerChk.checked
-        ? dict.qPlayerEnabled
-        : dict.qPlayerDisabled;
+      document.getElementById('t_qModeTitle').textContent = dict.qModeTitle;
+      document.getElementById('t_qModeSelf').textContent = dict.qModeSelf;
+      document.getElementById('t_qModeBank').textContent = dict.qModeBank;
+      document.getElementById('t_qModePlayer').textContent = dict.qModePlayer;
+      document.getElementById('t_qPlayerTitle').textContent = dict.qPlayerTitle;
       dom.qPlayerInput.placeholder = dict.qPlayerPlaceholder;
       document.getElementById('t_qPreviewLabel').textContent = dict.qPreviewLabel;
+      document.getElementById('t_qChatLabel').textContent = dict.qChatLabel;
+      document.getElementById('t_qChatNote').textContent = dict.qChatNote;
       document.getElementById('t_qOutTitle').textContent = dict.qOutTitle;
 
       document.getElementById('t_fPrefixTitle').textContent = dict.fPrefixTitle;
@@ -1432,13 +1521,22 @@
       document.getElementById('t_fChatLabel').textContent = dict.fChatLabel;
       document.getElementById('t_fChatNote').textContent = dict.fChatNote;
       document.getElementById('t_fUseCountLabel').textContent = dict.fUseCountLabel;
-      document.getElementById('t_fHigherLvLabel').textContent = dict.fHigherLvLabel;
-      document.getElementById('t_fHigherLvNote').textContent = dict.fHigherLvNote;
       document.getElementById('t_fOutTitle').textContent = dict.fOutTitle;
+
+      document.getElementById('t_stPrefixTitle').textContent = dict.stPrefixTitle;
+      document.getElementById('t_stModeTitle').textContent = dict.stModeTitle;
+      document.getElementById('t_stModeSelf').textContent = dict.stModeSelf;
+      document.getElementById('t_stModeAll').textContent = dict.stModeAll;
+      document.getElementById('t_stModePlayer').textContent = dict.stModePlayer;
+      document.getElementById('t_stPlayerTitle').textContent = dict.stPlayerTitle;
+      dom.stPlayerInput.placeholder = dict.stPlayerPlaceholder;
+      document.getElementById('t_stPreviewLabel').textContent = dict.stPreviewLabel;
+      document.getElementById('t_stMailHint').textContent = dict.stMailHint;
+      document.getElementById('t_stOutTitle').textContent = dict.stOutTitle;
 
       updateMonsterLabels(currentLang);
 
-      [dom.copyBtn, dom.qCopyBtn, dom.fCopyBtn].forEach(btn => {
+      [dom.copyBtn, dom.qCopyBtn, dom.fCopyBtn, dom.stCopyBtn].forEach(btn => {
         if (!btn.classList.contains('copied')) {
           btn.textContent = dict.copyBtn;
         }
@@ -1452,15 +1550,16 @@
     function saveState() {
       try {
         const activeBank = dom.bankRadios.find(r => r.checked);
-        const activeQPrefix = dom.qPrefixRadios.find(r => r.checked);
-        const activeQMode = dom.qModeRadios.find(r => r.checked);
         const selectedQBanks = dom.qBankChks.filter(c => c.checked).map(c => c.value);
+        const activeQMode = dom.qModeRadios.find(r => r.checked);
         const activeFPrefix = dom.fPrefixRadios.find(r => r.checked);
         const activeFCat = dom.fCatRadios.find(r => r.checked);
         const activeFScope = dom.fScopeRadios.find(r => r.checked);
         const activeFType = dom.fTypeRadios.find(r => r.checked);
         const activeMonster = getMonsterRadios().find(r => r.checked);
         const activeFLv = dom.fLvRadios.find(r => r.checked);
+        const activeStPrefix = dom.stPrefixRadios.find(r => r.checked);
+        const activeStMode = dom.stModeRadios.find(r => r.checked);
         const rss = {};
 
         getRows().forEach(row => {
@@ -1478,11 +1577,10 @@
           bank: activeBank ? activeBank.value : '1',
           playerName: dom.playerInput.value,
           rss,
-          qPrefix: activeQPrefix ? activeQPrefix.value : '&',
-          qMode: activeQMode ? activeQMode.value : 'bal',
           qBanks: selectedQBanks,
-          qUsePlayer: dom.qUsePlayerChk.checked,
+          qMode: activeQMode ? activeQMode.value : 'self',
           qPlayerName: dom.qPlayerInput.value,
+          qChat: dom.qChatChk.checked,
           fPrefix: activeFPrefix ? activeFPrefix.value : '&',
           fCat: activeFCat ? activeFCat.value : 'tile',
           fScope: activeFScope ? activeFScope.value : 'local',
@@ -1492,7 +1590,9 @@
           fChat: dom.fChatChk.checked,
           fUseCount: dom.fUseCountChk.checked,
           fCount: dom.fCountInput.value,
-          fHigherLv: dom.fHigherLvChk.checked
+          stPrefix: activeStPrefix ? activeStPrefix.value : '&',
+          stMode: activeStMode ? activeStMode.value : 'self',
+          stPlayerName: dom.stPlayerInput.value
         }));
       } catch (_) {}
     }
@@ -1526,24 +1626,20 @@
           });
         }
 
-        if (state.qPrefix) {
-          const qpTarget = dom.qPrefixRadios.find(r => r.value === String(state.qPrefix));
-          if (qpTarget) qpTarget.checked = true;
-        }
-        if (state.qMode) {
-          const modeTarget = dom.qModeRadios.find(r => r.value === String(state.qMode));
-          if (modeTarget) modeTarget.checked = true;
-        }
         if (Array.isArray(state.qBanks)) {
           dom.qBankChks.forEach(chk => {
             chk.checked = state.qBanks.includes(chk.value);
           });
         }
-        if (typeof state.qUsePlayer === 'boolean') {
-          dom.qUsePlayerChk.checked = state.qUsePlayer;
+        if (state.qMode) {
+          const qmTarget = dom.qModeRadios.find(r => r.value === String(state.qMode));
+          if (qmTarget) qmTarget.checked = true;
         }
         if (typeof state.qPlayerName === 'string') {
           dom.qPlayerInput.value = state.qPlayerName;
+        }
+        if (typeof state.qChat === 'boolean') {
+          dom.qChatChk.checked = state.qChat;
         }
 
         if (state.fPrefix) {
@@ -1573,7 +1669,18 @@
         if (typeof state.fChat === 'boolean') dom.fChatChk.checked = state.fChat;
         if (typeof state.fUseCount === 'boolean') dom.fUseCountChk.checked = state.fUseCount;
         if (state.fCount !== undefined && state.fCount !== '') dom.fCountInput.value = state.fCount;
-        if (typeof state.fHigherLv === 'boolean') dom.fHigherLvChk.checked = state.fHigherLv;
+
+        if (state.stPrefix) {
+          const stpTarget = dom.stPrefixRadios.find(r => r.value === String(state.stPrefix));
+          if (stpTarget) stpTarget.checked = true;
+        }
+        if (state.stMode) {
+          const stmTarget = dom.stModeRadios.find(r => r.value === String(state.stMode));
+          if (stmTarget) stmTarget.checked = true;
+        }
+        if (typeof state.stPlayerName === 'string') {
+          dom.stPlayerInput.value = state.stPlayerName;
+        }
 
         const allChks = getRows().map(r => r.querySelector('.rss-chk'));
         dom.chkAll.checked = allChks.every(c => c.checked);
@@ -1604,36 +1711,36 @@
     }
 
     function syncQueryCommands() {
-      const activePrefix = dom.qPrefixRadios.find(r => r.checked);
-      const prefix = activePrefix ? activePrefix.value : '&';
       const activeMode = dom.qModeRadios.find(r => r.checked);
-      const mode = activeMode ? activeMode.value : 'bal';
-      const usePlayer = dom.qUsePlayerChk.checked;
-      const formattedQPlayer = formatPlayerName(dom.qPlayerInput.value, 'Player_Name');
+      const qMode = activeMode ? activeMode.value : 'self';
+      const isPlayerMode = qMode === 'player';
+      const isBankMode = qMode === 'bank';
+      const formattedQPlayer = formatPlayerName(dom.qPlayerInput.value, 'Player_1');
+      const useChat = isBankMode && dom.qChatChk.checked;
 
-      dom.qPlayerInput.disabled = !usePlayer;
-      dom.qPlayerInputWrap.classList.toggle('disabled', !usePlayer);
-      document.getElementById('t_qPlayerStatus').textContent = usePlayer
-        ? I18N[currentLang].qPlayerEnabled
-        : I18N[currentLang].qPlayerDisabled;
+      dom.qPlayerInput.disabled = !isPlayerMode;
+      dom.qPlayerInputWrap.classList.toggle('disabled', !isPlayerMode);
+      dom.qChatChk.disabled = !isBankMode;
       dom.qFormattedName.textContent = formattedQPlayer;
 
-      dom.qBanksCard.style.display = mode === 'adminbal' ? 'block' : 'none';
-      dom.qPlayerCard.style.display = mode === 'adminbal' ? 'block' : 'none';
+      dom.qBankTags.forEach(tag => {
+        const bNum = tag.dataset.bankTag;
+        tag.textContent = qMode === 'self' ? `${bNum}bal` : `${bNum}adminbal`;
+      });
 
       const lines = [];
-      if (mode === 'bal') {
-        lines.push(`${prefix}bal`);
-      } else {
-        dom.qBankChks.forEach(chk => {
-          if (chk.checked && lines.length < MAX_LINES) {
-            const cmd = usePlayer
-              ? `${prefix}adminbal ${formattedQPlayer} bank:${chk.value}`
-              : `${prefix}adminbal bank:${chk.value}`;
-            lines.push(cmd);
+      dom.qBankChks.forEach(chk => {
+        if (chk.checked && lines.length < MAX_LINES) {
+          const bankNum = chk.value;
+          if (qMode === 'self') {
+            lines.push(`${bankNum}bal`);
+          } else if (qMode === 'bank') {
+            lines.push(useChat ? `${bankNum}adminbal chat` : `${bankNum}adminbal`);
+          } else {
+            lines.push(`${bankNum}adminbal ${formattedQPlayer}`);
           }
-        });
-      }
+        }
+      });
 
       dom.qOutputBox.value = lines.join('\n');
       dom.qLineCount.textContent = `${lines.length} / ${MAX_LINES}${I18N[currentLang].lineSuffix}`;
@@ -1713,7 +1820,6 @@
       const isChat = dom.fChatChk.checked;
       const useCount = dom.fUseCountChk.checked;
       const countVal = sanitizeCount(dom.fCountInput.value);
-      const includeHigherLv = !isLv1Only && dom.fHigherLvChk.checked;
 
       dom.fTileTypeCard.style.display = cat === 'tile' ? 'block' : 'none';
       dom.fMonsterCard.style.display = cat === 'monster' ? 'block' : 'none';
@@ -1722,36 +1828,40 @@
       const isNumericLv = /^[1-6]$/.test(baseLv);
       dom.fUseCountChk.disabled = !(cat === 'tile' && isChat && isNumericLv);
       dom.fCountInput.disabled = !(cat === 'tile' && isChat && isNumericLv && useCount);
-      dom.fHigherLvChk.disabled = isLv1Only || !isNumericLv;
 
-      const levels = [baseLv];
-      if (includeHigherLv && isNumericLv) {
-        const nextLv = parseInt(baseLv, 10) + 1;
-        if (nextLv <= maxLv) levels.push(String(nextLv));
+      const cmd = buildSearchCmd(prefix, cat, isLocal, typeVal, monsterObj.cn, baseLv, isChat, useCount, countVal);
+      dom.fOutputBox.value = cmd;
+      dom.fLineCount.textContent = `1 / ${MAX_LINES}${I18N[currentLang].lineSuffix}`;
+    }
+
+    function syncStatsCommands() {
+      const activePrefix = dom.stPrefixRadios.find(r => r.checked);
+      const activeMode = dom.stModeRadios.find(r => r.checked);
+      const prefix = activePrefix ? activePrefix.value : '&';
+      const stMode = activeMode ? activeMode.value : 'self';
+      const isPlayerMode = stMode === 'player';
+      const formattedStPlayer = formatPlayerName(dom.stPlayerInput.value, 'Player_2');
+
+      dom.stPlayerInput.disabled = !isPlayerMode;
+      dom.stPlayerInputWrap.classList.toggle('disabled', !isPlayerMode);
+      dom.stFormattedName.textContent = formattedStPlayer;
+
+      let cmd = `${prefix}stats`;
+      if (stMode === 'all') {
+        cmd = `${prefix}stats all`;
+      } else if (stMode === 'player') {
+        cmd = `${prefix}pstats ${formattedStPlayer}`;
       }
 
-      const lines = [];
-      const seen = new Set();
-
-      const pushUnique = cmd => {
-        if (lines.length < MAX_LINES && !seen.has(cmd)) {
-          seen.add(cmd);
-          lines.push(cmd);
-        }
-      };
-
-      for (const lv of levels) {
-        pushUnique(buildSearchCmd(prefix, cat, isLocal, typeVal, monsterObj.cn, lv, isChat, useCount, countVal));
-      }
-
-      dom.fOutputBox.value = lines.join('\n');
-      dom.fLineCount.textContent = `${lines.length} / ${MAX_LINES}${I18N[currentLang].lineSuffix}`;
+      dom.stOutputBox.value = cmd;
+      dom.stLineCount.textContent = `1 / ${MAX_LINES}${I18N[currentLang].lineSuffix}`;
     }
 
     function syncAll() {
       syncCommands();
       syncQueryCommands();
       syncFindCommands();
+      syncStatsCommands();
       saveState();
     }
 
@@ -1760,7 +1870,7 @@
       const done = () => {
         btnEl.textContent = I18N[currentLang].copiedBtn;
         btnEl.classList.add('copied');
-        const prevTimer = slot === 'q' ? qCopyTimer : slot === 'f' ? fCopyTimer : copyTimer;
+        const prevTimer = slot === 'q' ? qCopyTimer : slot === 'f' ? fCopyTimer : slot === 'st' ? stCopyTimer : copyTimer;
         clearTimeout(prevTimer);
         const nextTimer = setTimeout(() => {
           btnEl.textContent = I18N[currentLang].copyBtn;
@@ -1768,6 +1878,7 @@
         }, 1200);
         if (slot === 'q') qCopyTimer = nextTimer;
         else if (slot === 'f') fCopyTimer = nextTimer;
+        else if (slot === 'st') stCopyTimer = nextTimer;
         else copyTimer = nextTimer;
       };
 
@@ -1845,11 +1956,10 @@
       dom.bankRadios.forEach(radio => radio.addEventListener('change', syncAll));
       dom.playerInput.addEventListener('input', syncAll);
 
-      dom.qPrefixRadios.forEach(radio => radio.addEventListener('change', syncAll));
-      dom.qModeRadios.forEach(radio => radio.addEventListener('change', syncAll));
       dom.qBankChks.forEach(chk => chk.addEventListener('change', syncAll));
-      dom.qUsePlayerChk.addEventListener('change', syncAll);
+      dom.qModeRadios.forEach(radio => radio.addEventListener('change', syncAll));
       dom.qPlayerInput.addEventListener('input', syncAll);
+      dom.qChatChk.addEventListener('change', syncAll);
 
       dom.fPrefixRadios.forEach(radio => radio.addEventListener('change', syncAll));
       dom.fCatRadios.forEach(radio => radio.addEventListener('change', syncAll));
@@ -1858,13 +1968,18 @@
       dom.fMonsterGrid.addEventListener('change', syncAll);
       dom.fLvRadios.forEach(radio => radio.addEventListener('change', syncAll));
       dom.fCountInput.addEventListener('input', syncAll);
-      [dom.fChatChk, dom.fUseCountChk, dom.fHigherLvChk].forEach(chk => {
+      [dom.fChatChk, dom.fUseCountChk].forEach(chk => {
         chk.addEventListener('change', syncAll);
       });
+
+      dom.stPrefixRadios.forEach(radio => radio.addEventListener('change', syncAll));
+      dom.stModeRadios.forEach(radio => radio.addEventListener('change', syncAll));
+      dom.stPlayerInput.addEventListener('input', syncAll);
 
       dom.copyBtn.addEventListener('click', () => triggerCopy(dom.outputBox.value, dom.copyBtn, 's'));
       dom.qCopyBtn.addEventListener('click', () => triggerCopy(dom.qOutputBox.value, dom.qCopyBtn, 'q'));
       dom.fCopyBtn.addEventListener('click', () => triggerCopy(dom.fOutputBox.value, dom.fCopyBtn, 'f'));
+      dom.stCopyBtn.addEventListener('click', () => triggerCopy(dom.stOutputBox.value, dom.stCopyBtn, 'st'));
     }
 
     renderMonsterRadios();
