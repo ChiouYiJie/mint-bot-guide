@@ -807,7 +807,7 @@
         <button type="button" class="menu-item" data-jump="stats">
           <div>
             <div class="menu-item-title" id="t_menuStatsTitle">5. 禮物統計 (stats / pstats)</div>
-            <div class="menu-item-desc" id="t_menuStatsDesc">限 008（一天重置）與 009（每週重置）：stats / stats all / pstats</div>
+            <div class="menu-item-desc" id="t_menuStatsDesc">008（一天重置）與 009（每週重置）：stats / stats all / pstats</div>
           </div>
           <span class="menu-badge" id="t_badgeReady4">可用</span>
         </button>
@@ -1310,7 +1310,6 @@
           <input type="text" id="bcClipInput" class="text-input" value="草原 K:1968 X:225 Y:551" placeholder="草原 K:1968 X:225 Y:551" autocomplete="off">
           <button type="button" id="bcPasteClipBtn" class="btn-secondary">讀取剪貼簿</button>
         </div>
-        <div class="name-hint" id="t_bcClipHint">直接生成 <span style="color:#07c160;font-family:monospace;">8relocate 草原 K:1968 X:225 Y:551</span>。</div>
       </div>
     </div>
 
@@ -1405,7 +1404,7 @@
 
 <script>
   (() => {
-    const STORAGE_KEY = 'mint_bot_cmd_tool_v29';
+    const STORAGE_KEY = 'mint_bot_cmd_tool_v30';
     const STEP_UNIT = 100;
     const MAX_LINES = 5;
     const DEFAULT_PLAYER_NAME = 'Player_Name';
@@ -1466,7 +1465,7 @@
         menuFindTitle: '4. 搜尋指令 (findtile / monster / nest)',
         menuFindDesc: '支援 Bank 001、006-9 與 & 前綴',
         menuStatsTitle: '5. 禮物統計 (stats / pstats)',
-        menuStatsDesc: '限 008（一天重置）與 009（每週重置）：stats / stats all / pstats',
+        menuStatsDesc: '008（一天重置）與 009（每週重置）：stats / stats all / pstats',
         menuBankctlTitle: '6. 操控銀行 (傳送 / 換盟 / 特殊戰場)',
         menuBankctlDesc: '傳送、換盟、特殊戰場',
         badgeReady: '可用',
@@ -1541,7 +1540,6 @@
         bcReloCopy: '遊戲內複製座標',
         bcClipLabel: '遊戲內複製座標（可貼上或點按鈕讀取剪貼簿）',
         bcPasteClipBtn: '讀取剪貼簿',
-        bcClipHint: '直接生成 <span style="color:#07c160;font-family:monospace;">8relocate 草原 K:1968 X:225 Y:551</span>。',
         bcGuildTitle: '3. 換盟 (guild <tag>)',
         bcGuildPlaceholder: '輸入聯盟縮寫（需區分大小寫，如 52A）',
         bcGuildWarn: '⚠️ 提醒：銀行帳號「不可為盟主」才能執行換盟；若找不到該聯盟縮寫（需完全相符含大小寫），銀行會留在原地。',
@@ -1583,7 +1581,7 @@
         menuFindTitle: '4. 搜索指令 (findtile / monster / nest)',
         menuFindDesc: '支持 Bank 001、006-9 与 & 前缀',
         menuStatsTitle: '5. 礼物统计 (stats / pstats)',
-        menuStatsDesc: '限 008（一天重置）与 009（一周重置）：stats / stats all / pstats',
+        menuStatsDesc: '008（一天重置）与 009（一周重置）：stats / stats all / pstats',
         menuBankctlTitle: '6. 操控银行 (传送 / 换盟 / 特殊战场)',
         menuBankctlDesc: '传送、换盟、特殊战场',
         badgeReady: '可用',
@@ -1658,7 +1656,6 @@
         bcReloCopy: '游戏内复制坐标',
         bcClipLabel: '游戏内复制坐标（可贴上或点按钮读取剪贴簿）',
         bcPasteClipBtn: '读取剪贴簿',
-        bcClipHint: '直接生成 <span style="color:#07c160;font-family:monospace;">8relocate 草原 K:1968 X:225 Y:551</span>。',
         bcGuildTitle: '3. 换盟 (guild <tag>)',
         bcGuildPlaceholder: '输入联盟缩写（需区分大小写，如 52A）',
         bcGuildWarn: '⚠️ 提醒：银行账号「不可为盟主」才能执行换盟；若找不到该联盟缩写（需完全相符含大小写），银行会留在原地。',
@@ -1700,13 +1697,13 @@
         menuFindTitle: '4. Search Commands (findtile / monster / nest)',
         menuFindDesc: 'Supports Bank 001, 006-9 & & prefixes',
         menuStatsTitle: '5. Gift Stats (stats / pstats)',
-        menuStatsDesc: '008 (Daily Reset) & 009 (Weekly Reset) only: stats / stats all / pstats',
+        menuStatsDesc: '008 (Daily Reset) & 009 (Weekly Reset): stats / stats all / pstats',
         menuBankctlTitle: '6. Bank Control (Relocate / Guild / Arena)',
         menuBankctlDesc: 'Relocate, Guild, Special Arena',
         badgeReady: 'Ready',
         guideCardTitle: 'How to Use',
         guide1: 'Use <span class="code-inline">bal</span> for own balance (e.g. <span class="code-inline">6bal</span> / <span class="code-inline">7bal</span>), <span class="code-inline">adminbal</span> for bank balance (e.g. <span class="code-inline">6adminbal</span>, optional <span class="code-inline">chat</span>), and <span class="code-inline">adminbal player_name</span> for a player (e.g. <span class="code-inline">6adminbal Player_Name</span>).',
-        guide2: 'Gift stats (hunts &amp; purchases) use <span class="code-inline">008</span> (Daily Reset) &amp; <span class="code-inline">009</span> (Weekly Reset) only: <span class="code-inline">8stats</span> for self, <span class="code-inline">8stats all</span> for guild, <span class="code-inline">8pstats &lt;player&gt;</span> for member.',
+        guide2: 'Gift stats (hunts &amp; purchases) use <span class="code-inline">008</span> (Daily Reset) &amp; <span class="code-inline">009</span> (Weekly Reset): <span class="code-inline">8stats</span> for self, <span class="code-inline">8stats all</span> for guild, <span class="code-inline">8pstats &lt;player&gt;</span> for member.',
         guide3: 'Bank Control is split into Relocate, Guild, and Special Arena. Paste or read clipboard text (e.g. <span class="code-inline">草原 K:1968 X:225 Y:551</span>) to output <span class="code-inline">8relocate 草原 K:1968 X:225 Y:551</span>.',
         guide4: 'Spaces in player names become <span class="code-inline">_</span>; <span class="code-inline">1000m</span> or more converts to <span class="code-inline">b</span> (e.g., <span class="code-inline">1500</span> → <span class="code-inline">1.5b</span>); nests <span class="code-inline">1-6</span>, tiles &amp; monsters <span class="code-inline">1-5</span> (Phantom Knight LV1 only).',
         bankTitle: '1. Select Bank Prefix (Bank 001, 006-9)',
@@ -1775,7 +1772,6 @@
         bcReloCopy: 'Copied Coords',
         bcClipLabel: 'In-game copied coords (paste or read clipboard)',
         bcPasteClipBtn: 'Read Clipboard',
-        bcClipHint: 'Outputs <span style="color:#07c160;font-family:monospace;">8relocate 草原 K:1968 X:225 Y:551</span> directly.',
         bcGuildTitle: '3. Guild Swap (guild <tag>)',
         bcGuildPlaceholder: 'Enter guild tag (case-sensitive, e.g. 52A)',
         bcGuildWarn: '⚠️ Reminder: Bank cannot be the guild leader to swap guilds; if the exact case-sensitive tag is not found, the bank stays put.',
@@ -2103,7 +2099,6 @@
       document.getElementById('t_bcReloCopy').textContent = dict.bcReloCopy;
       document.getElementById('t_bcClipLabel').textContent = dict.bcClipLabel;
       dom.bcPasteClipBtn.textContent = dict.bcPasteClipBtn;
-      document.getElementById('t_bcClipHint').innerHTML = dict.bcClipHint;
       document.getElementById('t_bcGuildTitle').textContent = dict.bcGuildTitle;
       dom.bcGuildTag.placeholder = dict.bcGuildPlaceholder;
       document.getElementById('t_bcGuildWarn').textContent = dict.bcGuildWarn;
