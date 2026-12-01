@@ -192,10 +192,10 @@
       grid-template-columns: repeat(3, 1fr);
       gap: 6px;
     }
-    .prefix-5-group {
+    .prefix-6-group {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 6px;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 5px;
     }
     .bank-item, .mode-item {
       position: relative;
@@ -221,15 +221,22 @@
       padding: 8px 4px;
       font-size: 12px;
     }
-    .prefix-5-group .bank-label {
-      padding: 8px 2px;
-      font-size: 12px;
+    .prefix-6-group .bank-label {
+      padding: 8px 1px;
+      font-size: 11px;
     }
     .bank-item input:checked + .bank-label,
     .mode-item input:checked + .mode-label {
       background: #e8f8f0;
       border-color: #07c160;
       color: #06ad56;
+    }
+    .sub-tag {
+      display: block;
+      font-size: 11px;
+      font-weight: 500;
+      margin-top: 2px;
+      opacity: 0.85;
     }
 
     .multi-bank-grid {
@@ -284,6 +291,16 @@
     .name-hint span {
       color: #07c160;
       font-family: monospace;
+      font-weight: 600;
+    }
+    .reset-note-box {
+      margin-top: 8px;
+      padding: 7px 10px;
+      background: #f2fbf6;
+      border: 1px solid #c7eed8;
+      border-radius: 7px;
+      font-size: 12px;
+      color: #06ad56;
       font-weight: 600;
     }
 
@@ -628,7 +645,7 @@
         <button type="button" class="menu-item" data-jump="setbal">
           <div>
             <div class="menu-item-title" id="t_menuSetbalTitle">2. 設置餘額 (setbal)</div>
-            <div class="menu-item-desc" id="t_menuSetbalDesc">Bank 001、007-9 前綴，選擇玩家與資源數量</div>
+            <div class="menu-item-desc" id="t_menuSetbalDesc">Bank 001、006-9 前綴，選擇玩家與資源數量</div>
           </div>
           <span class="menu-badge" id="t_badgeReady1">可用</span>
         </button>
@@ -644,7 +661,7 @@
         <button type="button" class="menu-item" data-jump="find">
           <div>
             <div class="menu-item-title" id="t_menuFindTitle">4. 搜尋指令 (findtile / monster / nest)</div>
-            <div class="menu-item-desc" id="t_menuFindDesc">支援 Bank 001、007-9 與 &amp; 前綴，一次一種範圍</div>
+            <div class="menu-item-desc" id="t_menuFindDesc">支援 Bank 001、006-9 與 &amp; 前綴，一次一種範圍</div>
           </div>
           <span class="menu-badge" id="t_badgeReady3">可用</span>
         </button>
@@ -652,7 +669,7 @@
         <button type="button" class="menu-item" data-jump="stats">
           <div>
             <div class="menu-item-title" id="t_menuStatsTitle">5. 禮物統計 (stats / pstats)</div>
-            <div class="menu-item-desc" id="t_menuStatsDesc">盟友打怪與買禮包統計：自身 stats、全盟 stats all、指定玩家 pstats</div>
+            <div class="menu-item-desc" id="t_menuStatsDesc">限 008（一天重置）與 009（每週重置）：stats / stats all / pstats</div>
           </div>
           <span class="menu-badge" id="t_badgeReady4">可用</span>
         </button>
@@ -662,21 +679,25 @@
     <div class="card">
       <div class="section-title" id="t_guideCardTitle">使用說明</div>
       <ul class="guide-list">
-        <li id="t_guide1">查自身餘額用 <span class="code-inline">bal</span>（如 <span class="code-inline">7bal</span>）；查銀行餘額用 <span class="code-inline">adminbal</span>（如 <span class="code-inline">7adminbal</span>，可選配 <span class="code-inline">chat</span>）；指定玩家查餘額用 <span class="code-inline">adminbal player_name</span>（如 <span class="code-inline">7adminbal Player_1</span>）。</li>
-        <li id="t_guide2">禮物統計（打怪與買禮包）：查自己用 <span class="code-inline">stats</span>、查全盟摘要用 <span class="code-inline">stats all</span>、查特定玩家用 <span class="code-inline">pstats &lt;player&gt;</span>（如 <span class="code-inline">&amp;pstats Player_2</span>）。</li>
+        <li id="t_guide1">查自身餘額用 <span class="code-inline">bal</span>（如 <span class="code-inline">6bal</span> / <span class="code-inline">7bal</span>）；查銀行餘額用 <span class="code-inline">adminbal</span>（如 <span class="code-inline">6adminbal</span>，可選配 <span class="code-inline">chat</span>）；指定玩家查餘額用 <span class="code-inline">adminbal player_name</span>（如 <span class="code-inline">6adminbal Player_1</span>）。</li>
+        <li id="t_guide2">禮物統計（打怪與買禮包）僅使用 <span class="code-inline">008</span>（一天重置）與 <span class="code-inline">009</span>（每週重置）：查自己用 <span class="code-inline">8stats</span>、全盟摘要用 <span class="code-inline">8stats all</span>、特定玩家用 <span class="code-inline">8pstats &lt;player&gt;</span>。</li>
         <li id="t_guide3">玩家名稱空白自動轉 <span class="code-inline">_</span>；資源滿 <span class="code-inline">1000m</span> 自動換算為 <span class="code-inline">1b</span>（例如 <span class="code-inline">1500</span> → <span class="code-inline">1.5b</span>）；巢穴等級 <span class="code-inline">1-6</span>，魔物與資源田 <span class="code-inline">1-5</span>（深渊领主僅限 LV1）。</li>
       </ul>
     </div>
   </section>
 
-  <!-- 2. 設置餘額（Bank 001, 007-9） -->
+  <!-- 2. 設置餘額（Bank 001, 006-9） -->
   <section id="view-setbal" class="view-section">
     <div class="card">
-      <div class="section-title" id="t_bankTitle">1. 選擇銀行前綴 (Bank 001, 007-9)</div>
+      <div class="section-title" id="t_bankTitle">1. 選擇銀行前綴 (Bank 001, 006-9)</div>
       <div class="bank-group">
         <label class="bank-item">
           <input type="radio" name="bank" value="1" checked>
           <span class="bank-label">Mint Bank 001</span>
+        </label>
+        <label class="bank-item">
+          <input type="radio" name="bank" value="6">
+          <span class="bank-label">Mint Bank 006</span>
         </label>
         <label class="bank-item">
           <input type="radio" name="bank" value="7">
@@ -686,7 +707,7 @@
           <input type="radio" name="bank" value="8">
           <span class="bank-label">Mint Bank 008</span>
         </label>
-        <label class="bank-item">
+        <label class="bank-item" style="grid-column: span 2;">
           <input type="radio" name="bank" value="9">
           <span class="bank-label">Mint Bank 009</span>
         </label>
@@ -828,6 +849,13 @@
         </label>
         <label class="multi-bank-box">
           <span class="chk-label">
+            <input type="checkbox" class="q-bank-chk" value="6" checked>
+            <span>Bank 006</span>
+          </span>
+          <span class="bank-prefix-tag" data-bank-tag="6">6bal</span>
+        </label>
+        <label class="multi-bank-box">
+          <span class="chk-label">
             <input type="checkbox" class="q-bank-chk" value="7" checked>
             <span>Bank 007</span>
           </span>
@@ -840,7 +868,7 @@
           </span>
           <span class="bank-prefix-tag" data-bank-tag="8">8bal</span>
         </label>
-        <label class="multi-bank-box">
+        <label class="multi-bank-box" style="grid-column: span 2;">
           <span class="chk-label">
             <input type="checkbox" class="q-bank-chk" value="9" checked>
             <span>Bank 009</span>
@@ -887,20 +915,21 @@
     <div class="card">
       <div class="section-title">
         <span id="t_qOutTitle">3. 生成查詢指令 (最多 5 行)</span>
-        <span id="qLineCount">3 / 5 行</span>
+        <span id="qLineCount">4 / 5 行</span>
       </div>
       <textarea id="qOutputBox" class="output-area" readonly></textarea>
       <button id="qCopyBtn" class="btn-copy">一鍵複製指令</button>
     </div>
   </section>
 
-  <!-- 4. 搜尋指令（Bank 001, 007-9 與 & 前綴） -->
+  <!-- 4. 搜尋指令（Bank 001, 006-9 與 & 前綴） -->
   <section id="view-find" class="view-section">
     <div class="card">
-      <div class="section-title" id="t_fPrefixTitle">1. 選擇前綴 (Bank 001, 007-9 或 &amp;)</div>
-      <div class="prefix-5-group" id="fPrefixGroup">
+      <div class="section-title" id="t_fPrefixTitle">1. 選擇前綴 (Bank 001, 006-9 或 &amp;)</div>
+      <div class="prefix-6-group" id="fPrefixGroup">
         <label class="bank-item"><input type="radio" name="fPrefix" value="&" checked><span class="bank-label">&amp;</span></label>
         <label class="bank-item"><input type="radio" name="fPrefix" value="1"><span class="bank-label">001</span></label>
+        <label class="bank-item"><input type="radio" name="fPrefix" value="6"><span class="bank-label">006</span></label>
         <label class="bank-item"><input type="radio" name="fPrefix" value="7"><span class="bank-label">007</span></label>
         <label class="bank-item"><input type="radio" name="fPrefix" value="8"><span class="bank-label">008</span></label>
         <label class="bank-item"><input type="radio" name="fPrefix" value="9"><span class="bank-label">009</span></label>
@@ -939,17 +968,17 @@
       </div>
     </div>
 
-    <!-- 資源田專屬：type -->
+    <!-- 資源田專屬：糧食 石頭 木頭 鐵礦 金幣 水晶 不限 -->
     <div class="card" id="fTileTypeCard">
-      <div class="section-title" id="t_fTypeTitle">2. 資源田類型 (type)</div>
+      <div class="section-title" id="t_fTypeTitle">2. 資源田類型</div>
       <div class="type-grid" id="fTypeGroup">
-        <label class="type-item"><input type="radio" name="fType" value="food" checked><span class="type-label">food</span></label>
-        <label class="type-item"><input type="radio" name="fType" value="stone"><span class="type-label">stone</span></label>
-        <label class="type-item"><input type="radio" name="fType" value="wood"><span class="type-label">wood</span></label>
-        <label class="type-item"><input type="radio" name="fType" value="ore"><span class="type-label">ore</span></label>
-        <label class="type-item"><input type="radio" name="fType" value="gold"><span class="type-label">gold</span></label>
-        <label class="type-item"><input type="radio" name="fType" value="gems"><span class="type-label">gems</span></label>
-        <label class="type-item"><input type="radio" name="fType" value="any"><span class="type-label">any</span></label>
+        <label class="type-item"><input type="radio" name="fType" value="food" checked><span class="type-label" data-tile-type="food">糧食</span></label>
+        <label class="type-item"><input type="radio" name="fType" value="stone"><span class="type-label" data-tile-type="stone">石頭</span></label>
+        <label class="type-item"><input type="radio" name="fType" value="wood"><span class="type-label" data-tile-type="wood">木頭</span></label>
+        <label class="type-item"><input type="radio" name="fType" value="ore"><span class="type-label" data-tile-type="ore">鐵礦</span></label>
+        <label class="type-item"><input type="radio" name="fType" value="gold"><span class="type-label" data-tile-type="gold">金幣</span></label>
+        <label class="type-item"><input type="radio" name="fType" value="gems"><span class="type-label" data-tile-type="gems">水晶</span></label>
+        <label class="type-item"><input type="radio" name="fType" value="any"><span class="type-label" data-tile-type="any">不限</span></label>
       </div>
     </div>
 
@@ -1010,17 +1039,21 @@
     </div>
   </section>
 
-  <!-- 5. 禮物統計（打怪與買禮包：stats / stats all / pstats <player>） -->
+  <!-- 5. 禮物統計（僅保留 008 一天重置 / 009 一週重置） -->
   <section id="view-stats" class="view-section">
     <div class="card">
-      <div class="section-title" id="t_stPrefixTitle">1. 選擇前綴 (Bank 001, 007-9 或 &amp;)</div>
-      <div class="prefix-5-group" id="stPrefixGroup">
-        <label class="bank-item"><input type="radio" name="stPrefix" value="&" checked><span class="bank-label">&amp;</span></label>
-        <label class="bank-item"><input type="radio" name="stPrefix" value="1"><span class="bank-label">001</span></label>
-        <label class="bank-item"><input type="radio" name="stPrefix" value="7"><span class="bank-label">007</span></label>
-        <label class="bank-item"><input type="radio" name="stPrefix" value="8"><span class="bank-label">008</span></label>
-        <label class="bank-item"><input type="radio" name="stPrefix" value="9"><span class="bank-label">009</span></label>
+      <div class="section-title" id="t_stPrefixTitle">1. 選擇統計銀行（8 一天重置 / 9 一週重置）</div>
+      <div class="bank-group" id="stPrefixGroup">
+        <label class="bank-item">
+          <input type="radio" name="stPrefix" value="8" checked>
+          <span class="bank-label">Mint Bank 008<span class="sub-tag" id="t_stBank8Tag">一天重置 (每日統計)</span></span>
+        </label>
+        <label class="bank-item">
+          <input type="radio" name="stPrefix" value="9">
+          <span class="bank-label">Mint Bank 009<span class="sub-tag" id="t_stBank9Tag">一週重置 (每週統計)</span></span>
+        </label>
       </div>
+      <div class="reset-note-box" id="t_stResetNote">備註：008 為一天重置（每日結算）；009 為一週重置（每週結算）。</div>
 
       <div style="margin-top:10px;padding-top:10px;border-top:1px dashed #f0f1f2;">
         <div class="section-title" id="t_stModeTitle" style="margin-bottom:7px;">統計範圍（狩獵與購買禮包）</div>
@@ -1063,9 +1096,19 @@
 
 <script>
   (() => {
-    const STORAGE_KEY = 'mint_bot_cmd_tool_v19';
+    const STORAGE_KEY = 'mint_bot_cmd_tool_v22';
     const STEP_UNIT = 100;
     const MAX_LINES = 5;
+
+    const TILE_TYPE_LABELS = {
+      food:  { tw: '糧食', sc: '粮食', en: 'Food' },
+      stone: { tw: '石頭', sc: '石头', en: 'Stone' },
+      wood:  { tw: '木頭', sc: '木头', en: 'Wood' },
+      ore:   { tw: '鐵礦', sc: '铁矿', en: 'Ore' },
+      gold:  { tw: '金幣', sc: '金币', en: 'Gold' },
+      gems:  { tw: '水晶', sc: '水晶', en: 'Gems' },
+      any:   { tw: '不限', sc: '不限', en: 'Any' }
+    };
 
     const MONSTERS = [
       { id: 'any', cn: 'any', tw: '全部魔物 (any)', sc: '全部魔物 (any)', en: 'any', maxLv: 5 },
@@ -1106,19 +1149,19 @@
         tabStats: '5. 禮物統計',
         menuTitle: '功能目錄',
         menuSetbalTitle: '2. 設置餘額 (setbal)',
-        menuSetbalDesc: 'Bank 001、007-9 前綴，選擇玩家與資源數量',
+        menuSetbalDesc: 'Bank 001、006-9 前綴，選擇玩家與資源數量',
         menuQueryTitle: '3. 查詢餘額 (bal / adminbal)',
         menuQueryDesc: '自身用 bal，銀行用 adminbal，指定玩家用 adminbal player_name',
         menuFindTitle: '4. 搜尋指令 (findtile / monster / nest)',
-        menuFindDesc: '支援 Bank 001、007-9 與 & 前綴，一次一種範圍',
+        menuFindDesc: '支援 Bank 001、006-9 與 & 前綴，一次一種範圍',
         menuStatsTitle: '5. 禮物統計 (stats / pstats)',
-        menuStatsDesc: '盟友打怪與買禮包統計：自身 stats、全盟 stats all、指定玩家 pstats',
+        menuStatsDesc: '限 008（一天重置）與 009（每週重置）：stats / stats all / pstats',
         badgeReady: '可用',
         guideCardTitle: '使用說明',
-        guide1: '查自身餘額用 <span class="code-inline">bal</span>（如 <span class="code-inline">7bal</span>）；查銀行餘額用 <span class="code-inline">adminbal</span>（如 <span class="code-inline">7adminbal</span>，可選配 <span class="code-inline">chat</span>）；指定玩家查餘額用 <span class="code-inline">adminbal player_name</span>（如 <span class="code-inline">7adminbal Player_1</span>）。',
-        guide2: '禮物統計（狩獵與購買禮包）：查自己用 <span class="code-inline">stats</span>、查全盟摘要用 <span class="code-inline">stats all</span>、查特定玩家用 <span class="code-inline">pstats &lt;player&gt;</span>（如 <span class="code-inline">&amp;pstats Player_2</span>）。',
+        guide1: '查自身餘額用 <span class="code-inline">bal</span>（如 <span class="code-inline">6bal</span> / <span class="code-inline">7bal</span>）；查銀行餘額用 <span class="code-inline">adminbal</span>（如 <span class="code-inline">6adminbal</span>，可選配 <span class="code-inline">chat</span>）；指定玩家查餘額用 <span class="code-inline">adminbal player_name</span>（如 <span class="code-inline">6adminbal Player_1</span>）。',
+        guide2: '禮物統計（打怪與買禮包）僅使用 <span class="code-inline">008</span>（一天重置）與 <span class="code-inline">009</span>（每週重置）：查自己用 <span class="code-inline">8stats</span>、全盟摘要用 <span class="code-inline">8stats all</span>、特定玩家用 <span class="code-inline">8pstats &lt;player&gt;</span>。',
         guide3: '玩家名稱空白自動轉 <span class="code-inline">_</span>；資源滿 <span class="code-inline">1000m</span> 自動換算為 <span class="code-inline">1b</span>（例如 <span class="code-inline">1500</span> → <span class="code-inline">1.5b</span>）；巢穴等級 <span class="code-inline">1-6</span>，魔物與資源田 <span class="code-inline">1-5</span>（深渊领主僅限 LV1）。',
-        bankTitle: '1. 選擇銀行前綴 (Bank 001, 007-9)',
+        bankTitle: '1. 選擇銀行前綴 (Bank 001, 006-9)',
         playerTitle: '2. 玩家名稱 (Player Name)',
         playerPlaceholder: '輸入玩家名稱（空格自動轉 _ ）',
         previewLabel: '格式化預覽：',
@@ -1143,7 +1186,7 @@
         qChatLabel: '發在聯盟聊天中 (chat)',
         qChatNote: '僅「查銀行 (adminbal)」可用',
         qOutTitle: '3. 生成查詢指令 (最多 5 行)',
-        fPrefixTitle: '1. 選擇前綴 (Bank 001, 007-9 或 &)',
+        fPrefixTitle: '1. 選擇前綴 (Bank 001, 006-9 或 &)',
         fCatTitle: '搜尋目標類型',
         fCatTile: '資源田 (tile)',
         fCatMonster: '魔物 (monster)',
@@ -1151,7 +1194,7 @@
         fScopeTitle: '搜尋範圍（一次只能一種）',
         fScopeLocal: '我附近 (local)',
         fScopeBot: '機器人附近（無 local）',
-        fTypeTitle: '2. 資源田類型 (type)',
+        fTypeTitle: '2. 資源田類型',
         fMonsterTitle: '2. 選擇魔物（指令生成簡中）',
         fLvTitle: '3. 等級 (level)',
         fLvLockHint: '僅限 LV1',
@@ -1160,7 +1203,10 @@
         fChatNote: '不勾選則改用寄信方式',
         fUseCountLabel: '指定結果筆數 (count 1-15)',
         fOutTitle: '5. 生成搜尋指令',
-        stPrefixTitle: '1. 選擇前綴 (Bank 001, 007-9 或 &)',
+        stPrefixTitle: '1. 選擇統計銀行（8 一天重置 / 9 一週重置）',
+        stBank8Tag: '一天重置 (每日統計)',
+        stBank9Tag: '一週重置 (每週統計)',
+        stResetNote: '備註：008 為一天重置（每日結算）；009 為一週重置（每週結算）。',
         stModeTitle: '統計範圍（狩獵與購買禮包）',
         stModeSelf: '自己 (stats)',
         stModeAll: '全盟 (stats all)',
@@ -1184,19 +1230,19 @@
         tabStats: '5. 礼物统计',
         menuTitle: '功能目录',
         menuSetbalTitle: '2. 设置余额 (setbal)',
-        menuSetbalDesc: 'Bank 001、007-9 前缀，选择玩家与资源数量',
+        menuSetbalDesc: 'Bank 001、006-9 前缀，选择玩家与资源数量',
         menuQueryTitle: '3. 查询余额 (bal / adminbal)',
         menuQueryDesc: '自身用 bal，银行用 adminbal，指定玩家用 adminbal player_name',
         menuFindTitle: '4. 搜索指令 (findtile / monster / nest)',
-        menuFindDesc: '支持 Bank 001、007-9 与 & 前缀，一次一种范围',
+        menuFindDesc: '支持 Bank 001、006-9 与 & 前缀，一次一种范围',
         menuStatsTitle: '5. 礼物统计 (stats / pstats)',
-        menuStatsDesc: '盟友打怪与买礼包统计：自身 stats、全盟 stats all、指定玩家 pstats',
+        menuStatsDesc: '限 008（一天重置）与 009（一周重置）：stats / stats all / pstats',
         badgeReady: '可用',
         guideCardTitle: '使用说明',
-        guide1: '查自身余额用 <span class="code-inline">bal</span>（如 <span class="code-inline">7bal</span>）；查银行余额用 <span class="code-inline">adminbal</span>（如 <span class="code-inline">7adminbal</span>，可选配 <span class="code-inline">chat</span>）；指定玩家查余额用 <span class="code-inline">adminbal player_name</span>（如 <span class="code-inline">7adminbal Player_1</span>）。',
-        guide2: '礼物统计（狩猎与购买礼包）：查自己用 <span class="code-inline">stats</span>、查全盟摘要用 <span class="code-inline">stats all</span>、查特定玩家用 <span class="code-inline">pstats &lt;player&gt;</span>（如 <span class="code-inline">&amp;pstats Player_2</span>）。',
+        guide1: '查自身余额用 <span class="code-inline">bal</span>（如 <span class="code-inline">6bal</span> / <span class="code-inline">7bal</span>）；查银行余额用 <span class="code-inline">adminbal</span>（如 <span class="code-inline">6adminbal</span>，可选配 <span class="code-inline">chat</span>）；指定玩家查余额用 <span class="code-inline">adminbal player_name</span>（如 <span class="code-inline">6adminbal Player_1</span>）。',
+        guide2: '礼物统计（打怪与买礼包）仅使用 <span class="code-inline">008</span>（一天重置）与 <span class="code-inline">009</span>（一周重置）：查自己用 <span class="code-inline">8stats</span>、全盟摘要用 <span class="code-inline">8stats all</span>、特定玩家用 <span class="code-inline">8pstats &lt;player&gt;</span>。',
         guide3: '玩家名称空格自动转 <span class="code-inline">_</span>；资源满 <span class="code-inline">1000m</span> 自动换算为 <span class="code-inline">1b</span>（例如 <span class="code-inline">1500</span> → <span class="code-inline">1.5b</span>）；巢穴等级 <span class="code-inline">1-6</span>，魔物与资源田 <span class="code-inline">1-5</span>（深渊领主仅限 LV1）。',
-        bankTitle: '1. 选择银行前缀 (Bank 001, 007-9)',
+        bankTitle: '1. 选择银行前缀 (Bank 001, 006-9)',
         playerTitle: '2. 玩家名称 (Player Name)',
         playerPlaceholder: '输入玩家名称（空格自动转 _ ）',
         previewLabel: '格式化预览：',
@@ -1221,7 +1267,7 @@
         qChatLabel: '发在联盟聊天中 (chat)',
         qChatNote: '仅「查银行 (adminbal)」可用',
         qOutTitle: '3. 生成查询指令 (最多 5 行)',
-        fPrefixTitle: '1. 选择前缀 (Bank 001, 007-9 或 &)',
+        fPrefixTitle: '1. 选择前缀 (Bank 001, 006-9 或 &)',
         fCatTitle: '搜索目标类型',
         fCatTile: '资源田 (tile)',
         fCatMonster: '魔物 (monster)',
@@ -1229,7 +1275,7 @@
         fScopeTitle: '搜索范围（一次只能一种）',
         fScopeLocal: '我附近 (local)',
         fScopeBot: '机器人附近（无 local）',
-        fTypeTitle: '2. 资源田类型 (type)',
+        fTypeTitle: '2. 资源田类型',
         fMonsterTitle: '2. 选择魔物（指令生成简中）',
         fLvTitle: '3. 等级 (level)',
         fLvLockHint: '仅限 LV1',
@@ -1238,7 +1284,10 @@
         fChatNote: '不勾选则改用寄信方式',
         fUseCountLabel: '指定结果笔数 (count 1-15)',
         fOutTitle: '5. 生成搜索指令',
-        stPrefixTitle: '1. 选择前缀 (Bank 001, 007-9 或 &)',
+        stPrefixTitle: '1. 选择统计银行（8 一天重置 / 9 一周重置）',
+        stBank8Tag: '一天重置 (每日统计)',
+        stBank9Tag: '一周重置 (每周统计)',
+        stResetNote: '备注：008 为一天重置（每日结算）；009 为一周重置（每周结算）。',
         stModeTitle: '统计范围（狩猎与购买礼包）',
         stModeSelf: '自己 (stats)',
         stModeAll: '全盟 (stats all)',
@@ -1262,19 +1311,19 @@
         tabStats: '5. Gift Stats',
         menuTitle: 'Directory',
         menuSetbalTitle: '2. Set Balance (setbal)',
-        menuSetbalDesc: 'Bank 001, 007-9 prefixes, player name & amounts',
+        menuSetbalDesc: 'Bank 001, 006-9 prefixes, player name & amounts',
         menuQueryTitle: '3. Query Balance (bal / adminbal)',
         menuQueryDesc: 'bal for self, adminbal for bank, adminbal player_name for player',
         menuFindTitle: '4. Search Commands (findtile / monster / nest)',
-        menuFindDesc: 'Supports Bank 001, 007-9 & & prefixes, one scope at a time',
+        menuFindDesc: 'Supports Bank 001, 006-9 & & prefixes, one scope at a time',
         menuStatsTitle: '5. Gift Stats (stats / pstats)',
-        menuStatsDesc: 'Hunt & pack gift stats: self stats, guild stats all, player pstats',
+        menuStatsDesc: '008 (Daily Reset) & 009 (Weekly Reset) only: stats / stats all / pstats',
         badgeReady: 'Ready',
         guideCardTitle: 'How to Use',
-        guide1: 'Use <span class="code-inline">bal</span> for own balance (e.g. <span class="code-inline">7bal</span>), <span class="code-inline">adminbal</span> for bank balance (e.g. <span class="code-inline">7adminbal</span>, optional <span class="code-inline">chat</span>), and <span class="code-inline">adminbal player_name</span> for a player (e.g. <span class="code-inline">7adminbal Player_1</span>).',
-        guide2: 'Gift stats (hunts &amp; purchases): <span class="code-inline">stats</span> for self, <span class="code-inline">stats all</span> for guild summary, and <span class="code-inline">pstats &lt;player&gt;</span> for a member (e.g. <span class="code-inline">&amp;pstats Player_2</span>).',
+        guide1: 'Use <span class="code-inline">bal</span> for own balance (e.g. <span class="code-inline">6bal</span> / <span class="code-inline">7bal</span>), <span class="code-inline">adminbal</span> for bank balance (e.g. <span class="code-inline">6adminbal</span>, optional <span class="code-inline">chat</span>), and <span class="code-inline">adminbal player_name</span> for a player (e.g. <span class="code-inline">6adminbal Player_1</span>).',
+        guide2: 'Gift stats (hunts &amp; purchases) use <span class="code-inline">008</span> (Daily Reset) &amp; <span class="code-inline">009</span> (Weekly Reset) only: <span class="code-inline">8stats</span> for self, <span class="code-inline">8stats all</span> for guild, <span class="code-inline">8pstats &lt;player&gt;</span> for member.',
         guide3: 'Spaces in player names become <span class="code-inline">_</span>; <span class="code-inline">1000m</span> or more converts to <span class="code-inline">b</span> (e.g., <span class="code-inline">1500</span> → <span class="code-inline">1.5b</span>); nests <span class="code-inline">1-6</span>, tiles &amp; monsters <span class="code-inline">1-5</span> (Phantom Knight LV1 only).',
-        bankTitle: '1. Select Bank Prefix (Bank 001, 007-9)',
+        bankTitle: '1. Select Bank Prefix (Bank 001, 006-9)',
         playerTitle: '2. Player Name',
         playerPlaceholder: 'Enter player name (spaces become _ )',
         previewLabel: 'Formatted: ',
@@ -1299,7 +1348,7 @@
         qChatLabel: 'Post in guild chat (chat)',
         qChatNote: 'Available for bank (adminbal)',
         qOutTitle: '3. Generated Query Commands (Max 5 Lines)',
-        fPrefixTitle: '1. Select Prefix (Bank 001, 007-9 or &)',
+        fPrefixTitle: '1. Select Prefix (Bank 001, 006-9 or &)',
         fCatTitle: 'Search Target',
         fCatTile: 'Tile (tile)',
         fCatMonster: 'Monster (monster)',
@@ -1307,7 +1356,7 @@
         fScopeTitle: 'Search Scope (One at a time)',
         fScopeLocal: 'Near Me (local)',
         fScopeBot: 'Near Bot (no local)',
-        fTypeTitle: '2. Tile Type (type)',
+        fTypeTitle: '2. Tile Type',
         fMonsterTitle: '2. Select Monster (Outputs CN)',
         fLvTitle: '3. Level',
         fLvLockHint: 'LV1 Only',
@@ -1316,7 +1365,10 @@
         fChatNote: 'Uncheck to use mail delivery',
         fUseCountLabel: 'Specify Result Count (count 1-15)',
         fOutTitle: '5. Generated Search Commands',
-        stPrefixTitle: '1. Select Prefix (Bank 001, 007-9 or &)',
+        stPrefixTitle: '1. Select Stats Bank (8 Daily Reset / 9 Weekly Reset)',
+        stBank8Tag: 'Daily Reset (1-Day)',
+        stBank9Tag: 'Weekly Reset (7-Day)',
+        stResetNote: 'Note: Bank 008 resets daily (1 day); Bank 009 resets weekly (7 days).',
         stModeTitle: 'Stats Scope (Hunts & Purchases)',
         stModeSelf: 'Self (stats)',
         stModeAll: 'Guild (stats all)',
@@ -1360,6 +1412,7 @@
       fScopeRadios: Array.from(document.querySelectorAll('input[name="fScope"]')),
       fTileTypeCard: document.getElementById('fTileTypeCard'),
       fTypeRadios: Array.from(document.querySelectorAll('input[name="fType"]')),
+      fTypeSpans: Array.from(document.querySelectorAll('[data-tile-type]')),
       fMonsterCard: document.getElementById('fMonsterCard'),
       fMonsterGrid: document.getElementById('fMonsterGrid'),
       fMonsterCmdPreview: document.getElementById('t_fMonsterCmdPreview'),
@@ -1409,6 +1462,16 @@
       dom.fMonsterGrid.querySelectorAll('.monster-radio-label').forEach(span => {
         const item = MONSTERS.find(m => m.id === span.dataset.id);
         if (item) span.textContent = item[prop];
+      });
+    }
+
+    function updateTileTypeLabels(lang) {
+      const prop = lang === 'en' ? 'en' : (lang === 'zh-CN' ? 'sc' : 'tw');
+      dom.fTypeSpans.forEach(span => {
+        const key = span.dataset.tileType;
+        if (TILE_TYPE_LABELS[key]) {
+          span.textContent = TILE_TYPE_LABELS[key][prop];
+        }
       });
     }
 
@@ -1524,6 +1587,9 @@
       document.getElementById('t_fOutTitle').textContent = dict.fOutTitle;
 
       document.getElementById('t_stPrefixTitle').textContent = dict.stPrefixTitle;
+      document.getElementById('t_stBank8Tag').textContent = dict.stBank8Tag;
+      document.getElementById('t_stBank9Tag').textContent = dict.stBank9Tag;
+      document.getElementById('t_stResetNote').textContent = dict.stResetNote;
       document.getElementById('t_stModeTitle').textContent = dict.stModeTitle;
       document.getElementById('t_stModeSelf').textContent = dict.stModeSelf;
       document.getElementById('t_stModeAll').textContent = dict.stModeAll;
@@ -1534,6 +1600,7 @@
       document.getElementById('t_stMailHint').textContent = dict.stMailHint;
       document.getElementById('t_stOutTitle').textContent = dict.stOutTitle;
 
+      updateTileTypeLabels(currentLang);
       updateMonsterLabels(currentLang);
 
       [dom.copyBtn, dom.qCopyBtn, dom.fCopyBtn, dom.stCopyBtn].forEach(btn => {
@@ -1590,7 +1657,7 @@
           fChat: dom.fChatChk.checked,
           fUseCount: dom.fUseCountChk.checked,
           fCount: dom.fCountInput.value,
-          stPrefix: activeStPrefix ? activeStPrefix.value : '&',
+          stPrefix: activeStPrefix ? activeStPrefix.value : '8',
           stMode: activeStMode ? activeStMode.value : 'self',
           stPlayerName: dom.stPlayerInput.value
         }));
@@ -1670,7 +1737,7 @@
         if (typeof state.fUseCount === 'boolean') dom.fUseCountChk.checked = state.fUseCount;
         if (state.fCount !== undefined && state.fCount !== '') dom.fCountInput.value = state.fCount;
 
-        if (state.stPrefix) {
+        if (state.stPrefix && (state.stPrefix === '8' || state.stPrefix === '9')) {
           const stpTarget = dom.stPrefixRadios.find(r => r.value === String(state.stPrefix));
           if (stpTarget) stpTarget.checked = true;
         }
@@ -1837,7 +1904,7 @@
     function syncStatsCommands() {
       const activePrefix = dom.stPrefixRadios.find(r => r.checked);
       const activeMode = dom.stModeRadios.find(r => r.checked);
-      const prefix = activePrefix ? activePrefix.value : '&';
+      const prefix = (activePrefix && (activePrefix.value === '8' || activePrefix.value === '9')) ? activePrefix.value : '8';
       const stMode = activeMode ? activeMode.value : 'self';
       const isPlayerMode = stMode === 'player';
       const formattedStPlayer = formatPlayerName(dom.stPlayerInput.value, 'Player_2');
