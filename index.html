@@ -13,10 +13,7 @@
       padding: 12px;
       line-height: 1.45;
     }
-    .container {
-      max-width: 480px;
-      margin: 0 auto;
-    }
+    .container { max-width: 480px; margin: 0 auto; }
     .top-bar {
       display: flex;
       justify-content: space-between;
@@ -25,12 +22,7 @@
       padding: 0 2px;
       gap: 8px;
     }
-    .app-title {
-      font-size: 16px;
-      font-weight: 700;
-      color: #1f2329;
-      white-space: nowrap;
-    }
+    .app-title { font-size: 16px; font-weight: 700; color: #1f2329; white-space: nowrap; }
     .lang-switch {
       display: inline-flex;
       background: #e4e7ed;
@@ -54,11 +46,10 @@
       box-shadow: 0 1px 2px rgba(0,0,0,0.1);
     }
 
-    /* 6 分頁導航列 */
     .nav-tabs {
       display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap: 3px;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 2px;
       background: #e9ecef;
       padding: 4px;
       border-radius: 10px;
@@ -67,13 +58,12 @@
     .nav-tab {
       border: none;
       background: transparent;
-      padding: 7px 2px;
+      padding: 7px 1px;
       border-radius: 7px;
-      font-size: 10.5px;
+      font-size: 10px;
       font-weight: 600;
       color: #4e5969;
       cursor: pointer;
-      transition: background 0.15s, color 0.15s, box-shadow 0.15s;
       overflow: hidden;
       display: flex;
       align-items: center;
@@ -85,40 +75,25 @@
       color: #07c160;
       box-shadow: 0 1px 3px rgba(0,0,0,0.08);
     }
-
-    /* 跑馬燈軌道與文字（僅在超出寬度時啟動滑動） */
     .tab-marquee {
       display: block;
       width: 100%;
       overflow: hidden;
       text-align: center;
       white-space: nowrap;
-      position: relative;
     }
-    .tab-marquee-inner {
-      display: inline-block;
-      white-space: nowrap;
-      transform: translateX(0);
-    }
+    .tab-marquee-inner { display: inline-block; white-space: nowrap; transform: translateX(0); }
     @keyframes tabMarqueePingPong {
-      0%, 18% {
-        transform: translateX(0);
-      }
-      82%, 100% {
-        transform: translateX(calc(-1 * var(--marquee-shift, 0px)));
-      }
+      0%, 18% { transform: translateX(0); }
+      82%, 100% { transform: translateX(calc(-1 * var(--marquee-shift, 0px))); }
     }
     .nav-tab.is-overflow.active .tab-marquee-inner,
     .nav-tab.is-overflow:hover .tab-marquee-inner {
       animation: tabMarqueePingPong 3.6s ease-in-out infinite alternate;
     }
 
-    .view-section {
-      display: none;
-    }
-    .view-section.active {
-      display: block;
-    }
+    .view-section { display: none; }
+    .view-section.active { display: block; }
 
     .card {
       background: #ffffff;
@@ -127,6 +102,7 @@
       margin-bottom: 10px;
       box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
     }
+    .card-wide-media { padding: 13px 10px; }
     .section-title {
       font-size: 13px;
       font-weight: 600;
@@ -138,12 +114,7 @@
       gap: 8px;
     }
 
-    /* 目錄卡片 */
-    .menu-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
+    .menu-list { display: flex; flex-direction: column; gap: 8px; }
     .menu-item {
       width: 100%;
       text-align: left;
@@ -156,22 +127,10 @@
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      transition: all 0.15s;
     }
-    .menu-item:hover {
-      border-color: #07c160;
-      background: #f2fbf6;
-    }
-    .menu-item-title {
-      font-size: 14px;
-      font-weight: 700;
-      color: #1f2329;
-      margin-bottom: 2px;
-    }
-    .menu-item-desc {
-      font-size: 12px;
-      color: #646a73;
-    }
+    .menu-item:hover { border-color: #07c160; background: #f2fbf6; }
+    .menu-item-title { font-size: 14px; font-weight: 700; color: #1f2329; margin-bottom: 2px; }
+    .menu-item-desc { font-size: 12px; color: #646a73; }
     .menu-badge {
       font-size: 11px;
       font-weight: 600;
@@ -182,26 +141,9 @@
       flex-shrink: 0;
     }
 
-    /* 說明列表 */
-    .guide-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      font-size: 13px;
-      color: #373c43;
-    }
-    .guide-list li {
-      padding-left: 14px;
-      position: relative;
-    }
-    .guide-list li::before {
-      content: "•";
-      position: absolute;
-      left: 2px;
-      color: #07c160;
-      font-weight: bold;
-    }
+    .guide-list { list-style: none; display: flex; flex-direction: column; gap: 7px; font-size: 13px; color: #373c43; }
+    .guide-list li { padding-left: 14px; position: relative; }
+    .guide-list li::before { content: "•"; position: absolute; left: 2px; color: #07c160; font-weight: bold; }
     .code-inline {
       font-family: Consolas, Monaco, monospace;
       background: #f2f4f7;
@@ -211,34 +153,13 @@
       font-size: 12px;
     }
 
-    .bank-group, .mode-group {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-    }
-    .mode-group-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-    }
-    .prefix-6-group {
-      display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap: 5px;
-    }
-    .prefix-5-group {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 5px;
-    }
-    .bank-item, .mode-item {
-      position: relative;
-      cursor: pointer;
-    }
-    .bank-item input, .mode-item input {
-      position: absolute;
-      opacity: 0;
-    }
+    .bank-group, .mode-group { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .mode-group-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .mode-group-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+    .prefix-6-group { display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; }
+    .prefix-5-group { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; }
+    .bank-item, .mode-item { position: relative; cursor: pointer; }
+    .bank-item input, .mode-item input { position: absolute; opacity: 0; }
     .bank-label, .mode-label {
       display: block;
       text-align: center;
@@ -249,36 +170,19 @@
       font-size: 13px;
       font-weight: 600;
       color: #373c43;
-      transition: all 0.15s;
     }
-    .mode-group-3 .mode-label {
-      padding: 8px 4px;
-      font-size: 12px;
-    }
-    .prefix-6-group .bank-label,
-    .prefix-5-group .bank-label {
-      padding: 8px 1px;
-      font-size: 11px;
-    }
+    .mode-group-3 .mode-label { padding: 8px 4px; font-size: 12px; }
+    .mode-group-4 .mode-label { padding: 8px 2px; font-size: 11.5px; }
+    .prefix-6-group .bank-label, .prefix-5-group .bank-label { padding: 8px 1px; font-size: 11px; }
     .bank-item input:checked + .bank-label,
     .mode-item input:checked + .mode-label {
       background: #e8f8f0;
       border-color: #07c160;
       color: #06ad56;
     }
-    .sub-tag {
-      display: block;
-      font-size: 11px;
-      font-weight: 500;
-      margin-top: 2px;
-      opacity: 0.85;
-    }
+    .sub-tag { display: block; font-size: 11px; font-weight: 500; margin-top: 2px; opacity: 0.85; }
 
-    .multi-bank-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-    }
+    .multi-bank-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
     .multi-bank-box {
       display: flex;
       align-items: center;
@@ -287,6 +191,7 @@
       border: 1.5px solid #e5e6eb;
       border-radius: 8px;
       padding: 8px 10px;
+      cursor: pointer;
     }
     .bank-prefix-tag {
       font-family: Consolas, Monaco, monospace;
@@ -298,10 +203,7 @@
       border-radius: 4px;
     }
 
-    .player-input-wrap.disabled {
-      opacity: 0.55;
-    }
-
+    .player-input-wrap.disabled { opacity: 0.55; }
     .text-input {
       width: 100%;
       padding: 10px 12px;
@@ -311,23 +213,10 @@
       outline: none;
       background: #fff;
     }
-    .text-input:focus {
-      border-color: #07c160;
-    }
-    .text-input:disabled {
-      background: #f5f6f7;
-      cursor: not-allowed;
-    }
-    .name-hint {
-      font-size: 12px;
-      color: #8f959e;
-      margin-top: 6px;
-    }
-    .name-hint span {
-      color: #07c160;
-      font-family: monospace;
-      font-weight: 600;
-    }
+    .text-input:focus { border-color: #07c160; }
+    .text-input:disabled { background: #f5f6f7; cursor: not-allowed; }
+    .name-hint { font-size: 12px; color: #8f959e; margin-top: 6px; }
+    .name-hint span { color: #07c160; font-family: monospace; font-weight: 600; }
     .reset-note-box {
       margin-top: 8px;
       padding: 7px 10px;
@@ -349,25 +238,9 @@
       font-weight: 600;
     }
 
-    /* 操控銀行專屬樣式 */
-    .coord-xy-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-top: 8px;
-    }
-    .mini-field-label {
-      display: block;
-      font-size: 11px;
-      font-weight: 600;
-      color: #646a73;
-      margin-bottom: 4px;
-    }
-    .clip-row {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-    }
+    .coord-xy-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+    .mini-field-label { display: block; font-size: 11px; font-weight: 600; color: #646a73; margin-bottom: 4px; }
+    .clip-row { display: flex; gap: 8px; align-items: center; }
     .btn-secondary {
       border: 1.5px solid #07c160;
       background: #f2fbf6;
@@ -379,30 +252,12 @@
       cursor: pointer;
       white-space: nowrap;
       flex-shrink: 0;
-      transition: all 0.15s;
     }
-    .btn-secondary:active {
-      background: #07c160;
-      color: #fff;
-    }
-    .arena-block {
-      padding: 9px 0;
-    }
-    .arena-block + .arena-block {
-      border-top: 1px dashed #e5e6eb;
-    }
-    .arena-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 7px;
-      gap: 8px;
-    }
-    .arena-name {
-      font-size: 13px;
-      font-weight: 700;
-      color: #1f2329;
-    }
+    .btn-secondary:active { background: #07c160; color: #fff; }
+    .arena-block { padding: 9px 0; }
+    .arena-block + .arena-block { border-top: 1px dashed #e5e6eb; }
+    .arena-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 7px; gap: 8px; }
+    .arena-name { font-size: 13px; font-weight: 700; color: #1f2329; }
     .arena-code-tag {
       font-family: Consolas, Monaco, monospace;
       font-size: 11px;
@@ -411,18 +266,8 @@
       padding: 2px 6px;
       border-radius: 4px;
     }
-    .arena-action-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 7px;
-    }
-    .ca-extra-row {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 8px;
-      align-items: center;
-      margin-top: 8px;
-    }
+    .arena-action-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; }
+    .ca-extra-row { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: center; margin-top: 8px; }
     .num-mini-input {
       width: 100%;
       padding: 7px 10px;
@@ -433,28 +278,68 @@
       outline: none;
       background: #fff;
     }
-    .num-mini-input:focus {
-      border-color: #07c160;
+    .num-mini-input:focus { border-color: #07c160; }
+    .num-mini-input:disabled { background: #f5f6f7; color: #9aa0a8; }
+
+    .ref-scroll-box {
+      width: 100%;
+      height: 290px;
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      border: 1.5px solid #dee0e3;
+      border-radius: 8px;
+      background: #1f2933;
     }
-    .num-mini-input:disabled {
-      background: #f5f6f7;
-      color: #9aa0a8;
+    .ref-scroll-box img { display: block; width: 100%; height: auto; }
+    .ref-img-fallback {
+      display: none;
+      padding: 14px;
+      font-size: 12px;
+      color: #e5e7eb;
+      line-height: 1.55;
+    }
+    .ref-img-fallback code {
+      background: rgba(255,255,255,0.12);
+      padding: 1px 5px;
+      border-radius: 4px;
+      color: #86efac;
     }
 
-    /* 第 4 頁搜尋類別、資源類型、魔物單選框、等級 */
-    .cat-group {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 7px;
-    }
-    .cat-item {
-      position: relative;
+    /* 头衔芯片：正面浅蓝色，负面红色 */
+    .title-chip-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 8px; }
+    .title-chip-btn {
+      border: 1.5px solid #bfdbfe;
+      background: #eff6ff;
+      color: #1d4ed8;
+      border-radius: 7px;
+      padding: 6px 4px;
+      font-size: 11.5px;
+      font-weight: 600;
       cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
-    .cat-item input {
-      position: absolute;
-      opacity: 0;
+    .title-chip-btn.active {
+      border-color: #2563eb;
+      background: #dbeafe;
+      color: #1e40af;
     }
+    .title-chip-btn.debuff {
+      background: #fff5f5;
+      border-color: #fecaca;
+      color: #b91c1c;
+    }
+    .title-chip-btn.debuff.active {
+      border-color: #dc2626;
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .cat-group { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+    .cat-item { position: relative; cursor: pointer; }
+    .cat-item input { position: absolute; opacity: 0; }
     .cat-label {
       display: block;
       text-align: center;
@@ -465,7 +350,6 @@
       font-size: 12px;
       font-weight: 700;
       color: #373c43;
-      transition: all 0.15s;
     }
     .cat-item input:checked + .cat-label {
       background: #e8f8f0;
@@ -473,19 +357,9 @@
       color: #06ad56;
     }
 
-    .type-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-    }
-    .type-item {
-      position: relative;
-      cursor: pointer;
-    }
-    .type-item input {
-      position: absolute;
-      opacity: 0;
-    }
+    .type-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .type-item { position: relative; cursor: pointer; }
+    .type-item input { position: absolute; opacity: 0; }
     .type-label {
       display: block;
       text-align: center;
@@ -496,7 +370,6 @@
       font-size: 12px;
       font-weight: 600;
       color: #373c43;
-      transition: all 0.15s;
     }
     .type-item input:checked + .type-label {
       background: #e8f8f0;
@@ -512,14 +385,8 @@
       overflow-y: auto;
       padding-right: 2px;
     }
-    .monster-radio-item {
-      position: relative;
-      cursor: pointer;
-    }
-    .monster-radio-item input {
-      position: absolute;
-      opacity: 0;
-    }
+    .monster-radio-item { position: relative; cursor: pointer; }
+    .monster-radio-item input { position: absolute; opacity: 0; }
     .monster-radio-label {
       display: block;
       text-align: center;
@@ -530,7 +397,6 @@
       font-size: 12px;
       font-weight: 600;
       color: #373c43;
-      transition: all 0.15s;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -541,19 +407,9 @@
       color: #06ad56;
     }
 
-    .lv-group {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 4px;
-    }
-    .lv-item {
-      position: relative;
-      cursor: pointer;
-    }
-    .lv-item input {
-      position: absolute;
-      opacity: 0;
-    }
+    .lv-group { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+    .lv-item { position: relative; cursor: pointer; }
+    .lv-item input { position: absolute; opacity: 0; }
     .lv-label {
       display: block;
       text-align: center;
@@ -564,7 +420,6 @@
       font-size: 12px;
       font-weight: 700;
       color: #373c43;
-      transition: all 0.15s;
     }
     .lv-item input:checked + .lv-label {
       background: #e8f8f0;
@@ -578,18 +433,8 @@
       cursor: not-allowed;
     }
 
-    .option-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 6px 0;
-      gap: 10px;
-    }
-    .option-note {
-      font-size: 12px;
-      color: #8f959e;
-      text-align: right;
-    }
+    .option-row { display: flex; align-items: center; justify-content: space-between; padding: 6px 0; gap: 10px; }
+    .option-note { font-size: 12px; color: #8f959e; text-align: right; }
     .count-row {
       display: flex;
       align-items: center;
@@ -609,13 +454,8 @@
       text-align: right;
       outline: none;
     }
-    .count-input:focus {
-      border-color: #07c160;
-    }
-    .count-input:disabled {
-      background: #f5f6f7;
-      color: #9aa0a8;
-    }
+    .count-input:focus { border-color: #07c160; }
+    .count-input:disabled { background: #f5f6f7; color: #9aa0a8; }
 
     .all-row {
       display: flex;
@@ -625,15 +465,8 @@
       margin-bottom: 4px;
       border-bottom: 1px solid #eff0f1;
     }
-    .rss-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 7px 0;
-    }
-    .rss-row + .rss-row {
-      border-top: 1px dashed #f0f1f2;
-    }
+    .rss-row { display: flex; align-items: center; justify-content: space-between; padding: 7px 0; }
+    .rss-row + .rss-row { border-top: 1px dashed #f0f1f2; }
     .chk-label {
       display: flex;
       align-items: center;
@@ -650,11 +483,7 @@
       cursor: pointer;
       flex-shrink: 0;
     }
-    .amount-box {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    .amount-box { display: flex; align-items: center; gap: 8px; }
     .spinner-wrap {
       display: inline-flex;
       align-items: stretch;
@@ -664,9 +493,7 @@
       background: #fff;
       height: 36px;
     }
-    .spinner-wrap:focus-within {
-      border-color: #07c160;
-    }
+    .spinner-wrap:focus-within { border-color: #07c160; }
     .spin-input {
       width: 74px;
       border: none;
@@ -680,10 +507,7 @@
       -moz-appearance: textfield;
     }
     .spin-input::-webkit-outer-spin-button,
-    .spin-input::-webkit-inner-spin-button {
-      -webkit-appearance: none;
-      margin: 0;
-    }
+    .spin-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
     .spin-btns {
       display: flex;
       flex-direction: column;
@@ -704,13 +528,8 @@
       justify-content: center;
       user-select: none;
     }
-    .spin-btn:first-child {
-      border-bottom: 1px solid #dee0e3;
-    }
-    .spin-btn:active {
-      background: #e2e4e8;
-      color: #07c160;
-    }
+    .spin-btn:first-child { border-bottom: 1px solid #dee0e3; }
+    .spin-btn:active { background: #e2e4e8; color: #07c160; }
     .unit-preview {
       min-width: 48px;
       font-size: 13px;
@@ -743,14 +562,9 @@
       font-size: 16px;
       font-weight: 600;
       cursor: pointer;
-      transition: background 0.15s;
     }
-    .btn-copy:active {
-      background: #06ad56;
-    }
-    .btn-copy.copied {
-      background: #2b85e4;
-    }
+    .btn-copy:active { background: #06ad56; }
+    .btn-copy.copied { background: #2b85e4; }
   </style>
 </head>
 <body>
@@ -765,7 +579,6 @@
     </div>
   </div>
 
-  <!-- 1 / 2 / 3 / 4 / 5 / 6 導航列 -->
   <div class="nav-tabs" role="tablist">
     <button type="button" class="nav-tab active" data-view="guide" id="tab_guide">1. 說明</button>
     <button type="button" class="nav-tab" data-view="setbal" id="tab_setbal">2. 設置餘額</button>
@@ -773,9 +586,9 @@
     <button type="button" class="nav-tab" data-view="find" id="tab_find">4. 搜尋指令</button>
     <button type="button" class="nav-tab" data-view="stats" id="tab_stats">5. 禮物統計</button>
     <button type="button" class="nav-tab" data-view="bankctl" id="tab_bankctl">6. 操控銀行</button>
+    <button type="button" class="nav-tab" data-view="title" id="tab_title">7. 頭銜管理</button>
   </div>
 
-  <!-- 1. 說明與功能目錄 -->
   <section id="view-guide" class="view-section active">
     <div class="card">
       <div class="section-title" id="t_menuTitle">功能目錄</div>
@@ -783,7 +596,7 @@
         <button type="button" class="menu-item" data-jump="setbal">
           <div>
             <div class="menu-item-title" id="t_menuSetbalTitle">2. 設置餘額 (setbal)</div>
-            <div class="menu-item-desc" id="t_menuSetbalDesc">Bank 001、006-9 前綴，選擇玩家與資源數量</div>
+            <div class="menu-item-desc" id="t_menuSetbalDesc">Bank 001、006-9 前綴，玩家與資源數量</div>
           </div>
           <span class="menu-badge" id="t_badgeReady1">可用</span>
         </button>
@@ -791,7 +604,7 @@
         <button type="button" class="menu-item" data-jump="query">
           <div>
             <div class="menu-item-title" id="t_menuQueryTitle">3. 查詢餘額 (bal / adminbal)</div>
-            <div class="menu-item-desc" id="t_menuQueryDesc">自身用 bal，銀行用 adminbal，指定玩家用 adminbal player_name</div>
+            <div class="menu-item-desc" id="t_menuQueryDesc">自身 bal、銀行 adminbal、指定玩家 adminbal player_name</div>
           </div>
           <span class="menu-badge" id="t_badgeReady2">可用</span>
         </button>
@@ -799,7 +612,7 @@
         <button type="button" class="menu-item" data-jump="find">
           <div>
             <div class="menu-item-title" id="t_menuFindTitle">4. 搜尋指令 (findtile / monster / nest)</div>
-            <div class="menu-item-desc" id="t_menuFindDesc">支援 Bank 001、006-9 與 &amp; 前綴</div>
+            <div class="menu-item-desc" id="t_menuFindDesc">Bank 001、006-9 與 &amp; 前綴</div>
           </div>
           <span class="menu-badge" id="t_badgeReady3">可用</span>
         </button>
@@ -807,17 +620,25 @@
         <button type="button" class="menu-item" data-jump="stats">
           <div>
             <div class="menu-item-title" id="t_menuStatsTitle">5. 禮物統計 (stats / pstats)</div>
-            <div class="menu-item-desc" id="t_menuStatsDesc">008（一天重置）與 009（每週重置）：stats / stats all / pstats</div>
+            <div class="menu-item-desc" id="t_menuStatsDesc">008 一天重置 / 009 一週重置</div>
           </div>
           <span class="menu-badge" id="t_badgeReady4">可用</span>
         </button>
 
         <button type="button" class="menu-item" data-jump="bankctl">
           <div>
-            <div class="menu-item-title" id="t_menuBankctlTitle">6. 操控銀行 (傳送 / 換盟 / 特殊戰場)</div>
-            <div class="menu-item-desc" id="t_menuBankctlDesc">傳送、換盟、特殊戰場</div>
+            <div class="menu-item-title" id="t_menuBankctlTitle">6. 操控銀行</div>
+            <div class="menu-item-desc" id="t_menuBankctlDesc">傳送、換盟、特殊戰場、位置 (pos)</div>
           </div>
           <span class="menu-badge" id="t_badgeReady5">可用</span>
+        </button>
+
+        <button type="button" class="menu-item" data-jump="title">
+          <div>
+            <div class="menu-item-title" id="t_menuTitleMgr">7. 頭銜管理 (addtitle / deltitle)</div>
+            <div class="menu-item-desc" id="t_menuTitleMgrDesc">新增或移除頭銜（Type 固定簡體中文）</div>
+          </div>
+          <span class="menu-badge" id="t_badgeReady6">可用</span>
         </button>
       </div>
     </div>
@@ -825,39 +646,23 @@
     <div class="card">
       <div class="section-title" id="t_guideCardTitle">使用說明</div>
       <ul class="guide-list">
-        <li id="t_guide1">查自身餘額用 <span class="code-inline">bal</span>（如 <span class="code-inline">6bal</span> / <span class="code-inline">7bal</span>）；查銀行餘額用 <span class="code-inline">adminbal</span>（如 <span class="code-inline">6adminbal</span>，可選配 <span class="code-inline">chat</span>）；指定玩家查餘額用 <span class="code-inline">adminbal player_name</span>（如 <span class="code-inline">6adminbal Player_Name</span>）。</li>
-        <li id="t_guide2">禮物統計（打怪與買禮包）僅使用 <span class="code-inline">008</span>（一天重置）與 <span class="code-inline">009</span>（每週重置）：查自己用 <span class="code-inline">8stats</span>、全盟摘要用 <span class="code-inline">8stats all</span>、特定玩家用 <span class="code-inline">8pstats &lt;player&gt;</span>。</li>
-        <li id="t_guide3">操控銀行分為「傳送、換盟、特殊戰場」三區塊；遊戲內複製座標直接貼上或讀取剪貼簿（如 <span class="code-inline">草原 K:1968 X:225 Y:551</span>），即可生成 <span class="code-inline">8relocate 草原 K:1968 X:225 Y:551</span>。</li>
-        <li id="t_guide4">玩家名稱空白自動轉 <span class="code-inline">_</span>；資源滿 <span class="code-inline">1000m</span> 自動換算為 <span class="code-inline">1b</span>（例如 <span class="code-inline">1500</span> → <span class="code-inline">1.5b</span>）；巢穴等級 <span class="code-inline">1-6</span>，魔物與資源田 <span class="code-inline">1-5</span>（深渊领主僅限 LV1）。</li>
+        <li id="t_guide1">餘額查詢：<span class="code-inline">bal</span> 查自身、<span class="code-inline">adminbal</span> 查銀行（可加 <span class="code-inline">chat</span>）、<span class="code-inline">adminbal player_name</span> 查玩家。</li>
+        <li id="t_guide2">禮物統計（打怪與買禮包）：<span class="code-inline">008</span> 一天重置、<span class="code-inline">009</span> 一週重置；支援 <span class="code-inline">stats</span>、<span class="code-inline">stats all</span>、<span class="code-inline">pstats &lt;player&gt;</span>。</li>
+        <li id="t_guide3">操控銀行：支援傳送、換盟、特殊戰場與多選銀行 <span class="code-inline">pos</span>（可加 <span class="code-inline">chat</span>）。</li>
+        <li id="t_guide4">頭銜管理：<span class="code-inline">addtitle Player_name Type</span> 與 <span class="code-inline">deltitle Type</span>，指令 <span class="code-inline">Type</span> 固定簡體中文；參考圖放 <span class="code-inline">assets/titles.png</span>。</li>
       </ul>
     </div>
   </section>
 
-  <!-- 2. 設置餘額（Bank 001, 006-9） -->
   <section id="view-setbal" class="view-section">
     <div class="card">
       <div class="section-title" id="t_bankTitle">1. 選擇銀行前綴 (Bank 001, 006-9)</div>
       <div class="bank-group">
-        <label class="bank-item">
-          <input type="radio" name="bank" value="1" checked>
-          <span class="bank-label">Mint Bank 001</span>
-        </label>
-        <label class="bank-item">
-          <input type="radio" name="bank" value="6">
-          <span class="bank-label">Mint Bank 006</span>
-        </label>
-        <label class="bank-item">
-          <input type="radio" name="bank" value="7">
-          <span class="bank-label">Mint Bank 007</span>
-        </label>
-        <label class="bank-item">
-          <input type="radio" name="bank" value="8">
-          <span class="bank-label">Mint Bank 008</span>
-        </label>
-        <label class="bank-item" style="grid-column: span 2;">
-          <input type="radio" name="bank" value="9">
-          <span class="bank-label">Mint Bank 009</span>
-        </label>
+        <label class="bank-item"><input type="radio" name="bank" value="1" checked><span class="bank-label">Mint Bank 001</span></label>
+        <label class="bank-item"><input type="radio" name="bank" value="6"><span class="bank-label">Mint Bank 006</span></label>
+        <label class="bank-item"><input type="radio" name="bank" value="7"><span class="bank-label">Mint Bank 007</span></label>
+        <label class="bank-item"><input type="radio" name="bank" value="8"><span class="bank-label">Mint Bank 008</span></label>
+        <label class="bank-item" style="grid-column: span 2;"><input type="radio" name="bank" value="9"><span class="bank-label">Mint Bank 009</span></label>
       </div>
     </div>
 
@@ -870,23 +675,17 @@
     <div class="card">
       <div class="section-title">
         <span id="t_rssTitle">3. 資源類型與數量</span>
-        <span id="t_stepHint" style="font-weight:400;font-size:12px;">▲▼ 每次 ±100</span>
+        <span id="t_stepHint" style="font-weight:400;font-size:12px;">▲▼ ±100</span>
       </div>
 
       <div class="all-row">
-        <label class="chk-label">
-          <input type="checkbox" id="chkAll" checked>
-          <span id="t_allLabel">All (全選所有資源)</span>
-        </label>
+        <label class="chk-label"><input type="checkbox" id="chkAll" checked><span id="t_allLabel">All</span></label>
         <span style="font-size:12px;color:#8f959e;">1000m = 1b</span>
       </div>
 
       <div id="rssList">
         <div class="rss-row">
-          <label class="chk-label">
-            <input type="checkbox" class="rss-chk" data-rss="food" checked>
-            <span id="t_food">Food (糧食)</span>
-          </label>
+          <label class="chk-label"><input type="checkbox" class="rss-chk" data-rss="food" checked><span id="t_food">Food (糧食)</span></label>
           <div class="amount-box">
             <div class="spinner-wrap">
               <input type="number" class="spin-input" data-rss="food" value="500" step="100" min="0" inputmode="numeric">
@@ -900,10 +699,7 @@
         </div>
 
         <div class="rss-row">
-          <label class="chk-label">
-            <input type="checkbox" class="rss-chk" data-rss="stone" checked>
-            <span id="t_stone">Stone (石頭)</span>
-          </label>
+          <label class="chk-label"><input type="checkbox" class="rss-chk" data-rss="stone" checked><span id="t_stone">Stone (石頭)</span></label>
           <div class="amount-box">
             <div class="spinner-wrap">
               <input type="number" class="spin-input" data-rss="stone" value="500" step="100" min="0" inputmode="numeric">
@@ -917,10 +713,7 @@
         </div>
 
         <div class="rss-row">
-          <label class="chk-label">
-            <input type="checkbox" class="rss-chk" data-rss="wood" checked>
-            <span id="t_wood">Wood (木材)</span>
-          </label>
+          <label class="chk-label"><input type="checkbox" class="rss-chk" data-rss="wood" checked><span id="t_wood">Wood (木材)</span></label>
           <div class="amount-box">
             <div class="spinner-wrap">
               <input type="number" class="spin-input" data-rss="wood" value="500" step="100" min="0" inputmode="numeric">
@@ -934,10 +727,7 @@
         </div>
 
         <div class="rss-row">
-          <label class="chk-label">
-            <input type="checkbox" class="rss-chk" data-rss="ore" checked>
-            <span id="t_ore">Ore (鐵礦)</span>
-          </label>
+          <label class="chk-label"><input type="checkbox" class="rss-chk" data-rss="ore" checked><span id="t_ore">Ore (鐵礦)</span></label>
           <div class="amount-box">
             <div class="spinner-wrap">
               <input type="number" class="spin-input" data-rss="ore" value="500" step="100" min="0" inputmode="numeric">
@@ -951,10 +741,7 @@
         </div>
 
         <div class="rss-row">
-          <label class="chk-label">
-            <input type="checkbox" class="rss-chk" data-rss="gold" checked>
-            <span id="t_gold">Gold (金幣)</span>
-          </label>
+          <label class="chk-label"><input type="checkbox" class="rss-chk" data-rss="gold" checked><span id="t_gold">Gold (金幣)</span></label>
           <div class="amount-box">
             <div class="spinner-wrap">
               <input type="number" class="spin-input" data-rss="gold" value="500" step="100" min="0" inputmode="numeric">
@@ -971,7 +758,7 @@
 
     <div class="card">
       <div class="section-title">
-        <span id="t_outTitle">4. 生成指令 (最多 5 行)</span>
+        <span id="t_outTitle">4. 生成指令</span>
         <span id="lineCount">5 / 5 行</span>
       </div>
       <textarea id="outputBox" class="output-area" readonly></textarea>
@@ -979,66 +766,26 @@
     </div>
   </section>
 
-  <!-- 3. 查詢餘額（自身 bal / 銀行 adminbal / 指定玩家 adminbal player_name） -->
   <section id="view-query" class="view-section">
     <div class="card" id="qBanksCard">
       <div class="section-title">
-        <span id="t_qBanksTitle">1. 選擇銀行／倉號（支援多選）</span>
+        <span id="t_qBanksTitle">1. 選擇銀行（可多選）</span>
         <span style="font-size:12px;color:#8f959e;font-weight:400;" id="t_qMaxHint">最多 5 行</span>
       </div>
       <div class="multi-bank-grid">
-        <label class="multi-bank-box">
-          <span class="chk-label">
-            <input type="checkbox" class="q-bank-chk" value="1">
-            <span>Bank 001</span>
-          </span>
-          <span class="bank-prefix-tag" data-bank-tag="1">1bal</span>
-        </label>
-        <label class="multi-bank-box">
-          <span class="chk-label">
-            <input type="checkbox" class="q-bank-chk" value="6" checked>
-            <span>Bank 006</span>
-          </span>
-          <span class="bank-prefix-tag" data-bank-tag="6">6bal</span>
-        </label>
-        <label class="multi-bank-box">
-          <span class="chk-label">
-            <input type="checkbox" class="q-bank-chk" value="7" checked>
-            <span>Bank 007</span>
-          </span>
-          <span class="bank-prefix-tag" data-bank-tag="7">7bal</span>
-        </label>
-        <label class="multi-bank-box">
-          <span class="chk-label">
-            <input type="checkbox" class="q-bank-chk" value="8" checked>
-            <span>Bank 008</span>
-          </span>
-          <span class="bank-prefix-tag" data-bank-tag="8">8bal</span>
-        </label>
-        <label class="multi-bank-box" style="grid-column: span 2;">
-          <span class="chk-label">
-            <input type="checkbox" class="q-bank-chk" value="9" checked>
-            <span>Bank 009</span>
-          </span>
-          <span class="bank-prefix-tag" data-bank-tag="9">9bal</span>
-        </label>
+        <label class="multi-bank-box"><span class="chk-label"><input type="checkbox" class="q-bank-chk" value="1"><span>Bank 001</span></span><span class="bank-prefix-tag" data-bank-tag="1">1bal</span></label>
+        <label class="multi-bank-box"><span class="chk-label"><input type="checkbox" class="q-bank-chk" value="6" checked><span>Bank 006</span></span><span class="bank-prefix-tag" data-bank-tag="6">6bal</span></label>
+        <label class="multi-bank-box"><span class="chk-label"><input type="checkbox" class="q-bank-chk" value="7" checked><span>Bank 007</span></span><span class="bank-prefix-tag" data-bank-tag="7">7bal</span></label>
+        <label class="multi-bank-box"><span class="chk-label"><input type="checkbox" class="q-bank-chk" value="8" checked><span>Bank 008</span></span><span class="bank-prefix-tag" data-bank-tag="8">8bal</span></label>
+        <label class="multi-bank-box" style="grid-column: span 2;"><span class="chk-label"><input type="checkbox" class="q-bank-chk" value="9" checked><span>Bank 009</span></span><span class="bank-prefix-tag" data-bank-tag="9">9bal</span></label>
       </div>
 
       <div style="margin-top:10px;padding-top:10px;border-top:1px dashed #f0f1f2;">
         <div class="section-title" id="t_qModeTitle" style="margin-bottom:7px;">查詢對象</div>
         <div class="mode-group-3" id="qModeGroup">
-          <label class="mode-item">
-            <input type="radio" name="qMode" value="self" checked>
-            <span class="mode-label" id="t_qModeSelf">自身 (bal)</span>
-          </label>
-          <label class="mode-item">
-            <input type="radio" name="qMode" value="bank">
-            <span class="mode-label" id="t_qModeBank">銀行 (adminbal)</span>
-          </label>
-          <label class="mode-item">
-            <input type="radio" name="qMode" value="player">
-            <span class="mode-label" id="t_qModePlayer">玩家 (adminbal)</span>
-          </label>
+          <label class="mode-item"><input type="radio" name="qMode" value="self" checked><span class="mode-label" id="t_qModeSelf">自身 (bal)</span></label>
+          <label class="mode-item"><input type="radio" name="qMode" value="bank"><span class="mode-label" id="t_qModeBank">銀行 (adminbal)</span></label>
+          <label class="mode-item"><input type="radio" name="qMode" value="player"><span class="mode-label" id="t_qModePlayer">玩家 (adminbal)</span></label>
         </div>
       </div>
     </div>
@@ -1051,17 +798,14 @@
       </div>
 
       <div class="count-row" id="qChatRow">
-        <label class="chk-label">
-          <input type="checkbox" id="qChatChk" disabled>
-          <span id="t_qChatLabel">發在聯盟聊天中 (chat)</span>
-        </label>
-        <span class="option-note" id="t_qChatNote">僅「查銀行 (adminbal)」可用</span>
+        <label class="chk-label"><input type="checkbox" id="qChatChk" disabled><span id="t_qChatLabel">發在聯盟聊天中 (chat)</span></label>
+        <span class="option-note" id="t_qChatNote">僅銀行查詢可用</span>
       </div>
     </div>
 
     <div class="card">
       <div class="section-title">
-        <span id="t_qOutTitle">3. 生成查詢指令 (最多 5 行)</span>
+        <span id="t_qOutTitle">3. 生成查詢指令</span>
         <span id="qLineCount">4 / 5 行</span>
       </div>
       <textarea id="qOutputBox" class="output-area" readonly></textarea>
@@ -1069,7 +813,6 @@
     </div>
   </section>
 
-  <!-- 4. 搜尋指令（Bank 001, 006-9 與 & 前綴） -->
   <section id="view-find" class="view-section">
     <div class="card">
       <div class="section-title" id="t_fPrefixTitle">1. 選擇前綴 (Bank 001, 006-9 或 &amp;)</div>
@@ -1083,39 +826,23 @@
       </div>
 
       <div style="margin-top:10px;padding-top:10px;border-top:1px dashed #f0f1f2;">
-        <div class="section-title" id="t_fCatTitle" style="margin-bottom:7px;">搜尋目標類型</div>
+        <div class="section-title" id="t_fCatTitle" style="margin-bottom:7px;">搜尋目標</div>
         <div class="cat-group" id="fCatGroup">
-          <label class="cat-item">
-            <input type="radio" name="fCat" value="tile" checked>
-            <span class="cat-label" id="t_fCatTile">資源田 (tile)</span>
-          </label>
-          <label class="cat-item">
-            <input type="radio" name="fCat" value="monster">
-            <span class="cat-label" id="t_fCatMonster">魔物 (monster)</span>
-          </label>
-          <label class="cat-item">
-            <input type="radio" name="fCat" value="nest">
-            <span class="cat-label" id="t_fCatNest">巢穴 (nest)</span>
-          </label>
+          <label class="cat-item"><input type="radio" name="fCat" value="tile" checked><span class="cat-label" id="t_fCatTile">資源田 (tile)</span></label>
+          <label class="cat-item"><input type="radio" name="fCat" value="monster"><span class="cat-label" id="t_fCatMonster">魔物 (monster)</span></label>
+          <label class="cat-item"><input type="radio" name="fCat" value="nest"><span class="cat-label" id="t_fCatNest">巢穴 (nest)</span></label>
         </div>
       </div>
 
       <div style="margin-top:10px;padding-top:10px;border-top:1px dashed #f0f1f2;">
         <div class="section-title" id="t_fScopeTitle" style="margin-bottom:7px;">搜尋範圍</div>
         <div class="mode-group" id="fScopeGroup">
-          <label class="mode-item">
-            <input type="radio" name="fScope" value="local" checked>
-            <span class="mode-label" id="t_fScopeLocal">我附近 (local)</span>
-          </label>
-          <label class="mode-item">
-            <input type="radio" name="fScope" value="bot">
-            <span class="mode-label" id="t_fScopeBot">機器人附近（無 local）</span>
-          </label>
+          <label class="mode-item"><input type="radio" name="fScope" value="local" checked><span class="mode-label" id="t_fScopeLocal">我附近 (local)</span></label>
+          <label class="mode-item"><input type="radio" name="fScope" value="bot"><span class="mode-label" id="t_fScopeBot">機器人附近</span></label>
         </div>
       </div>
     </div>
 
-    <!-- 資源田專屬：糧食 石頭 木頭 鐵礦 金幣 水晶 不限 -->
     <div class="card" id="fTileTypeCard">
       <div class="section-title" id="t_fTypeTitle">2. 資源田類型</div>
       <div class="type-grid" id="fTypeGroup">
@@ -1129,16 +856,14 @@
       </div>
     </div>
 
-    <!-- 魔物專屬：單選框（指令一律帶出簡體中文） -->
     <div class="card" id="fMonsterCard" style="display:none;">
       <div class="section-title">
-        <span id="t_fMonsterTitle">2. 選擇魔物（指令生成簡中）</span>
+        <span id="t_fMonsterTitle">2. 選擇魔物</span>
         <span style="font-size:12px;color:#07c160;font-weight:600;" id="t_fMonsterCmdPreview">冰霜翼龙</span>
       </div>
       <div class="monster-radio-grid" id="fMonsterGrid"></div>
     </div>
 
-    <!-- 等級 1-6 或 any -->
     <div class="card">
       <div class="section-title">
         <span id="t_fLvTitle">3. 等級 (level)</span>
@@ -1155,23 +880,14 @@
       </div>
     </div>
 
-    <!-- chat / count -->
     <div class="card">
-      <div class="section-title" id="t_fExtrasTitle">4. 發送方式與筆數</div>
-
+      <div class="section-title" id="t_fExtrasTitle">4. 發送與筆數</div>
       <div class="option-row">
-        <label class="chk-label">
-          <input type="checkbox" id="fChatChk" checked>
-          <span id="t_fChatLabel">發送至聊天頻道 (chat)</span>
-        </label>
-        <span class="option-note" id="t_fChatNote">不勾選則改用寄信方式</span>
+        <label class="chk-label"><input type="checkbox" id="fChatChk" checked><span id="t_fChatLabel">發送至聊天頻道 (chat)</span></label>
+        <span class="option-note" id="t_fChatNote">未勾選改寄信</span>
       </div>
-
       <div class="count-row" id="fCountRow">
-        <label class="chk-label">
-          <input type="checkbox" id="fUseCountChk">
-          <span id="t_fUseCountLabel">指定結果筆數 (count 1-15)</span>
-        </label>
+        <label class="chk-label"><input type="checkbox" id="fUseCountChk"><span id="t_fUseCountLabel">指定筆數 (1-15)</span></label>
         <input type="number" id="fCountInput" class="count-input" min="1" max="15" value="10" disabled>
       </div>
     </div>
@@ -1186,48 +902,32 @@
     </div>
   </section>
 
-  <!-- 5. 禮物統計（僅保留 008 一天重置 / 009 一週重置） -->
   <section id="view-stats" class="view-section">
     <div class="card">
-      <div class="section-title" id="t_stPrefixTitle">1. 選擇統計銀行（8 一天重置 / 9 一週重置）</div>
+      <div class="section-title" id="t_stPrefixTitle">1. 選擇統計銀行（008 一天重置 / 009 一週重置）</div>
       <div class="bank-group" id="stPrefixGroup">
-        <label class="bank-item">
-          <input type="radio" name="stPrefix" value="8" checked>
-          <span class="bank-label">Mint Bank 008<span class="sub-tag" id="t_stBank8Tag">一天重置 (每日統計)</span></span>
-        </label>
-        <label class="bank-item">
-          <input type="radio" name="stPrefix" value="9">
-          <span class="bank-label">Mint Bank 009<span class="sub-tag" id="t_stBank9Tag">一週重置 (每週統計)</span></span>
-        </label>
+        <label class="bank-item"><input type="radio" name="stPrefix" value="8" checked><span class="bank-label">Mint Bank 008<span class="sub-tag" id="t_stBank8Tag">一天重置</span></span></label>
+        <label class="bank-item"><input type="radio" name="stPrefix" value="9"><span class="bank-label">Mint Bank 009<span class="sub-tag" id="t_stBank9Tag">一週重置</span></span></label>
       </div>
-      <div class="reset-note-box" id="t_stResetNote">備註：008 為一天重置（每日結算）；009 為一週重置（每週結算）。</div>
+      <div class="reset-note-box" id="t_stResetNote">008：一天重置；009：一週重置。</div>
 
       <div style="margin-top:10px;padding-top:10px;border-top:1px dashed #f0f1f2;">
-        <div class="section-title" id="t_stModeTitle" style="margin-bottom:7px;">統計範圍（狩獵與購買禮包）</div>
+        <div class="section-title" id="t_stModeTitle" style="margin-bottom:7px;">統計範圍</div>
         <div class="mode-group-3" id="stModeGroup">
-          <label class="mode-item">
-            <input type="radio" name="stMode" value="self" checked>
-            <span class="mode-label" id="t_stModeSelf">自己 (stats)</span>
-          </label>
-          <label class="mode-item">
-            <input type="radio" name="stMode" value="all">
-            <span class="mode-label" id="t_stModeAll">全盟 (stats all)</span>
-          </label>
-          <label class="mode-item">
-            <input type="radio" name="stMode" value="player">
-            <span class="mode-label" id="t_stModePlayer">玩家 (pstats)</span>
-          </label>
+          <label class="mode-item"><input type="radio" name="stMode" value="self" checked><span class="mode-label" id="t_stModeSelf">自己 (stats)</span></label>
+          <label class="mode-item"><input type="radio" name="stMode" value="all"><span class="mode-label" id="t_stModeAll">全盟 (stats all)</span></label>
+          <label class="mode-item"><input type="radio" name="stMode" value="player"><span class="mode-label" id="t_stModePlayer">玩家 (pstats)</span></label>
         </div>
       </div>
     </div>
 
     <div class="card" id="stPlayerCard">
       <div id="stPlayerInputWrap" class="player-input-wrap disabled">
-        <div class="section-title" id="t_stPlayerTitle">2. 盟友玩家名稱 (pstats &lt;player&gt;)</div>
+        <div class="section-title" id="t_stPlayerTitle">2. 玩家名稱 (pstats &lt;player&gt;)</div>
         <input type="text" id="stPlayerName" class="text-input" placeholder="輸入玩家名稱（空格自動轉 _ ）" autocomplete="off" disabled>
         <div class="name-hint"><span id="t_stPreviewLabel">格式化預覽：</span><span id="stFormattedName">Player_Name</span></div>
       </div>
-      <div class="name-hint" style="margin-top:8px;" id="t_stMailHint">機器人會透過郵件寄送禮物統計（狩獵與購買）；若開啟「上傳統計數據」，stats all 可改以檔案上傳。</div>
+      <div class="name-hint" style="margin-top:8px;" id="t_stMailHint">統計結果預設透過郵件寄送。</div>
     </div>
 
     <div class="card">
@@ -1240,56 +940,48 @@
     </div>
   </section>
 
-  <!-- 6. 操控銀行（分為 傳送 / 換盟 / 特殊戰場 三大區塊） -->
   <section id="view-bankctl" class="view-section">
     <div class="card">
-      <div class="section-title" id="t_bcPrefixTitle">1. 選擇銀行前綴 (Bank 001, 006-9)</div>
-      <div class="prefix-5-group" id="bcPrefixGroup">
+      <div class="section-title">
+        <span id="t_bcPrefixTitle">1. 選擇銀行前綴 (Bank 001, 006-9)</span>
+        <span style="font-size:12px;color:#07c160;font-weight:600;display:none;" id="t_bcMultiHint">可多選</span>
+      </div>
+
+      <div class="prefix-5-group" id="bcPrefixSingleGroup">
         <label class="bank-item"><input type="radio" name="bcPrefix" value="1"><span class="bank-label">001</span></label>
         <label class="bank-item"><input type="radio" name="bcPrefix" value="6"><span class="bank-label">006</span></label>
         <label class="bank-item"><input type="radio" name="bcPrefix" value="7"><span class="bank-label">007</span></label>
-        <label class="bank-item"><input type="radio" name="bcPrefix" value="8" checked><span class="bank-label">008</span></label>
-        <label class="bank-item"><input type="radio" name="bcPrefix" value="9"><span class="bank-label">009</span></label>
+        <label class="bank-item"><input type="radio" name="bcPrefix" value="8"><span class="bank-label">008</span></label>
+        <label class="bank-item"><input type="radio" name="bcPrefix" value="9" checked><span class="bank-label">009</span></label>
+      </div>
+
+      <div class="multi-bank-grid" id="bcPrefixMultiGroup" style="display:none;">
+        <label class="multi-bank-box"><span class="chk-label"><input type="checkbox" class="bc-pos-bank-chk" value="1"><span>Bank 001</span></span><span class="bank-prefix-tag" data-pos-tag="1">1pos</span></label>
+        <label class="multi-bank-box"><span class="chk-label"><input type="checkbox" class="bc-pos-bank-chk" value="6"><span>Bank 006</span></span><span class="bank-prefix-tag" data-pos-tag="6">6pos</span></label>
+        <label class="multi-bank-box"><span class="chk-label"><input type="checkbox" class="bc-pos-bank-chk" value="7"><span>Bank 007</span></span><span class="bank-prefix-tag" data-pos-tag="7">7pos</span></label>
+        <label class="multi-bank-box"><span class="chk-label"><input type="checkbox" class="bc-pos-bank-chk" value="8"><span>Bank 008</span></span><span class="bank-prefix-tag" data-pos-tag="8">8pos</span></label>
+        <label class="multi-bank-box" style="grid-column: span 2;"><span class="chk-label"><input type="checkbox" class="bc-pos-bank-chk" value="9" checked><span>Bank 009</span></span><span class="bank-prefix-tag" data-pos-tag="9">9pos</span></label>
       </div>
 
       <div style="margin-top:10px;padding-top:10px;border-top:1px dashed #f0f1f2;">
-        <div class="section-title" id="t_bcSectionTitle" style="margin-bottom:7px;">2. 選擇操作區塊</div>
-        <div class="mode-group-3" id="bcSectionGroup">
-          <label class="mode-item">
-            <input type="radio" name="bcSection" value="relocate" checked>
-            <span class="mode-label" id="t_bcSecRelocate">傳送</span>
-          </label>
-          <label class="mode-item">
-            <input type="radio" name="bcSection" value="guild">
-            <span class="mode-label" id="t_bcSecGuild">換盟</span>
-          </label>
-          <label class="mode-item">
-            <input type="radio" name="bcSection" value="arena">
-            <span class="mode-label" id="t_bcSecArena">特殊戰場</span>
-          </label>
+        <div class="section-title" id="t_bcSectionTitle" style="margin-bottom:7px;">2. 選擇操作</div>
+        <div class="mode-group-4" id="bcSectionGroup">
+          <label class="mode-item"><input type="radio" name="bcSection" value="relocate" checked><span class="mode-label" id="t_bcSecRelocate">傳送</span></label>
+          <label class="mode-item"><input type="radio" name="bcSection" value="guild"><span class="mode-label" id="t_bcSecGuild">換盟</span></label>
+          <label class="mode-item"><input type="radio" name="bcSection" value="arena"><span class="mode-label" id="t_bcSecArena">特殊戰場</span></label>
+          <label class="mode-item"><input type="radio" name="bcSection" value="pos"><span class="mode-label" id="t_bcSecPos">位置</span></label>
         </div>
       </div>
     </div>
 
-    <!-- 區塊 A：傳送 (relocate) -->
     <div class="card" id="bcRelocateCard">
       <div class="section-title" id="t_bcRelocateTitle">3. 傳送 (relocate)</div>
       <div class="mode-group-3" id="bcReloModeGroup">
-        <label class="mode-item">
-          <input type="radio" name="bcReloMode" value="rand" checked>
-          <span class="mode-label" id="t_bcReloRand">隨機傳送 (rand)</span>
-        </label>
-        <label class="mode-item">
-          <input type="radio" name="bcReloMode" value="xy">
-          <span class="mode-label" id="t_bcReloXy">指令座標 (X Y)</span>
-        </label>
-        <label class="mode-item">
-          <input type="radio" name="bcReloMode" value="copy">
-          <span class="mode-label" id="t_bcReloCopy">遊戲內複製座標</span>
-        </label>
+        <label class="mode-item"><input type="radio" name="bcReloMode" value="rand" checked><span class="mode-label" id="t_bcReloRand">隨機 (rand)</span></label>
+        <label class="mode-item"><input type="radio" name="bcReloMode" value="xy"><span class="mode-label" id="t_bcReloXy">座標 (X Y)</span></label>
+        <label class="mode-item"><input type="radio" name="bcReloMode" value="copy"><span class="mode-label" id="t_bcReloCopy">複製座標</span></label>
       </div>
 
-      <!-- 指令座標 X Y -->
       <div id="bcXyBox" style="display:none;margin-top:10px;">
         <div class="coord-xy-row">
           <div>
@@ -1303,91 +995,75 @@
         </div>
       </div>
 
-      <!-- 遊戲內複製座標（textbox + 讀取剪貼簿按鈕，直接接在 relocate 後面） -->
       <div id="bcCopyCoordBox" style="display:none;margin-top:10px;">
-        <label class="mini-field-label" id="t_bcClipLabel" for="bcClipInput">遊戲內複製座標（可貼上或點按鈕讀取剪貼簿）</label>
+        <label class="mini-field-label" id="t_bcClipLabel" for="bcClipInput">遊戲內複製座標</label>
         <div class="clip-row">
-          <input type="text" id="bcClipInput" class="text-input" value="草原 K:1968 X:225 Y:551" placeholder="草原 K:1968 X:225 Y:551" autocomplete="off">
+          <input type="text" id="bcClipInput" class="text-input" value="草原 K:1968 X:225 Y:551" autocomplete="off">
           <button type="button" id="bcPasteClipBtn" class="btn-secondary">讀取剪貼簿</button>
         </div>
       </div>
     </div>
 
-    <!-- 區塊 B：換盟 (guild) -->
     <div class="card" id="bcGuildCard" style="display:none;">
       <div class="section-title" id="t_bcGuildTitle">3. 換盟 (guild &lt;tag&gt;)</div>
-      <input type="text" id="bcGuildTag" class="text-input" value="52A" placeholder="輸入聯盟縮寫（需區分大小寫，如 52A）" autocomplete="off">
-      <div class="warn-note-box" id="t_bcGuildWarn">⚠️ 提醒：銀行帳號「不可為盟主」才能執行換盟；若找不到該聯盟縮寫（需完全相符含大小寫），銀行會留在原地。</div>
+      <input type="text" id="bcGuildTag" class="text-input" value="52A" placeholder="聯盟縮寫（區分大小寫，如 52A）" autocomplete="off">
+      <div class="warn-note-box" id="t_bcGuildWarn">⚠️ 銀行不可為盟主；縮寫須完全相符含大小寫。</div>
     </div>
 
-    <!-- 區塊 C：特殊戰場 -->
     <div class="card" id="bcArenaCard" style="display:none;">
       <div class="section-title" id="t_bcArenaTitle">3. 特殊戰場</div>
 
-      <!-- 1. 聯盟遠征 -->
       <div class="arena-block">
         <div class="arena-header">
-          <span class="arena-name" id="t_arVgTitle">1. 聯盟遠征 (Guild Expedition)</span>
+          <span class="arena-name" id="t_arVgTitle">1. 聯盟遠征</span>
           <span class="arena-code-tag">joiningvg / leavegvg</span>
         </div>
         <div class="arena-action-grid">
-          <label class="mode-item">
-            <input type="radio" name="bcArenaAct" value="joiningvg" checked>
-            <span class="mode-label" id="t_arVgJoin">加入遠征 (joiningvg)</span>
-          </label>
-          <label class="mode-item">
-            <input type="radio" name="bcArenaAct" value="leavegvg">
-            <span class="mode-label" id="t_arVgLeave">退出遠征 (leavegvg)</span>
-          </label>
+          <label class="mode-item"><input type="radio" name="bcArenaAct" value="joiningvg" checked><span class="mode-label" id="t_arVgJoin">加入 (joiningvg)</span></label>
+          <label class="mode-item"><input type="radio" name="bcArenaAct" value="leavegvg"><span class="mode-label" id="t_arVgLeave">退出 (leavegvg)</span></label>
         </div>
       </div>
 
-      <!-- 2. 龍火戰場 -->
       <div class="arena-block">
         <div class="arena-header">
-          <span class="arena-name" id="t_arDaTitle">2. 龍火戰場 (Dragon Arena)</span>
+          <span class="arena-name" id="t_arDaTitle">2. 龍火戰場</span>
           <span class="arena-code-tag">joinda / leaveda</span>
         </div>
         <div class="arena-action-grid">
-          <label class="mode-item">
-            <input type="radio" name="bcArenaAct" value="joinda">
-            <span class="mode-label" id="t_arDaJoin">加入龍火 (joinda)</span>
-          </label>
-          <label class="mode-item">
-            <input type="radio" name="bcArenaAct" value="leaveda">
-            <span class="mode-label" id="t_arDaLeave">退出龍火 (leaveda)</span>
-          </label>
+          <label class="mode-item"><input type="radio" name="bcArenaAct" value="joinda"><span class="mode-label" id="t_arDaJoin">加入 (joinda)</span></label>
+          <label class="mode-item"><input type="radio" name="bcArenaAct" value="leaveda"><span class="mode-label" id="t_arDaLeave">退出 (leaveda)</span></label>
         </div>
       </div>
 
-      <!-- 3. 無界戰場 -->
       <div class="arena-block">
         <div class="arena-header">
-          <span class="arena-name" id="t_arCaTitle">3. 無界戰場 (Chaos Arena)</span>
+          <span class="arena-name" id="t_arCaTitle">3. 無界戰場</span>
           <span class="arena-code-tag">joinca / leaveca</span>
         </div>
         <div class="arena-action-grid">
-          <label class="mode-item">
-            <input type="radio" name="bcArenaAct" value="joinca">
-            <span class="mode-label" id="t_arCaJoin">加入無界 (joinca)</span>
-          </label>
-          <label class="mode-item">
-            <input type="radio" name="bcArenaAct" value="leaveca">
-            <span class="mode-label" id="t_arCaLeave">離開無界 (leaveca)</span>
-          </label>
+          <label class="mode-item"><input type="radio" name="bcArenaAct" value="joinca"><span class="mode-label" id="t_arCaJoin">加入 (joinca)</span></label>
+          <label class="mode-item"><input type="radio" name="bcArenaAct" value="leaveca"><span class="mode-label" id="t_arCaLeave">離開 (leaveca)</span></label>
         </div>
 
         <div class="ca-extra-row" id="bcCaOptionsRow">
           <div>
-            <label class="mini-field-label" id="t_arCaNumLabel" for="bcCaArenaNum">無界編號 (0-3)</label>
+            <label class="mini-field-label" id="t_arCaNumLabel" for="bcCaArenaNum">編號 (0-3)</label>
             <input type="number" id="bcCaArenaNum" class="num-mini-input" value="1" min="0" max="3" step="1" inputmode="numeric" disabled>
           </div>
           <label class="chk-label" style="margin-top:14px;">
             <input type="checkbox" id="bcCaForceChk" disabled>
-            <span id="t_arCaForceLabel" style="font-size:12px;">強制加入 (f)</span>
+            <span id="t_arCaForceLabel" style="font-size:12px;">強制 (f)</span>
           </label>
         </div>
-        <div class="reset-note-box" id="t_arCaZeroNote">備註：編號0 為離開戰場。</div>
+        <div class="reset-note-box" id="t_arCaZeroNote">編號 0 為離開戰場。</div>
+      </div>
+    </div>
+
+    <div class="card" id="bcPosCard" style="display:none;">
+      <div class="section-title" id="t_bcPosTitle">3. 回報位置 (pos)</div>
+      <div class="option-row">
+        <label class="chk-label"><input type="checkbox" id="bcPosChatChk" checked><span id="t_bcPosChatLabel">發在聯盟聊天中 (chat)</span></label>
+        <span class="option-note" id="t_bcPosChatNote">未勾選改寄信</span>
       </div>
     </div>
 
@@ -1400,14 +1076,96 @@
       <button id="bcCopyBtn" class="btn-copy">一鍵複製指令</button>
     </div>
   </section>
+
+  <section id="view-title" class="view-section">
+    <div class="card">
+      <div class="section-title" id="t_tiPrefixTitle">1. 選擇前綴 (Bank 001, 006-9 或 &amp;)</div>
+      <div class="prefix-6-group" id="tiPrefixGroup">
+        <label class="bank-item"><input type="radio" name="tiPrefix" value="&" checked><span class="bank-label">&amp;</span></label>
+        <label class="bank-item"><input type="radio" name="tiPrefix" value="1"><span class="bank-label">001</span></label>
+        <label class="bank-item"><input type="radio" name="tiPrefix" value="6"><span class="bank-label">006</span></label>
+        <label class="bank-item"><input type="radio" name="tiPrefix" value="7"><span class="bank-label">007</span></label>
+        <label class="bank-item"><input type="radio" name="tiPrefix" value="8"><span class="bank-label">008</span></label>
+        <label class="bank-item"><input type="radio" name="tiPrefix" value="9"><span class="bank-label">009</span></label>
+      </div>
+
+      <div style="margin-top:10px;padding-top:10px;border-top:1px dashed #f0f1f2;">
+        <div class="section-title" id="t_tiActTitle" style="margin-bottom:7px;">2. 選擇操作</div>
+        <div class="mode-group" id="tiActGroup">
+          <label class="mode-item"><input type="radio" name="tiAct" value="add" checked><span class="mode-label" id="t_tiActAdd">新增 (addtitle)</span></label>
+          <label class="mode-item"><input type="radio" name="tiAct" value="del"><span class="mode-label" id="t_tiActDel">移除 (deltitle)</span></label>
+        </div>
+      </div>
+    </div>
+
+    <div class="card card-wide-media">
+      <div class="section-title" style="padding:0 5px;">
+        <span id="t_tiRefTitle">3. 頭銜參考圖</span>
+      </div>
+
+      <div class="ref-scroll-box" id="tiRefScrollBox">
+        <img id="tiRefImg" src="./assets/titles.png" alt="王國頭銜一覽">
+        <div class="ref-img-fallback" id="tiRefFallback"></div>
+      </div>
+
+      <div class="name-hint" style="padding:0 5px;" id="t_tiQuickHint">點選頭銜填入簡中 Type（藍框正面／紅框負面）：</div>
+      <div class="title-chip-grid" id="tiChipGrid"></div>
+    </div>
+
+    <div class="card">
+      <div id="tiPlayerWrap">
+        <div class="section-title" id="t_tiPlayerTitle">4. 玩家名稱 (Player_name)</div>
+        <input type="text" id="tiPlayerName" class="text-input" placeholder="輸入玩家名稱（空格自動轉 _ ）" autocomplete="off">
+        <div class="name-hint"><span id="t_tiPreviewLabel">格式化預覽：</span><span id="tiFormattedName">Player_Name</span></div>
+      </div>
+
+      <div id="tiTypeWrap" style="margin-top:10px;padding-top:10px;border-top:1px dashed #f0f1f2;">
+        <div class="section-title" id="t_tiTypeTitle">5. 頭銜 Type（簡體中文）</div>
+        <input type="text" id="tiTypeInput" class="text-input" value="国王礼官" placeholder="輸入簡體中文頭銜名稱" autocomplete="off">
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-title">
+        <span id="t_tiOutTitle">6. 生成頭銜指令</span>
+        <span id="tiLineCount">1 / 1 行</span>
+      </div>
+      <textarea id="tiOutputBox" class="output-area" style="min-height:74px;" readonly></textarea>
+      <button id="tiCopyBtn" class="btn-copy">一鍵複製指令</button>
+    </div>
+  </section>
 </div>
 
 <script>
   (() => {
-    const STORAGE_KEY = 'mint_bot_cmd_tool_v30';
+    const STORAGE_KEY = 'mint_bot_cmd_tool_v34';
     const STEP_UNIT = 100;
     const MAX_LINES = 5;
     const DEFAULT_PLAYER_NAME = 'Player_Name';
+    const DEFAULT_TITLE_CN = '国王礼官';
+
+    // cn 為機器人比對用簡體中文；tw / en 僅供介面顯示
+    const TITLE_LIST = [
+      { cn: '国王礼官', tw: '國王禮官', en: 'Royal Steward', debuff: false },
+      { cn: '王后', tw: '王后', en: 'Queen', debuff: false },
+      { cn: '将军', tw: '將軍', en: 'General', debuff: false },
+      { cn: '首相', tw: '首相', en: 'Prime Minister', debuff: false },
+      { cn: '参谋', tw: '參謀', en: 'Advisor', debuff: false },
+      { cn: '典狱长', tw: '典獄長', en: 'Warden', debuff: false },
+      { cn: '祭司', tw: '祭司', en: 'Priest', debuff: false },
+      { cn: '军需官', tw: '軍需官', en: 'Quartermaster', debuff: false },
+      { cn: '建筑师', tw: '建築師', en: 'Architect', debuff: false },
+      { cn: '大学士', tw: '大學士', en: 'Grand Scholar', debuff: false },
+      { cn: '懦夫', tw: '懦夫', en: 'Coward', debuff: true },
+      { cn: '小人', tw: '小人', en: 'Villian', debuff: true },
+      { cn: '小丑', tw: '小丑', en: 'Jester', debuff: true },
+      { cn: '奴隶', tw: '奴隸', en: 'Slave', debuff: true },
+      { cn: '奸细', tw: '奸細', en: 'Traitor', debuff: true },
+      { cn: '重刑犯', tw: '重刑犯', en: 'Felon', debuff: true },
+      { cn: '脏鬼', tw: '髒鬼', en: 'Filth', debuff: true },
+      { cn: '懒人', tw: '懶人', en: 'Sloth', debuff: true },
+      { cn: '傻瓜', tw: '傻瓜', en: 'Fool', debuff: true }
+    ];
 
     const TILE_TYPE_LABELS = {
       food:  { tw: '糧食', sc: '粮食', en: 'Food' },
@@ -1451,351 +1209,180 @@
     const I18N = {
       'zh-TW': {
         appTitle: 'Mint Bot 指令工具',
-        tabGuide: '1. 說明',
-        tabSetbal: '2. 設置餘額',
-        tabQuery: '3. 查詢餘額',
-        tabFind: '4. 搜尋指令',
-        tabStats: '5. 禮物統計',
-        tabBankctl: '6. 操控銀行',
+        tabGuide: '1. 說明', tabSetbal: '2. 設置餘額', tabQuery: '3. 查詢餘額',
+        tabFind: '4. 搜尋指令', tabStats: '5. 禮物統計', tabBankctl: '6. 操控銀行', tabTitle: '7. 頭銜管理',
         menuTitle: '功能目錄',
-        menuSetbalTitle: '2. 設置餘額 (setbal)',
-        menuSetbalDesc: 'Bank 001、006-9 前綴，選擇玩家與資源數量',
-        menuQueryTitle: '3. 查詢餘額 (bal / adminbal)',
-        menuQueryDesc: '自身用 bal，銀行用 adminbal，指定玩家用 adminbal player_name',
-        menuFindTitle: '4. 搜尋指令 (findtile / monster / nest)',
-        menuFindDesc: '支援 Bank 001、006-9 與 & 前綴',
-        menuStatsTitle: '5. 禮物統計 (stats / pstats)',
-        menuStatsDesc: '008（一天重置）與 009（每週重置）：stats / stats all / pstats',
-        menuBankctlTitle: '6. 操控銀行 (傳送 / 換盟 / 特殊戰場)',
-        menuBankctlDesc: '傳送、換盟、特殊戰場',
+        menuSetbalTitle: '2. 設置餘額 (setbal)', menuSetbalDesc: 'Bank 001、006-9 前綴，玩家與資源數量',
+        menuQueryTitle: '3. 查詢餘額 (bal / adminbal)', menuQueryDesc: '自身 bal、銀行 adminbal、指定玩家 adminbal player_name',
+        menuFindTitle: '4. 搜尋指令 (findtile / monster / nest)', menuFindDesc: 'Bank 001、006-9 與 & 前綴',
+        menuStatsTitle: '5. 禮物統計 (stats / pstats)', menuStatsDesc: '008 一天重置 / 009 一週重置',
+        menuBankctlTitle: '6. 操控銀行', menuBankctlDesc: '傳送、換盟、特殊戰場、位置 (pos)',
+        menuTitleMgr: '7. 頭銜管理 (addtitle / deltitle)', menuTitleMgrDesc: '新增或移除頭銜（Type 固定簡體中文）',
         badgeReady: '可用',
         guideCardTitle: '使用說明',
-        guide1: '查自身餘額用 <span class="code-inline">bal</span>（如 <span class="code-inline">6bal</span> / <span class="code-inline">7bal</span>）；查銀行餘額用 <span class="code-inline">adminbal</span>（如 <span class="code-inline">6adminbal</span>，可選配 <span class="code-inline">chat</span>）；指定玩家查餘額用 <span class="code-inline">adminbal player_name</span>（如 <span class="code-inline">6adminbal Player_Name</span>）。',
-        guide2: '禮物統計（打怪與買禮包）僅使用 <span class="code-inline">008</span>（一天重置）與 <span class="code-inline">009</span>（每週重置）：查自己用 <span class="code-inline">8stats</span>、全盟摘要用 <span class="code-inline">8stats all</span>、特定玩家用 <span class="code-inline">8pstats &lt;player&gt;</span>。',
-        guide3: '操控銀行分為「傳送、換盟、特殊戰場」三區塊；遊戲內複製座標直接貼上或讀取剪貼簿（如 <span class="code-inline">草原 K:1968 X:225 Y:551</span>），即可生成 <span class="code-inline">8relocate 草原 K:1968 X:225 Y:551</span>。',
-        guide4: '玩家名稱空白自動轉 <span class="code-inline">_</span>；資源滿 <span class="code-inline">1000m</span> 自動換算為 <span class="code-inline">1b</span>（例如 <span class="code-inline">1500</span> → <span class="code-inline">1.5b</span>）；巢穴等級 <span class="code-inline">1-6</span>，魔物與資源田 <span class="code-inline">1-5</span>（深渊领主僅限 LV1）。',
+        guide1: '餘額查詢：<span class="code-inline">bal</span> 查自身、<span class="code-inline">adminbal</span> 查銀行（可加 <span class="code-inline">chat</span>）、<span class="code-inline">adminbal player_name</span> 查玩家。',
+        guide2: '禮物統計（打怪與買禮包）：<span class="code-inline">008</span> 一天重置、<span class="code-inline">009</span> 一週重置；支援 <span class="code-inline">stats</span>、<span class="code-inline">stats all</span>、<span class="code-inline">pstats &lt;player&gt;</span>。',
+        guide3: '操控銀行：支援傳送、換盟、特殊戰場與多選銀行 <span class="code-inline">pos</span>（可加 <span class="code-inline">chat</span>）。',
+        guide4: '頭銜管理：<span class="code-inline">addtitle Player_name Type</span> 與 <span class="code-inline">deltitle Type</span>，指令 <span class="code-inline">Type</span> 固定簡體中文；參考圖放 <span class="code-inline">assets/titles.png</span>。',
         bankTitle: '1. 選擇銀行前綴 (Bank 001, 006-9)',
-        playerTitle: '2. 玩家名稱 (Player Name)',
-        playerPlaceholder: '輸入玩家名稱（空格自動轉 _ ）',
-        previewLabel: '格式化預覽：',
-        rssTitle: '3. 資源類型與數量',
-        stepHint: '▲▼ 每次 ±100',
-        allLabel: 'All (全選所有資源)',
-        food: 'Food (糧食)',
-        stone: 'Stone (石頭)',
-        wood: 'Wood (木材)',
-        ore: 'Ore (鐵礦)',
-        gold: 'Gold (金幣)',
-        outTitle: '4. 生成指令 (最多 5 行)',
-        qBanksTitle: '1. 選擇銀行／倉號（支援多選）',
-        qMaxHint: '最多 5 行',
-        qModeTitle: '查詢對象',
-        qModeSelf: '自身 (bal)',
-        qModeBank: '銀行 (adminbal)',
-        qModePlayer: '玩家 (adminbal)',
-        qPlayerTitle: '2. 玩家名稱 (adminbal player_name)',
-        qPlayerPlaceholder: '輸入玩家名稱（空格自動轉 _ ）',
-        qPreviewLabel: '格式化預覽：',
-        qChatLabel: '發在聯盟聊天中 (chat)',
-        qChatNote: '僅「查銀行 (adminbal)」可用',
-        qOutTitle: '3. 生成查詢指令 (最多 5 行)',
-        fPrefixTitle: '1. 選擇前綴 (Bank 001, 006-9 或 &)',
-        fCatTitle: '搜尋目標類型',
-        fCatTile: '資源田 (tile)',
-        fCatMonster: '魔物 (monster)',
-        fCatNest: '巢穴 (nest)',
-        fScopeTitle: '搜尋範圍',
-        fScopeLocal: '我附近 (local)',
-        fScopeBot: '機器人附近（無 local）',
-        fTypeTitle: '2. 資源田類型',
-        fMonsterTitle: '2. 選擇魔物（指令生成簡中）',
-        fLvTitle: '3. 等級 (level)',
-        fLvLockHint: '僅限 LV1',
-        fExtrasTitle: '4. 發送方式與筆數',
-        fChatLabel: '發送至聊天頻道 (chat)',
-        fChatNote: '不勾選則改用寄信方式',
-        fUseCountLabel: '指定結果筆數 (count 1-15)',
-        fOutTitle: '5. 生成搜尋指令',
-        stPrefixTitle: '1. 選擇統計銀行（8 一天重置 / 9 一週重置）',
-        stBank8Tag: '一天重置 (每日統計)',
-        stBank9Tag: '一週重置 (每週統計)',
-        stResetNote: '備註：008 為一天重置（每日結算）；009 為一週重置（每週結算）。',
-        stModeTitle: '統計範圍（狩獵與購買禮包）',
-        stModeSelf: '自己 (stats)',
-        stModeAll: '全盟 (stats all)',
-        stModePlayer: '玩家 (pstats)',
-        stPlayerTitle: '2. 盟友玩家名稱 (pstats <player>)',
-        stPlayerPlaceholder: '輸入玩家名稱（空格自動轉 _ ）',
-        stPreviewLabel: '格式化預覽：',
-        stMailHint: '機器人會透過郵件寄送禮物統計（狩獵與購買）；若開啟「上傳統計數據」，stats all 可改以檔案上傳。',
-        stOutTitle: '3. 生成統計指令',
-        bcPrefixTitle: '1. 選擇銀行前綴 (Bank 001, 006-9)',
-        bcSectionTitle: '2. 選擇操作區塊',
-        bcSecRelocate: '傳送',
-        bcSecGuild: '換盟',
-        bcSecArena: '特殊戰場',
-        bcRelocateTitle: '3. 傳送 (relocate)',
-        bcReloRand: '隨機傳送 (rand)',
-        bcReloXy: '指令座標 (X Y)',
-        bcReloCopy: '遊戲內複製座標',
-        bcClipLabel: '遊戲內複製座標（可貼上或點按鈕讀取剪貼簿）',
-        bcPasteClipBtn: '讀取剪貼簿',
-        bcGuildTitle: '3. 換盟 (guild <tag>)',
-        bcGuildPlaceholder: '輸入聯盟縮寫（需區分大小寫，如 52A）',
-        bcGuildWarn: '⚠️ 提醒：銀行帳號「不可為盟主」才能執行換盟；若找不到該聯盟縮寫（需完全相符含大小寫），銀行會留在原地。',
-        bcArenaTitle: '3. 特殊戰場',
-        arVgTitle: '1. 聯盟遠征 (Guild Expedition)',
-        arVgJoin: '加入遠征 (joiningvg)',
-        arVgLeave: '退出遠征 (leavegvg)',
-        arDaTitle: '2. 龍火戰場 (Dragon Arena)',
-        arDaJoin: '加入龍火 (joinda)',
-        arDaLeave: '退出龍火 (leaveda)',
-        arCaTitle: '3. 無界戰場 (Chaos Arena)',
-        arCaJoin: '加入無界 (joinca)',
-        arCaLeave: '離開無界 (leaveca)',
-        arCaNumLabel: '無界編號 (0-3)',
-        arCaForceLabel: '強制加入 (f)',
-        arCaZeroNote: '備註：編號0 為離開戰場。',
-        bcOutTitle: '4. 生成指令',
-        singleLineCount: '1 / 1 行',
-        lineSuffix: ' 行',
-        copyBtn: '一鍵複製指令',
-        copiedBtn: '已複製指令 ✓',
-        copyFail: '複製失敗，請長按指令框手動複製',
-        clipReadOk: '已讀取剪貼簿 ✓',
-        clipReadFail: '無法自動讀取剪貼簿，請直接在輸入框貼上'
+        playerTitle: '2. 玩家名稱 (Player Name)', playerPlaceholder: '輸入玩家名稱（空格自動轉 _ ）', previewLabel: '格式化預覽：',
+        rssTitle: '3. 資源類型與數量', stepHint: '▲▼ ±100', allLabel: 'All',
+        food: 'Food (糧食)', stone: 'Stone (石頭)', wood: 'Wood (木材)', ore: 'Ore (鐵礦)', gold: 'Gold (金幣)',
+        outTitle: '4. 生成指令',
+        qBanksTitle: '1. 選擇銀行（可多選）', qMaxHint: '最多 5 行', qModeTitle: '查詢對象',
+        qModeSelf: '自身 (bal)', qModeBank: '銀行 (adminbal)', qModePlayer: '玩家 (adminbal)',
+        qPlayerTitle: '2. 玩家名稱 (adminbal player_name)', qPlayerPlaceholder: '輸入玩家名稱（空格自動轉 _ ）', qPreviewLabel: '格式化預覽：',
+        qChatLabel: '發在聯盟聊天中 (chat)', qChatNote: '僅銀行查詢可用', qOutTitle: '3. 生成查詢指令',
+        fPrefixTitle: '1. 選擇前綴 (Bank 001, 006-9 或 &)', fCatTitle: '搜尋目標',
+        fCatTile: '資源田 (tile)', fCatMonster: '魔物 (monster)', fCatNest: '巢穴 (nest)',
+        fScopeTitle: '搜尋範圍', fScopeLocal: '我附近 (local)', fScopeBot: '機器人附近',
+        fTypeTitle: '2. 資源田類型', fMonsterTitle: '2. 選擇魔物', fLvTitle: '3. 等級 (level)', fLvLockHint: '僅限 LV1',
+        fExtrasTitle: '4. 發送與筆數', fChatLabel: '發送至聊天頻道 (chat)', fChatNote: '未勾選改寄信',
+        fUseCountLabel: '指定筆數 (1-15)', fOutTitle: '5. 生成搜尋指令',
+        stPrefixTitle: '1. 選擇統計銀行（008 一天重置 / 009 一週重置）', stBank8Tag: '一天重置', stBank9Tag: '一週重置',
+        stResetNote: '008：一天重置；009：一週重置。', stModeTitle: '統計範圍',
+        stModeSelf: '自己 (stats)', stModeAll: '全盟 (stats all)', stModePlayer: '玩家 (pstats)',
+        stPlayerTitle: '2. 玩家名稱 (pstats <player>)', stPlayerPlaceholder: '輸入玩家名稱（空格自動轉 _ ）',
+        stPreviewLabel: '格式化預覽：', stMailHint: '統計結果預設透過郵件寄送。', stOutTitle: '3. 生成統計指令',
+        bcPrefixTitle: '1. 選擇銀行前綴 (Bank 001, 006-9)', bcMultiHint: '可多選', bcSectionTitle: '2. 選擇操作',
+        bcSecRelocate: '傳送', bcSecGuild: '換盟', bcSecArena: '特殊戰場', bcSecPos: '位置',
+        bcRelocateTitle: '3. 傳送 (relocate)', bcReloRand: '隨機 (rand)', bcReloXy: '座標 (X Y)', bcReloCopy: '複製座標',
+        bcClipLabel: '遊戲內複製座標', bcPasteClipBtn: '讀取剪貼簿',
+        bcGuildTitle: '3. 換盟 (guild <tag>)', bcGuildPlaceholder: '聯盟縮寫（區分大小寫，如 52A）',
+        bcGuildWarn: '⚠️ 銀行不可為盟主；縮寫須完全相符含大小寫。',
+        bcArenaTitle: '3. 特殊戰場', arVgTitle: '1. 聯盟遠征', arVgJoin: '加入 (joiningvg)', arVgLeave: '退出 (leavegvg)',
+        arDaTitle: '2. 龍火戰場', arDaJoin: '加入 (joinda)', arDaLeave: '退出 (leaveda)',
+        arCaTitle: '3. 無界戰場', arCaJoin: '加入 (joinca)', arCaLeave: '離開 (leaveca)',
+        arCaNumLabel: '編號 (0-3)', arCaForceLabel: '強制 (f)', arCaZeroNote: '編號 0 為離開戰場。',
+        bcPosTitle: '3. 回報位置 (pos)', bcPosChatLabel: '發在聯盟聊天中 (chat)', bcPosChatNote: '未勾選改寄信', bcOutTitle: '4. 生成指令',
+        tiPrefixTitle: '1. 選擇前綴 (Bank 001, 006-9 或 &)', tiActTitle: '2. 選擇操作',
+        tiActAdd: '新增 (addtitle)', tiActDel: '移除 (deltitle)',
+        tiPlayerTitle: '4. 玩家名稱 (Player_name)', tiPlayerPlaceholder: '輸入玩家名稱（空格自動轉 _ ）', tiPreviewLabel: '格式化預覽：',
+        tiTypeTitle: '5. 頭銜 Type（簡體中文）', tiTypePlaceholder: '輸入簡體中文頭銜名稱',
+        tiRefTitle: '3. 頭銜參考圖', tiQuickHint: '點選頭銜填入簡中 Type（藍框正面／紅框負面）：',
+        tiImgFallback: '找不到 <code>assets/titles.png</code>，請將圖檔放至同層 <code>assets/titles.png</code>。',
+        tiOutTitle: '6. 生成頭銜指令',
+        singleLineCount: '1 / 1 行', lineSuffix: ' 行',
+        copyBtn: '一鍵複製指令', copiedBtn: '已複製指令 ✓', copyFail: '複製失敗，請手動複製',
+        clipReadOk: '已讀取剪貼簿 ✓', clipReadFail: '無法讀取剪貼簿，請手動貼上'
       },
       'zh-CN': {
         appTitle: 'Mint Bot 指令工具',
-        tabGuide: '1. 说明',
-        tabSetbal: '2. 设置余额',
-        tabQuery: '3. 查询余额',
-        tabFind: '4. 搜索指令',
-        tabStats: '5. 礼物统计',
-        tabBankctl: '6. 操控银行',
+        tabGuide: '1. 说明', tabSetbal: '2. 设置余额', tabQuery: '3. 查询余额',
+        tabFind: '4. 搜索指令', tabStats: '5. 礼物统计', tabBankctl: '6. 操控银行', tabTitle: '7. 头衔管理',
         menuTitle: '功能目录',
-        menuSetbalTitle: '2. 设置余额 (setbal)',
-        menuSetbalDesc: 'Bank 001、006-9 前缀，选择玩家与资源数量',
-        menuQueryTitle: '3. 查询余额 (bal / adminbal)',
-        menuQueryDesc: '自身用 bal，银行用 adminbal，指定玩家用 adminbal player_name',
-        menuFindTitle: '4. 搜索指令 (findtile / monster / nest)',
-        menuFindDesc: '支持 Bank 001、006-9 与 & 前缀',
-        menuStatsTitle: '5. 礼物统计 (stats / pstats)',
-        menuStatsDesc: '008（一天重置）与 009（一周重置）：stats / stats all / pstats',
-        menuBankctlTitle: '6. 操控银行 (传送 / 换盟 / 特殊战场)',
-        menuBankctlDesc: '传送、换盟、特殊战场',
+        menuSetbalTitle: '2. 设置余额 (setbal)', menuSetbalDesc: 'Bank 001、006-9 前缀，玩家与资源数量',
+        menuQueryTitle: '3. 查询余额 (bal / adminbal)', menuQueryDesc: '自身 bal、银行 adminbal、指定玩家 adminbal player_name',
+        menuFindTitle: '4. 搜索指令 (findtile / monster / nest)', menuFindDesc: 'Bank 001、006-9 与 & 前缀',
+        menuStatsTitle: '5. 礼物统计 (stats / pstats)', menuStatsDesc: '008 一天重置 / 009 一周重置',
+        menuBankctlTitle: '6. 操控银行', menuBankctlDesc: '传送、换盟、特殊战场、位置 (pos)',
+        menuTitleMgr: '7. 头衔管理 (addtitle / deltitle)', menuTitleMgrDesc: '新增或移除头衔（Type 固定简体中文）',
         badgeReady: '可用',
         guideCardTitle: '使用说明',
-        guide1: '查自身余额用 <span class="code-inline">bal</span>（如 <span class="code-inline">6bal</span> / <span class="code-inline">7bal</span>）；查银行余额用 <span class="code-inline">adminbal</span>（如 <span class="code-inline">6adminbal</span>，可选配 <span class="code-inline">chat</span>）；指定玩家查余额用 <span class="code-inline">adminbal player_name</span>（如 <span class="code-inline">6adminbal Player_Name</span>）。',
-        guide2: '礼物统计（打怪与买礼包）仅使用 <span class="code-inline">008</span>（一天重置）与 <span class="code-inline">009</span>（一周重置）：查自己用 <span class="code-inline">8stats</span>、全盟摘要用 <span class="code-inline">8stats all</span>、特定玩家用 <span class="code-inline">8pstats &lt;player&gt;</span>。',
-        guide3: '操控银行分为「传送、换盟、特殊战场」三区块；游戏内复制坐标直接贴上或读取剪贴簿（如 <span class="code-inline">草原 K:1968 X:225 Y:551</span>），即可生成 <span class="code-inline">8relocate 草原 K:1968 X:225 Y:551</span>。',
-        guide4: '玩家名称空格自动转 <span class="code-inline">_</span>；资源满 <span class="code-inline">1000m</span> 自动换算为 <span class="code-inline">1b</span>（例如 <span class="code-inline">1500</span> → <span class="code-inline">1.5b</span>）；巢穴等级 <span class="code-inline">1-6</span>，魔物与资源田 <span class="code-inline">1-5</span>（深渊领主仅限 LV1）。',
+        guide1: '余额查询：<span class="code-inline">bal</span> 查自身、<span class="code-inline">adminbal</span> 查银行（可加 <span class="code-inline">chat</span>）、<span class="code-inline">adminbal player_name</span> 查玩家。',
+        guide2: '礼物统计（打怪与买礼包）：<span class="code-inline">008</span> 一天重置、<span class="code-inline">009</span> 一周重置；支持 <span class="code-inline">stats</span>、<span class="code-inline">stats all</span>、<span class="code-inline">pstats &lt;player&gt;</span>。',
+        guide3: '操控银行：支持传送、换盟、特殊战场与多选银行 <span class="code-inline">pos</span>（可加 <span class="code-inline">chat</span>）。',
+        guide4: '头衔管理：<span class="code-inline">addtitle Player_name Type</span> 与 <span class="code-inline">deltitle Type</span>，指令 <span class="code-inline">Type</span> 固定简体中文；参考图放 <span class="code-inline">assets/titles.png</span>。',
         bankTitle: '1. 选择银行前缀 (Bank 001, 006-9)',
-        playerTitle: '2. 玩家名称 (Player Name)',
-        playerPlaceholder: '输入玩家名称（空格自动转 _ ）',
-        previewLabel: '格式化预览：',
-        rssTitle: '3. 资源类型与数量',
-        stepHint: '▲▼ 每次 ±100',
-        allLabel: 'All (全选所有资源)',
-        food: 'Food (粮食)',
-        stone: 'Stone (石头)',
-        wood: 'Wood (木材)',
-        ore: 'Ore (铁矿)',
-        gold: 'Gold (金币)',
-        outTitle: '4. 生成指令 (最多 5 行)',
-        qBanksTitle: '1. 选择银行／仓号（支持多选）',
-        qMaxHint: '最多 5 行',
-        qModeTitle: '查询对象',
-        qModeSelf: '自身 (bal)',
-        qModeBank: '银行 (adminbal)',
-        qModePlayer: '玩家 (adminbal)',
-        qPlayerTitle: '2. 玩家名称 (adminbal player_name)',
-        qPlayerPlaceholder: '输入玩家名称（空格自动转 _ ）',
-        qPreviewLabel: '格式化预览：',
-        qChatLabel: '发在联盟聊天中 (chat)',
-        qChatNote: '仅「查银行 (adminbal)」可用',
-        qOutTitle: '3. 生成查询指令 (最多 5 行)',
-        fPrefixTitle: '1. 选择前缀 (Bank 001, 006-9 或 &)',
-        fCatTitle: '搜索目标类型',
-        fCatTile: '资源田 (tile)',
-        fCatMonster: '魔物 (monster)',
-        fCatNest: '巢穴 (nest)',
-        fScopeTitle: '搜索范围',
-        fScopeLocal: '我附近 (local)',
-        fScopeBot: '机器人附近（无 local）',
-        fTypeTitle: '2. 资源田类型',
-        fMonsterTitle: '2. 选择魔物（指令生成简中）',
-        fLvTitle: '3. 等级 (level)',
-        fLvLockHint: '仅限 LV1',
-        fExtrasTitle: '4. 发送方式与笔数',
-        fChatLabel: '发送到聊天频道 (chat)',
-        fChatNote: '不勾选则改用寄信方式',
-        fUseCountLabel: '指定结果笔数 (count 1-15)',
-        fOutTitle: '5. 生成搜索指令',
-        stPrefixTitle: '1. 选择统计银行（8 一天重置 / 9 一周重置）',
-        stBank8Tag: '一天重置 (每日统计)',
-        stBank9Tag: '一周重置 (每周统计)',
-        stResetNote: '备注：008 为一天重置（每日结算）；009 为一周重置（每周结算）。',
-        stModeTitle: '统计范围（狩猎与购买礼包）',
-        stModeSelf: '自己 (stats)',
-        stModeAll: '全盟 (stats all)',
-        stModePlayer: '玩家 (pstats)',
-        stPlayerTitle: '2. 盟友玩家名称 (pstats <player>)',
-        stPlayerPlaceholder: '输入玩家名称（空格自动转 _ ）',
-        stPreviewLabel: '格式化预览：',
-        stMailHint: '机器人会通过邮件寄送礼物统计（狩猎与购买）；若开启「上传统计数据」，stats all 可改以文件上传。',
-        stOutTitle: '3. 生成统计指令',
-        bcPrefixTitle: '1. 选择银行前缀 (Bank 001, 006-9)',
-        bcSectionTitle: '2. 选择操作区块',
-        bcSecRelocate: '传送',
-        bcSecGuild: '换盟',
-        bcSecArena: '特殊战场',
-        bcRelocateTitle: '3. 传送 (relocate)',
-        bcReloRand: '随机传送 (rand)',
-        bcReloXy: '指令坐标 (X Y)',
-        bcReloCopy: '游戏内复制坐标',
-        bcClipLabel: '游戏内复制坐标（可贴上或点按钮读取剪贴簿）',
-        bcPasteClipBtn: '读取剪贴簿',
-        bcGuildTitle: '3. 换盟 (guild <tag>)',
-        bcGuildPlaceholder: '输入联盟缩写（需区分大小写，如 52A）',
-        bcGuildWarn: '⚠️ 提醒：银行账号「不可为盟主」才能执行换盟；若找不到该联盟缩写（需完全相符含大小写），银行会留在原地。',
-        bcArenaTitle: '3. 特殊战场',
-        arVgTitle: '1. 联盟远征 (Guild Expedition)',
-        arVgJoin: '加入远征 (joiningvg)',
-        arVgLeave: '退出远征 (leavegvg)',
-        arDaTitle: '2. 龙火战场 (Dragon Arena)',
-        arDaJoin: '加入龙火 (joinda)',
-        arDaLeave: '退出龙火 (leaveda)',
-        arCaTitle: '3. 无界战场 (Chaos Arena)',
-        arCaJoin: '加入无界 (joinca)',
-        arCaLeave: '离开无界 (leaveca)',
-        arCaNumLabel: '无界编号 (0-3)',
-        arCaForceLabel: '强制加入 (f)',
-        arCaZeroNote: '备注：编号0 为离开战场。',
-        bcOutTitle: '4. 生成指令',
-        singleLineCount: '1 / 1 行',
-        lineSuffix: ' 行',
-        copyBtn: '一键复制指令',
-        copiedBtn: '已复制指令 ✓',
-        copyFail: '复制失败，请长按指令框手动复制',
-        clipReadOk: '已读取剪贴簿 ✓',
-        clipReadFail: '无法自动读取剪贴簿，请直接在输入框贴上'
+        playerTitle: '2. 玩家名称 (Player Name)', playerPlaceholder: '输入玩家名称（空格自动转 _ ）', previewLabel: '格式化预览：',
+        rssTitle: '3. 资源类型与数量', stepHint: '▲▼ ±100', allLabel: 'All',
+        food: 'Food (粮食)', stone: 'Stone (石头)', wood: 'Wood (木材)', ore: 'Ore (铁矿)', gold: 'Gold (金币)',
+        outTitle: '4. 生成指令',
+        qBanksTitle: '1. 选择银行（可多选）', qMaxHint: '最多 5 行', qModeTitle: '查询对象',
+        qModeSelf: '自身 (bal)', qModeBank: '银行 (adminbal)', qModePlayer: '玩家 (adminbal)',
+        qPlayerTitle: '2. 玩家名称 (adminbal player_name)', qPlayerPlaceholder: '输入玩家名称（空格自动转 _ ）', qPreviewLabel: '格式化预览：',
+        qChatLabel: '发在联盟聊天中 (chat)', qChatNote: '仅银行查询可用', qOutTitle: '3. 生成查询指令',
+        fPrefixTitle: '1. 选择前缀 (Bank 001, 006-9 或 &)', fCatTitle: '搜索目标',
+        fCatTile: '资源田 (tile)', fCatMonster: '魔物 (monster)', fCatNest: '巢穴 (nest)',
+        fScopeTitle: '搜索范围', fScopeLocal: '我附近 (local)', fScopeBot: '机器人附近',
+        fTypeTitle: '2. 资源田类型', fMonsterTitle: '2. 选择魔物', fLvTitle: '3. 等级 (level)', fLvLockHint: '仅限 LV1',
+        fExtrasTitle: '4. 发送与笔数', fChatLabel: '发送到聊天频道 (chat)', fChatNote: '未勾选改寄信',
+        fUseCountLabel: '指定笔数 (1-15)', fOutTitle: '5. 生成搜索指令',
+        stPrefixTitle: '1. 选择统计银行（008 一天重置 / 009 一周重置）', stBank8Tag: '一天重置', stBank9Tag: '一周重置',
+        stResetNote: '008：一天重置；009：一周重置。', stModeTitle: '统计范围',
+        stModeSelf: '自己 (stats)', stModeAll: '全盟 (stats all)', stModePlayer: '玩家 (pstats)',
+        stPlayerTitle: '2. 玩家名称 (pstats <player>)', stPlayerPlaceholder: '输入玩家名称（空格自动转 _ ）',
+        stPreviewLabel: '格式化预览：', stMailHint: '统计结果默认通过邮件寄送。', stOutTitle: '3. 生成统计指令',
+        bcPrefixTitle: '1. 选择银行前缀 (Bank 001, 006-9)', bcMultiHint: '可多选', bcSectionTitle: '2. 选择操作',
+        bcSecRelocate: '传送', bcSecGuild: '换盟', bcSecArena: '特殊战场', bcSecPos: '位置',
+        bcRelocateTitle: '3. 传送 (relocate)', bcReloRand: '随机 (rand)', bcReloXy: '坐标 (X Y)', bcReloCopy: '复制坐标',
+        bcClipLabel: '游戏内复制坐标', bcPasteClipBtn: '读取剪贴簿',
+        bcGuildTitle: '3. 换盟 (guild <tag>)', bcGuildPlaceholder: '联盟缩写（区分大小写，如 52A）',
+        bcGuildWarn: '⚠️ 银行不可为盟主；缩写须完全相符含大小写。',
+        bcArenaTitle: '3. 特殊战场', arVgTitle: '1. 联盟远征', arVgJoin: '加入 (joiningvg)', arVgLeave: '退出 (leavegvg)',
+        arDaTitle: '2. 龙火战场', arDaJoin: '加入 (joinda)', arDaLeave: '退出 (leaveda)',
+        arCaTitle: '3. 无界战场', arCaJoin: '加入 (joinca)', arCaLeave: '离开 (leaveca)',
+        arCaNumLabel: '编号 (0-3)', arCaForceLabel: '强制 (f)', arCaZeroNote: '编号 0 为离开战场。',
+        bcPosTitle: '3. 回报位置 (pos)', bcPosChatLabel: '发在联盟聊天中 (chat)', bcPosChatNote: '未勾选改寄信', bcOutTitle: '4. 生成指令',
+        tiPrefixTitle: '1. 选择前缀 (Bank 001, 006-9 或 &)', tiActTitle: '2. 选择操作',
+        tiActAdd: '新增 (addtitle)', tiActDel: '移除 (deltitle)',
+        tiPlayerTitle: '4. 玩家名称 (Player_name)', tiPlayerPlaceholder: '输入玩家名称（空格自动转 _ ）', tiPreviewLabel: '格式化预览：',
+        tiTypeTitle: '5. 头衔 Type（简体中文）', tiTypePlaceholder: '输入简体中文头衔名称',
+        tiRefTitle: '3. 头衔参考图', tiQuickHint: '点选头衔填入简中 Type（蓝框正面／红框负面）：',
+        tiImgFallback: '找不到 <code>assets/titles.png</code>，请将图档放至同层 <code>assets/titles.png</code>。',
+        tiOutTitle: '6. 生成头衔指令',
+        singleLineCount: '1 / 1 行', lineSuffix: ' 行',
+        copyBtn: '一键复制指令', copiedBtn: '已复制指令 ✓', copyFail: '复制失败，请手动复制',
+        clipReadOk: '已读取剪贴簿 ✓', clipReadFail: '无法读取剪贴簿，请手动贴上'
       },
       'en': {
         appTitle: 'Mint Bot Command Tool',
-        tabGuide: '1. Guide',
-        tabSetbal: '2. Set Balance',
-        tabQuery: '3. Balance',
-        tabFind: '4. Search',
-        tabStats: '5. Gift Stats',
-        tabBankctl: '6. Bank Ctl',
+        tabGuide: '1. Guide', tabSetbal: '2. Set Balance', tabQuery: '3. Balance',
+        tabFind: '4. Search', tabStats: '5. Gift Stats', tabBankctl: '6. Bank Ctl', tabTitle: '7. Titles',
         menuTitle: 'Directory',
-        menuSetbalTitle: '2. Set Balance (setbal)',
-        menuSetbalDesc: 'Bank 001, 006-9 prefixes, player name & amounts',
-        menuQueryTitle: '3. Balance (bal / adminbal)',
-        menuQueryDesc: 'bal for self, adminbal for bank, adminbal player_name for player',
-        menuFindTitle: '4. Search Commands (findtile / monster / nest)',
-        menuFindDesc: 'Supports Bank 001, 006-9 & & prefixes',
-        menuStatsTitle: '5. Gift Stats (stats / pstats)',
-        menuStatsDesc: '008 (Daily Reset) & 009 (Weekly Reset): stats / stats all / pstats',
-        menuBankctlTitle: '6. Bank Control (Relocate / Guild / Arena)',
-        menuBankctlDesc: 'Relocate, Guild, Special Arena',
+        menuSetbalTitle: '2. Set Balance (setbal)', menuSetbalDesc: 'Bank 001, 006-9 prefixes, player & amounts',
+        menuQueryTitle: '3. Balance (bal / adminbal)', menuQueryDesc: 'bal for self, adminbal for bank, adminbal player_name for player',
+        menuFindTitle: '4. Search (findtile / monster / nest)', menuFindDesc: 'Bank 001, 006-9 & & prefixes',
+        menuStatsTitle: '5. Gift Stats (stats / pstats)', menuStatsDesc: '008 Daily Reset / 009 Weekly Reset',
+        menuBankctlTitle: '6. Bank Control', menuBankctlDesc: 'Relocate, Guild, Special Arena, Position (pos)',
+        menuTitleMgr: '7. Title Management (addtitle / deltitle)', menuTitleMgrDesc: 'Grant or remove titles (Type fixed to Simplified Chinese)',
         badgeReady: 'Ready',
         guideCardTitle: 'How to Use',
-        guide1: 'Use <span class="code-inline">bal</span> for own balance (e.g. <span class="code-inline">6bal</span> / <span class="code-inline">7bal</span>), <span class="code-inline">adminbal</span> for bank balance (e.g. <span class="code-inline">6adminbal</span>, optional <span class="code-inline">chat</span>), and <span class="code-inline">adminbal player_name</span> for a player (e.g. <span class="code-inline">6adminbal Player_Name</span>).',
-        guide2: 'Gift stats (hunts &amp; purchases) use <span class="code-inline">008</span> (Daily Reset) &amp; <span class="code-inline">009</span> (Weekly Reset): <span class="code-inline">8stats</span> for self, <span class="code-inline">8stats all</span> for guild, <span class="code-inline">8pstats &lt;player&gt;</span> for member.',
-        guide3: 'Bank Control is split into Relocate, Guild, and Special Arena. Paste or read clipboard text (e.g. <span class="code-inline">草原 K:1968 X:225 Y:551</span>) to output <span class="code-inline">8relocate 草原 K:1968 X:225 Y:551</span>.',
-        guide4: 'Spaces in player names become <span class="code-inline">_</span>; <span class="code-inline">1000m</span> or more converts to <span class="code-inline">b</span> (e.g., <span class="code-inline">1500</span> → <span class="code-inline">1.5b</span>); nests <span class="code-inline">1-6</span>, tiles &amp; monsters <span class="code-inline">1-5</span> (Phantom Knight LV1 only).',
+        guide1: 'Balance: <span class="code-inline">bal</span> for self, <span class="code-inline">adminbal</span> for bank (optional <span class="code-inline">chat</span>), <span class="code-inline">adminbal player_name</span> for player.',
+        guide2: 'Gift stats (hunts &amp; purchases): <span class="code-inline">008</span> daily reset, <span class="code-inline">009</span> weekly reset; <span class="code-inline">stats</span>, <span class="code-inline">stats all</span>, <span class="code-inline">pstats &lt;player&gt;</span>.',
+        guide3: 'Bank Control: Relocate, Guild, Special Arena, and multi-bank <span class="code-inline">pos</span> (optional <span class="code-inline">chat</span>).',
+        guide4: 'Titles: <span class="code-inline">addtitle Player_name Type</span> &amp; <span class="code-inline">deltitle Type</span> with Simplified Chinese <span class="code-inline">Type</span>; save image at <span class="code-inline">assets/titles.png</span>.',
         bankTitle: '1. Select Bank Prefix (Bank 001, 006-9)',
-        playerTitle: '2. Player Name',
-        playerPlaceholder: 'Enter player name (spaces become _ )',
-        previewLabel: 'Formatted: ',
-        rssTitle: '3. Resource Type & Amount',
-        stepHint: '▲▼ Step ±100',
-        allLabel: 'All (Select All)',
-        food: 'Food',
-        stone: 'Stone',
-        wood: 'Wood',
-        ore: 'Ore',
-        gold: 'Gold',
-        outTitle: '4. Generated Commands (Max 5 Lines)',
-        qBanksTitle: '1. Select Banks (Multi-select)',
-        qMaxHint: 'Max 5 lines',
-        qModeTitle: 'Query Target',
-        qModeSelf: 'Self (bal)',
-        qModeBank: 'Bank (adminbal)',
-        qModePlayer: 'Player (adminbal)',
-        qPlayerTitle: '2. Player Name (adminbal player_name)',
-        qPlayerPlaceholder: 'Enter player name (spaces become _ )',
-        qPreviewLabel: 'Formatted: ',
-        qChatLabel: 'Post in guild chat (chat)',
-        qChatNote: 'Available for bank (adminbal)',
-        qOutTitle: '3. Generated Balance Commands (Max 5 Lines)',
-        fPrefixTitle: '1. Select Prefix (Bank 001, 006-9 or &)',
-        fCatTitle: 'Search Target',
-        fCatTile: 'Tile (tile)',
-        fCatMonster: 'Monster (monster)',
-        fCatNest: 'Nest (nest)',
-        fScopeTitle: 'Search Scope',
-        fScopeLocal: 'Near Me (local)',
-        fScopeBot: 'Near Bot (no local)',
-        fTypeTitle: '2. Tile Type',
-        fMonsterTitle: '2. Select Monster (Outputs CN)',
-        fLvTitle: '3. Level',
-        fLvLockHint: 'LV1 Only',
-        fExtrasTitle: '4. Delivery & Count',
-        fChatLabel: 'Send to Chat Channel (chat)',
-        fChatNote: 'Uncheck to use mail delivery',
-        fUseCountLabel: 'Specify Result Count (count 1-15)',
-        fOutTitle: '5. Generated Search Commands',
-        stPrefixTitle: '1. Select Stats Bank (8 Daily Reset / 9 Weekly Reset)',
-        stBank8Tag: 'Daily Reset (1-Day)',
-        stBank9Tag: 'Weekly Reset (7-Day)',
-        stResetNote: 'Note: Bank 008 resets daily (1 day); Bank 009 resets weekly (7 days).',
-        stModeTitle: 'Stats Scope (Hunts & Purchases)',
-        stModeSelf: 'Self (stats)',
-        stModeAll: 'Guild (stats all)',
-        stModePlayer: 'Player (pstats)',
-        stPlayerTitle: '2. Member Name (pstats <player>)',
-        stPlayerPlaceholder: 'Enter player name (spaces become _ )',
-        stPreviewLabel: 'Formatted: ',
-        stMailHint: 'Sent via in-game mail (hunts &amp; purchases); stats all may upload a file if enabled.',
-        stOutTitle: '3. Generated Stats Command',
-        bcPrefixTitle: '1. Select Bank Prefix (Bank 001, 006-9)',
-        bcSectionTitle: '2. Select Section',
-        bcSecRelocate: 'Relocate',
-        bcSecGuild: 'Guild',
-        bcSecArena: 'Special Arena',
-        bcRelocateTitle: '3. Relocate (relocate)',
-        bcReloRand: 'Random (rand)',
-        bcReloXy: 'Coords (X Y)',
-        bcReloCopy: 'Copied Coords',
-        bcClipLabel: 'In-game copied coords (paste or read clipboard)',
-        bcPasteClipBtn: 'Read Clipboard',
-        bcGuildTitle: '3. Guild Swap (guild <tag>)',
-        bcGuildPlaceholder: 'Enter guild tag (case-sensitive, e.g. 52A)',
-        bcGuildWarn: '⚠️ Reminder: Bank cannot be the guild leader to swap guilds; if the exact case-sensitive tag is not found, the bank stays put.',
-        bcArenaTitle: '3. Special Arena',
-        arVgTitle: '1. Guild Expedition (Guild Expedition)',
-        arVgJoin: 'Join (joiningvg)',
-        arVgLeave: 'Leave (leavegvg)',
-        arDaTitle: '2. Dragon Arena (Dragon Arena)',
-        arDaJoin: 'Join (joinda)',
-        arDaLeave: 'Leave (leaveda)',
-        arCaTitle: '3. Chaos Arena (Chaos Arena)',
-        arCaJoin: 'Join Chaos Arena (joinca)',
-        arCaLeave: 'Leave Chaos Arena (leaveca)',
-        arCaNumLabel: 'Chaos Arena # (0-3)',
-        arCaForceLabel: 'Force (f)',
-        arCaZeroNote: 'Note: #0 leaves the arena.',
-        bcOutTitle: '4. Generated Command',
-        singleLineCount: '1 / 1 行',
-        lineSuffix: ' 行',
-        copyBtn: 'Copy Command',
-        copiedBtn: 'Copied ✓',
-        copyFail: 'Copy failed. Please select and copy manually.',
-        clipReadOk: 'Clipboard Read ✓',
-        clipReadFail: 'Unable to read clipboard automatically; please paste in the box.'
+        playerTitle: '2. Player Name', playerPlaceholder: 'Enter player name (spaces become _ )', previewLabel: 'Formatted: ',
+        rssTitle: '3. Resource Type & Amount', stepHint: '▲▼ ±100', allLabel: 'All',
+        food: 'Food', stone: 'Stone', wood: 'Wood', ore: 'Ore', gold: 'Gold',
+        outTitle: '4. Generated Commands',
+        qBanksTitle: '1. Select Banks', qMaxHint: 'Max 5 lines', qModeTitle: 'Query Target',
+        qModeSelf: 'Self (bal)', qModeBank: 'Bank (adminbal)', qModePlayer: 'Player (adminbal)',
+        qPlayerTitle: '2. Player Name (adminbal player_name)', qPlayerPlaceholder: 'Enter player name (spaces become _ )', qPreviewLabel: 'Formatted: ',
+        qChatLabel: 'Post in guild chat (chat)', qChatNote: 'Bank query only', qOutTitle: '3. Generated Balance Commands',
+        fPrefixTitle: '1. Select Prefix (Bank 001, 006-9 or &)', fCatTitle: 'Search Target',
+        fCatTile: 'Tile (tile)', fCatMonster: 'Monster (monster)', fCatNest: 'Nest (nest)',
+        fScopeTitle: 'Search Scope', fScopeLocal: 'Near Me (local)', fScopeBot: 'Near Bot',
+        fTypeTitle: '2. Tile Type', fMonsterTitle: '2. Select Monster', fLvTitle: '3. Level', fLvLockHint: 'LV1 Only',
+        fExtrasTitle: '4. Delivery & Count', fChatLabel: 'Send to Chat (chat)', fChatNote: 'Uncheck for mail',
+        fUseCountLabel: 'Result Count (1-15)', fOutTitle: '5. Generated Search Commands',
+        stPrefixTitle: '1. Select Stats Bank (008 Daily / 009 Weekly)', stBank8Tag: 'Daily Reset', stBank9Tag: 'Weekly Reset',
+        stResetNote: '008: Daily reset; 009: Weekly reset.', stModeTitle: 'Stats Scope',
+        stModeSelf: 'Self (stats)', stModeAll: 'Guild (stats all)', stModePlayer: 'Player (pstats)',
+        stPlayerTitle: '2. Player Name (pstats <player>)', stPlayerPlaceholder: 'Enter player name (spaces become _ )',
+        stPreviewLabel: 'Formatted: ', stMailHint: 'Sent via mail by default.', stOutTitle: '3. Generated Stats Command',
+        bcPrefixTitle: '1. Select Bank Prefix (Bank 001, 006-9)', bcMultiHint: 'Multi-select', bcSectionTitle: '2. Select Action',
+        bcSecRelocate: 'Relocate', bcSecGuild: 'Guild', bcSecArena: 'Special Arena', bcSecPos: 'Position',
+        bcRelocateTitle: '3. Relocate (relocate)', bcReloRand: 'Random (rand)', bcReloXy: 'Coords (X Y)', bcReloCopy: 'Copied Coords',
+        bcClipLabel: 'In-game copied coords', bcPasteClipBtn: 'Read Clipboard',
+        bcGuildTitle: '3. Guild Swap (guild <tag>)', bcGuildPlaceholder: 'Guild tag (case-sensitive, e.g. 52A)',
+        bcGuildWarn: '⚠️ Bank cannot be guild leader; tag must match case.',
+        bcArenaTitle: '3. Special Arena', arVgTitle: '1. Guild Expedition', arVgJoin: 'Join (joiningvg)', arVgLeave: 'Leave (leavegvg)',
+        arDaTitle: '2. Dragon Arena', arDaJoin: 'Join (joinda)', arDaLeave: 'Leave (leaveda)',
+        arCaTitle: '3. Chaos Arena', arCaJoin: 'Join (joinca)', arCaLeave: 'Leave (leaveca)',
+        arCaNumLabel: 'Arena # (0-3)', arCaForceLabel: 'Force (f)', arCaZeroNote: '#0 leaves the arena.',
+        bcPosTitle: '3. Report Position (pos)', bcPosChatLabel: 'Post in guild chat (chat)', bcPosChatNote: 'Uncheck for mail', bcOutTitle: '4. Generated Command',
+        tiPrefixTitle: '1. Select Prefix (Bank 001, 006-9 or &)', tiActTitle: '2. Select Action',
+        tiActAdd: 'Add (addtitle)', tiActDel: 'Remove (deltitle)',
+        tiPlayerTitle: '4. Player Name (Player_name)', tiPlayerPlaceholder: 'Enter player name (spaces become _ )', tiPreviewLabel: 'Formatted: ',
+        tiTypeTitle: '5. Title Type (Simplified Chinese)', tiTypePlaceholder: 'Enter Simplified Chinese title',
+        tiRefTitle: '3. Title Reference Chart', tiQuickHint: 'Tap to fill Simplified Chinese Type (blue = buff / red = debuff):',
+        tiImgFallback: '<code>assets/titles.png</code> not found. Place image at <code>assets/titles.png</code> next to <code>index.html</code>.',
+        tiOutTitle: '6. Generated Title Command',
+        singleLineCount: '1 / 1 行', lineSuffix: ' 行',
+        copyBtn: 'Copy Command', copiedBtn: 'Copied ✓', copyFail: 'Copy failed',
+        clipReadOk: 'Clipboard Read ✓', clipReadFail: 'Unable to read clipboard'
       }
     };
 
@@ -1808,8 +1395,6 @@
       lineCount: document.getElementById('lineCount'),
       copyBtn: document.getElementById('copyBtn'),
 
-      qBanksCard: document.getElementById('qBanksCard'),
-      qDetailCard: document.getElementById('qDetailCard'),
       qBankChks: Array.from(document.querySelectorAll('.q-bank-chk')),
       qBankTags: Array.from(document.querySelectorAll('[data-bank-tag]')),
       qModeRadios: Array.from(document.querySelectorAll('input[name="qMode"]')),
@@ -1848,11 +1433,18 @@
       stLineCount: document.getElementById('stLineCount'),
       stCopyBtn: document.getElementById('stCopyBtn'),
 
+      bcMultiHint: document.getElementById('t_bcMultiHint'),
+      bcPrefixSingleGroup: document.getElementById('bcPrefixSingleGroup'),
+      bcPrefixMultiGroup: document.getElementById('bcPrefixMultiGroup'),
+      bcPosBankChks: Array.from(document.querySelectorAll('.bc-pos-bank-chk')),
+      bcPosTags: Array.from(document.querySelectorAll('[data-pos-tag]')),
       bcPrefixRadios: Array.from(document.querySelectorAll('input[name="bcPrefix"]')),
       bcSectionRadios: Array.from(document.querySelectorAll('input[name="bcSection"]')),
       bcRelocateCard: document.getElementById('bcRelocateCard'),
       bcGuildCard: document.getElementById('bcGuildCard'),
       bcArenaCard: document.getElementById('bcArenaCard'),
+      bcPosCard: document.getElementById('bcPosCard'),
+      bcPosChatChk: document.getElementById('bcPosChatChk'),
       bcReloModeRadios: Array.from(document.querySelectorAll('input[name="bcReloMode"]')),
       bcXyBox: document.getElementById('bcXyBox'),
       bcCoordX: document.getElementById('bcCoordX'),
@@ -1868,6 +1460,19 @@
       bcLineCount: document.getElementById('bcLineCount'),
       bcCopyBtn: document.getElementById('bcCopyBtn'),
 
+      tiPrefixRadios: Array.from(document.querySelectorAll('input[name="tiPrefix"]')),
+      tiActRadios: Array.from(document.querySelectorAll('input[name="tiAct"]')),
+      tiPlayerWrap: document.getElementById('tiPlayerWrap'),
+      tiPlayerInput: document.getElementById('tiPlayerName'),
+      tiFormattedName: document.getElementById('tiFormattedName'),
+      tiTypeInput: document.getElementById('tiTypeInput'),
+      tiChipGrid: document.getElementById('tiChipGrid'),
+      tiRefImg: document.getElementById('tiRefImg'),
+      tiRefFallback: document.getElementById('tiRefFallback'),
+      tiOutputBox: document.getElementById('tiOutputBox'),
+      tiLineCount: document.getElementById('tiLineCount'),
+      tiCopyBtn: document.getElementById('tiCopyBtn'),
+
       langBtns: Array.from(document.querySelectorAll('.lang-btn')),
       navTabs: Array.from(document.querySelectorAll('.nav-tab')),
       views: Array.from(document.querySelectorAll('.view-section')),
@@ -1877,14 +1482,10 @@
 
     let currentLang = 'zh-TW';
     let currentView = 'guide';
-    let copyTimer = null;
-    let qCopyTimer = null;
-    let fCopyTimer = null;
-    let stCopyTimer = null;
-    let bcCopyTimer = null;
+    const copyTimers = {};
     let clipBtnTimer = null;
 
-    function setTabLabelWithMarquee(tabEl, text) {
+    function setTabLabel(tabEl, text) {
       if (!tabEl) return;
       let marquee = tabEl.querySelector('.tab-marquee');
       let inner = tabEl.querySelector('.tab-marquee-inner');
@@ -1894,29 +1495,22 @@
         inner = tabEl.querySelector('.tab-marquee-inner');
       }
       inner.textContent = text;
-      refreshSingleTabMarquee(tabEl, marquee, inner);
-    }
-
-    function refreshSingleTabMarquee(tabEl, marqueeEl, innerEl) {
-      if (!marqueeEl || !innerEl) return;
       tabEl.classList.remove('is-overflow');
-      innerEl.style.removeProperty('--marquee-shift');
-
-      const overflow = innerEl.scrollWidth - marqueeEl.clientWidth;
+      inner.style.removeProperty('--marquee-shift');
+      const overflow = inner.scrollWidth - marquee.clientWidth;
       if (overflow > 1) {
-        innerEl.style.setProperty('--marquee-shift', `${overflow + 4}px`);
+        inner.style.setProperty('--marquee-shift', `${overflow + 4}px`);
         tabEl.classList.add('is-overflow');
       }
     }
 
-    function refreshAllTabMarquees() {
-      dom.navTabs.forEach(tab => {
-        const marquee = tab.querySelector('.tab-marquee');
-        const inner = tab.querySelector('.tab-marquee-inner');
-        if (marquee && inner) {
-          refreshSingleTabMarquee(tab, marquee, inner);
-        }
-      });
+    function refreshTabLabels() {
+      const dict = I18N[currentLang];
+      const map = {
+        tab_guide: dict.tabGuide, tab_setbal: dict.tabSetbal, tab_query: dict.tabQuery,
+        tab_find: dict.tabFind, tab_stats: dict.tabStats, tab_bankctl: dict.tabBankctl, tab_title: dict.tabTitle
+      };
+      Object.entries(map).forEach(([id, txt]) => setTabLabel(document.getElementById(id), txt));
     }
 
     function renderMonsterRadios() {
@@ -1926,6 +1520,32 @@
           <span class="monster-radio-label" data-id="${m.id}">${m.tw}</span>
         </label>
       `).join('');
+    }
+
+    function renderTitleChips() {
+      dom.tiChipGrid.innerHTML = TITLE_LIST.map(t => `
+        <button type="button" class="title-chip-btn ${t.debuff ? 'debuff' : ''}" data-title-cn="${t.cn}" title="${t.cn}">
+          ${t.tw}
+        </button>
+      `).join('');
+    }
+
+    function updateTitleChipTexts(lang) {
+      const prop = lang === 'en' ? 'en' : (lang === 'zh-CN' ? 'cn' : 'tw');
+      dom.tiChipGrid.querySelectorAll('.title-chip-btn').forEach(btn => {
+        const item = TITLE_LIST.find(t => t.cn === btn.dataset.titleCn);
+        if (item) {
+          btn.textContent = item[prop];
+          btn.title = `${item[prop]} (${item.cn})`;
+        }
+      });
+    }
+
+    function highlightActiveTitleChip() {
+      const val = (dom.tiTypeInput.value || '').trim();
+      dom.tiChipGrid.querySelectorAll('.title-chip-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.titleCn === val);
+      });
     }
 
     function updateMonsterLabels(lang) {
@@ -1940,37 +1560,23 @@
       const prop = lang === 'en' ? 'en' : (lang === 'zh-CN' ? 'sc' : 'tw');
       dom.fTypeSpans.forEach(span => {
         const key = span.dataset.tileType;
-        if (TILE_TYPE_LABELS[key]) {
-          span.textContent = TILE_TYPE_LABELS[key][prop];
-        }
+        if (TILE_TYPE_LABELS[key]) span.textContent = TILE_TYPE_LABELS[key][prop];
       });
     }
 
-    function getMonsterRadios() {
-      return Array.from(document.querySelectorAll('input[name="fMonster"]'));
-    }
-
-    function getRows() {
-      return Array.from(dom.rssList.querySelectorAll('.rss-row'));
-    }
+    const getMonsterRadios = () => Array.from(document.querySelectorAll('input[name="fMonster"]'));
+    const getRows = () => Array.from(dom.rssList.querySelectorAll('.rss-row'));
 
     function formatAmount(rawVal) {
       const num = parseFloat(rawVal);
       if (isNaN(num) || num <= 0) return '0m';
-      if (num >= 1000) {
-        return parseFloat((num / 1000).toFixed(2)) + 'b';
-      }
+      if (num >= 1000) return parseFloat((num / 1000).toFixed(2)) + 'b';
       return num + 'm';
     }
 
     function formatPlayerName(rawVal, fallback = DEFAULT_PLAYER_NAME) {
       const trimmed = (rawVal || '').trim();
       return trimmed ? trimmed.replace(/\s+/g, '_') : fallback;
-    }
-
-    function normalizeCopiedCoordText(rawText) {
-      const cleaned = (rawText || '').trim().replace(/\s+/g, ' ');
-      return cleaned || '草原 K:1968 X:225 Y:551';
     }
 
     function clampChaosArenaNum(rawVal) {
@@ -1982,341 +1588,213 @@
     function switchView(viewName) {
       const validViews = dom.views.map(v => v.id.replace('view-', ''));
       currentView = validViews.includes(viewName) ? viewName : 'guide';
-
-      dom.views.forEach(v => {
-        v.classList.toggle('active', v.id === `view-${currentView}`);
-      });
-      dom.navTabs.forEach(tab => {
-        tab.classList.toggle('active', tab.dataset.view === currentView);
-      });
-      refreshAllTabMarquees();
+      dom.views.forEach(v => v.classList.toggle('active', v.id === `view-${currentView}`));
+      dom.navTabs.forEach(tab => tab.classList.toggle('active', tab.dataset.view === currentView));
+      refreshTabLabels();
       saveState();
     }
 
     function applyLanguage(lang) {
       currentLang = I18N[lang] ? lang : 'zh-TW';
       const dict = I18N[currentLang];
-
       document.title = dict.appTitle;
-      document.getElementById('t_appTitle').textContent = dict.appTitle;
-      setTabLabelWithMarquee(document.getElementById('tab_guide'), dict.tabGuide);
-      setTabLabelWithMarquee(document.getElementById('tab_setbal'), dict.tabSetbal);
-      setTabLabelWithMarquee(document.getElementById('tab_query'), dict.tabQuery);
-      setTabLabelWithMarquee(document.getElementById('tab_find'), dict.tabFind);
-      setTabLabelWithMarquee(document.getElementById('tab_stats'), dict.tabStats);
-      setTabLabelWithMarquee(document.getElementById('tab_bankctl'), dict.tabBankctl);
 
-      document.getElementById('t_menuTitle').textContent = dict.menuTitle;
-      document.getElementById('t_menuSetbalTitle').textContent = dict.menuSetbalTitle;
-      document.getElementById('t_menuSetbalDesc').textContent = dict.menuSetbalDesc;
-      document.getElementById('t_menuQueryTitle').textContent = dict.menuQueryTitle;
-      document.getElementById('t_menuQueryDesc').textContent = dict.menuQueryDesc;
-      document.getElementById('t_menuFindTitle').textContent = dict.menuFindTitle;
-      document.getElementById('t_menuFindDesc').textContent = dict.menuFindDesc;
-      document.getElementById('t_menuStatsTitle').textContent = dict.menuStatsTitle;
-      document.getElementById('t_menuStatsDesc').textContent = dict.menuStatsDesc;
-      document.getElementById('t_menuBankctlTitle').textContent = dict.menuBankctlTitle;
-      document.getElementById('t_menuBankctlDesc').textContent = dict.menuBankctlDesc;
-      document.getElementById('t_badgeReady1').textContent = dict.badgeReady;
-      document.getElementById('t_badgeReady2').textContent = dict.badgeReady;
-      document.getElementById('t_badgeReady3').textContent = dict.badgeReady;
-      document.getElementById('t_badgeReady4').textContent = dict.badgeReady;
-      document.getElementById('t_badgeReady5').textContent = dict.badgeReady;
+      const textMap = {
+        t_appTitle: dict.appTitle, t_menuTitle: dict.menuTitle,
+        t_menuSetbalTitle: dict.menuSetbalTitle, t_menuSetbalDesc: dict.menuSetbalDesc,
+        t_menuQueryTitle: dict.menuQueryTitle, t_menuQueryDesc: dict.menuQueryDesc,
+        t_menuFindTitle: dict.menuFindTitle, t_menuFindDesc: dict.menuFindDesc,
+        t_menuStatsTitle: dict.menuStatsTitle, t_menuStatsDesc: dict.menuStatsDesc,
+        t_menuBankctlTitle: dict.menuBankctlTitle, t_menuBankctlDesc: dict.menuBankctlDesc,
+        t_menuTitleMgr: dict.menuTitleMgr, t_menuTitleMgrDesc: dict.menuTitleMgrDesc,
+        t_badgeReady1: dict.badgeReady, t_badgeReady2: dict.badgeReady, t_badgeReady3: dict.badgeReady,
+        t_badgeReady4: dict.badgeReady, t_badgeReady5: dict.badgeReady, t_badgeReady6: dict.badgeReady,
+        t_guideCardTitle: dict.guideCardTitle,
+        t_bankTitle: dict.bankTitle, t_playerTitle: dict.playerTitle, t_previewLabel: dict.previewLabel,
+        t_rssTitle: dict.rssTitle, t_stepHint: dict.stepHint, t_allLabel: dict.allLabel,
+        t_food: dict.food, t_stone: dict.stone, t_wood: dict.wood, t_ore: dict.ore, t_gold: dict.gold,
+        t_outTitle: dict.outTitle,
+        t_qBanksTitle: dict.qBanksTitle, t_qMaxHint: dict.qMaxHint, t_qModeTitle: dict.qModeTitle,
+        t_qModeSelf: dict.qModeSelf, t_qModeBank: dict.qModeBank, t_qModePlayer: dict.qModePlayer,
+        t_qPlayerTitle: dict.qPlayerTitle, t_qPreviewLabel: dict.qPreviewLabel,
+        t_qChatLabel: dict.qChatLabel, t_qChatNote: dict.qChatNote, t_qOutTitle: dict.qOutTitle,
+        t_fPrefixTitle: dict.fPrefixTitle, t_fCatTitle: dict.fCatTitle,
+        t_fCatTile: dict.fCatTile, t_fCatMonster: dict.fCatMonster, t_fCatNest: dict.fCatNest,
+        t_fScopeTitle: dict.fScopeTitle, t_fScopeLocal: dict.fScopeLocal, t_fScopeBot: dict.fScopeBot,
+        t_fTypeTitle: dict.fTypeTitle, t_fMonsterTitle: dict.fMonsterTitle, t_fLvTitle: dict.fLvTitle,
+        t_fLvLockHint: dict.fLvLockHint, t_fExtrasTitle: dict.fExtrasTitle,
+        t_fChatLabel: dict.fChatLabel, t_fChatNote: dict.fChatNote, t_fUseCountLabel: dict.fUseCountLabel,
+        t_fOutTitle: dict.fOutTitle,
+        t_stPrefixTitle: dict.stPrefixTitle, t_stBank8Tag: dict.stBank8Tag, t_stBank9Tag: dict.stBank9Tag,
+        t_stResetNote: dict.stResetNote, t_stModeTitle: dict.stModeTitle,
+        t_stModeSelf: dict.stModeSelf, t_stModeAll: dict.stModeAll, t_stModePlayer: dict.stModePlayer,
+        t_stPlayerTitle: dict.stPlayerTitle, t_stPreviewLabel: dict.stPreviewLabel, t_stOutTitle: dict.stOutTitle,
+        t_bcPrefixTitle: dict.bcPrefixTitle, t_bcMultiHint: dict.bcMultiHint, t_bcSectionTitle: dict.bcSectionTitle,
+        t_bcSecRelocate: dict.bcSecRelocate, t_bcSecGuild: dict.bcSecGuild, t_bcSecArena: dict.bcSecArena, t_bcSecPos: dict.bcSecPos,
+        t_bcRelocateTitle: dict.bcRelocateTitle, t_bcReloRand: dict.bcReloRand, t_bcReloXy: dict.bcReloXy, t_bcReloCopy: dict.bcReloCopy,
+        t_bcClipLabel: dict.bcClipLabel, bcPasteClipBtn: dict.bcPasteClipBtn,
+        t_bcGuildTitle: dict.bcGuildTitle, t_bcGuildWarn: dict.bcGuildWarn,
+        t_bcArenaTitle: dict.bcArenaTitle, arVgTitle: dict.arVgTitle, t_arVgJoin: dict.arVgJoin, t_arVgLeave: dict.arVgLeave,
+        arDaTitle: dict.arDaTitle, t_arDaJoin: dict.arDaJoin, t_arDaLeave: dict.arDaLeave,
+        arCaTitle: dict.arCaTitle, t_arCaJoin: dict.arCaJoin, t_arCaLeave: dict.arCaLeave,
+        t_arCaNumLabel: dict.arCaNumLabel, t_arCaForceLabel: dict.arCaForceLabel, t_arCaZeroNote: dict.arCaZeroNote,
+        t_bcPosTitle: dict.bcPosTitle, t_bcPosChatLabel: dict.bcPosChatLabel, t_bcPosChatNote: dict.bcPosChatNote, t_bcOutTitle: dict.bcOutTitle,
+        t_tiPrefixTitle: dict.tiPrefixTitle, t_tiActTitle: dict.tiActTitle, t_tiActAdd: dict.tiActAdd, t_tiActDel: dict.tiActDel,
+        t_tiPlayerTitle: dict.tiPlayerTitle, t_tiPreviewLabel: dict.tiPreviewLabel, t_tiTypeTitle: dict.tiTypeTitle,
+        t_tiRefTitle: dict.tiRefTitle, t_tiQuickHint: dict.tiQuickHint, t_tiOutTitle: dict.tiOutTitle
+      };
+      Object.entries(textMap).forEach(([id, txt]) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = txt;
+      });
 
-      document.getElementById('t_guideCardTitle').textContent = dict.guideCardTitle;
       document.getElementById('t_guide1').innerHTML = dict.guide1;
       document.getElementById('t_guide2').innerHTML = dict.guide2;
       document.getElementById('t_guide3').innerHTML = dict.guide3;
       document.getElementById('t_guide4').innerHTML = dict.guide4;
-
-      document.getElementById('t_bankTitle').textContent = dict.bankTitle;
-      document.getElementById('t_playerTitle').textContent = dict.playerTitle;
-      dom.playerInput.placeholder = dict.playerPlaceholder;
-      document.getElementById('t_previewLabel').textContent = dict.previewLabel;
-      document.getElementById('t_rssTitle').textContent = dict.rssTitle;
-      document.getElementById('t_stepHint').textContent = dict.stepHint;
-      document.getElementById('t_allLabel').textContent = dict.allLabel;
-      document.getElementById('t_food').textContent = dict.food;
-      document.getElementById('t_stone').textContent = dict.stone;
-      document.getElementById('t_wood').textContent = dict.wood;
-      document.getElementById('t_ore').textContent = dict.ore;
-      document.getElementById('t_gold').textContent = dict.gold;
-      document.getElementById('t_outTitle').textContent = dict.outTitle;
-
-      document.getElementById('t_qBanksTitle').textContent = dict.qBanksTitle;
-      document.getElementById('t_qMaxHint').textContent = dict.qMaxHint;
-      document.getElementById('t_qModeTitle').textContent = dict.qModeTitle;
-      document.getElementById('t_qModeSelf').textContent = dict.qModeSelf;
-      document.getElementById('t_qModeBank').textContent = dict.qModeBank;
-      document.getElementById('t_qModePlayer').textContent = dict.qModePlayer;
-      document.getElementById('t_qPlayerTitle').textContent = dict.qPlayerTitle;
-      dom.qPlayerInput.placeholder = dict.qPlayerPlaceholder;
-      document.getElementById('t_qPreviewLabel').textContent = dict.qPreviewLabel;
-      document.getElementById('t_qChatLabel').textContent = dict.qChatLabel;
-      document.getElementById('t_qChatNote').textContent = dict.qChatNote;
-      document.getElementById('t_qOutTitle').textContent = dict.qOutTitle;
-
-      document.getElementById('t_fPrefixTitle').textContent = dict.fPrefixTitle;
-      document.getElementById('t_fCatTitle').textContent = dict.fCatTitle;
-      document.getElementById('t_fCatTile').textContent = dict.fCatTile;
-      document.getElementById('t_fCatMonster').textContent = dict.fCatMonster;
-      document.getElementById('t_fCatNest').textContent = dict.fCatNest;
-      document.getElementById('t_fScopeTitle').textContent = dict.fScopeTitle;
-      document.getElementById('t_fScopeLocal').textContent = dict.fScopeLocal;
-      document.getElementById('t_fScopeBot').textContent = dict.fScopeBot;
-      document.getElementById('t_fTypeTitle').textContent = dict.fTypeTitle;
-      document.getElementById('t_fMonsterTitle').textContent = dict.fMonsterTitle;
-      document.getElementById('t_fLvTitle').textContent = dict.fLvTitle;
-      dom.fLvLockHint.textContent = dict.fLvLockHint;
-      document.getElementById('t_fExtrasTitle').textContent = dict.fExtrasTitle;
-      document.getElementById('t_fChatLabel').textContent = dict.fChatLabel;
-      document.getElementById('t_fChatNote').textContent = dict.fChatNote;
-      document.getElementById('t_fUseCountLabel').textContent = dict.fUseCountLabel;
-      document.getElementById('t_fOutTitle').textContent = dict.fOutTitle;
-
-      document.getElementById('t_stPrefixTitle').textContent = dict.stPrefixTitle;
-      document.getElementById('t_stBank8Tag').textContent = dict.stBank8Tag;
-      document.getElementById('t_stBank9Tag').textContent = dict.stBank9Tag;
-      document.getElementById('t_stResetNote').textContent = dict.stResetNote;
-      document.getElementById('t_stModeTitle').textContent = dict.stModeTitle;
-      document.getElementById('t_stModeSelf').textContent = dict.stModeSelf;
-      document.getElementById('t_stModeAll').textContent = dict.stModeAll;
-      document.getElementById('t_stModePlayer').textContent = dict.stModePlayer;
-      document.getElementById('t_stPlayerTitle').textContent = dict.stPlayerTitle;
-      dom.stPlayerInput.placeholder = dict.stPlayerPlaceholder;
-      document.getElementById('t_stPreviewLabel').textContent = dict.stPreviewLabel;
       document.getElementById('t_stMailHint').innerHTML = dict.stMailHint;
-      document.getElementById('t_stOutTitle').textContent = dict.stOutTitle;
+      dom.tiRefFallback.innerHTML = dict.tiImgFallback;
 
-      document.getElementById('t_bcPrefixTitle').textContent = dict.bcPrefixTitle;
-      document.getElementById('t_bcSectionTitle').textContent = dict.bcSectionTitle;
-      document.getElementById('t_bcSecRelocate').textContent = dict.bcSecRelocate;
-      document.getElementById('t_bcSecGuild').textContent = dict.bcSecGuild;
-      document.getElementById('t_bcSecArena').textContent = dict.bcSecArena;
-      document.getElementById('t_bcRelocateTitle').textContent = dict.bcRelocateTitle;
-      document.getElementById('t_bcReloRand').textContent = dict.bcReloRand;
-      document.getElementById('t_bcReloXy').textContent = dict.bcReloXy;
-      document.getElementById('t_bcReloCopy').textContent = dict.bcReloCopy;
-      document.getElementById('t_bcClipLabel').textContent = dict.bcClipLabel;
-      dom.bcPasteClipBtn.textContent = dict.bcPasteClipBtn;
-      document.getElementById('t_bcGuildTitle').textContent = dict.bcGuildTitle;
+      dom.playerInput.placeholder = dict.playerPlaceholder;
+      dom.qPlayerInput.placeholder = dict.qPlayerPlaceholder;
+      dom.stPlayerInput.placeholder = dict.stPlayerPlaceholder;
       dom.bcGuildTag.placeholder = dict.bcGuildPlaceholder;
-      document.getElementById('t_bcGuildWarn').textContent = dict.bcGuildWarn;
-      document.getElementById('t_bcArenaTitle').textContent = dict.bcArenaTitle;
-      document.getElementById('t_arVgTitle').textContent = dict.arVgTitle;
-      document.getElementById('t_arVgJoin').textContent = dict.arVgJoin;
-      document.getElementById('t_arVgLeave').textContent = dict.arVgLeave;
-      document.getElementById('t_arDaTitle').textContent = dict.arDaTitle;
-      document.getElementById('t_arDaJoin').textContent = dict.arDaJoin;
-      document.getElementById('t_arDaLeave').textContent = dict.arDaLeave;
-      document.getElementById('t_arCaTitle').textContent = dict.arCaTitle;
-      document.getElementById('t_arCaJoin').textContent = dict.arCaJoin;
-      document.getElementById('t_arCaLeave').textContent = dict.arCaLeave;
-      document.getElementById('t_arCaNumLabel').textContent = dict.arCaNumLabel;
-      document.getElementById('t_arCaForceLabel').textContent = dict.arCaForceLabel;
-      document.getElementById('t_arCaZeroNote').textContent = dict.arCaZeroNote;
-      document.getElementById('t_bcOutTitle').textContent = dict.bcOutTitle;
+      dom.tiPlayerInput.placeholder = dict.tiPlayerPlaceholder;
+      dom.tiTypeInput.placeholder = dict.tiTypePlaceholder;
 
       updateTileTypeLabels(currentLang);
       updateMonsterLabels(currentLang);
+      updateTitleChipTexts(currentLang);
+      refreshTabLabels();
 
-      [dom.copyBtn, dom.qCopyBtn, dom.fCopyBtn, dom.stCopyBtn, dom.bcCopyBtn].forEach(btn => {
-        if (!btn.classList.contains('copied')) {
-          btn.textContent = dict.copyBtn;
-        }
+      [dom.copyBtn, dom.qCopyBtn, dom.fCopyBtn, dom.stCopyBtn, dom.bcCopyBtn, dom.tiCopyBtn].forEach(btn => {
+        if (!btn.classList.contains('copied')) btn.textContent = dict.copyBtn;
       });
 
-      dom.langBtns.forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.lang === currentLang);
-      });
-
-      requestAnimationFrame(refreshAllTabMarquees);
+      dom.langBtns.forEach(btn => btn.classList.toggle('active', btn.dataset.lang === currentLang));
     }
 
     function saveState() {
       try {
-        const activeBank = dom.bankRadios.find(r => r.checked);
-        const selectedQBanks = dom.qBankChks.filter(c => c.checked).map(c => c.value);
-        const activeQMode = dom.qModeRadios.find(r => r.checked);
-        const activeFPrefix = dom.fPrefixRadios.find(r => r.checked);
-        const activeFCat = dom.fCatRadios.find(r => r.checked);
-        const activeFScope = dom.fScopeRadios.find(r => r.checked);
-        const activeFType = dom.fTypeRadios.find(r => r.checked);
-        const activeMonster = getMonsterRadios().find(r => r.checked);
-        const activeFLv = dom.fLvRadios.find(r => r.checked);
-        const activeStPrefix = dom.stPrefixRadios.find(r => r.checked);
-        const activeStMode = dom.stModeRadios.find(r => r.checked);
-        const activeBcPrefix = dom.bcPrefixRadios.find(r => r.checked);
-        const activeBcSection = dom.bcSectionRadios.find(r => r.checked);
-        const activeBcRelo = dom.bcReloModeRadios.find(r => r.checked);
-        const activeBcArena = dom.bcArenaActRadios.find(r => r.checked);
         const rss = {};
-
         getRows().forEach(row => {
           const chk = row.querySelector('.rss-chk');
           const input = row.querySelector('.spin-input');
-          rss[chk.dataset.rss] = {
-            checked: chk.checked,
-            amount: input.value
-          };
+          rss[chk.dataset.rss] = { checked: chk.checked, amount: input.value };
         });
 
         localStorage.setItem(STORAGE_KEY, JSON.stringify({
           lang: currentLang,
           view: currentView,
-          bank: activeBank ? activeBank.value : '1',
+          bank: (dom.bankRadios.find(r => r.checked) || {}).value || '1',
           playerName: dom.playerInput.value,
           rss,
-          qBanks: selectedQBanks,
-          qMode: activeQMode ? activeQMode.value : 'self',
+          qBanks: dom.qBankChks.filter(c => c.checked).map(c => c.value),
+          qMode: (dom.qModeRadios.find(r => r.checked) || {}).value || 'self',
           qPlayerName: dom.qPlayerInput.value,
           qChat: dom.qChatChk.checked,
-          fPrefix: activeFPrefix ? activeFPrefix.value : '&',
-          fCat: activeFCat ? activeFCat.value : 'tile',
-          fScope: activeFScope ? activeFScope.value : 'local',
-          fType: activeFType ? activeFType.value : 'food',
-          fMonster: activeMonster ? activeMonster.value : '1',
-          fLv: activeFLv ? activeFLv.value : '4',
+          fPrefix: (dom.fPrefixRadios.find(r => r.checked) || {}).value || '&',
+          fCat: (dom.fCatRadios.find(r => r.checked) || {}).value || 'tile',
+          fScope: (dom.fScopeRadios.find(r => r.checked) || {}).value || 'local',
+          fType: (dom.fTypeRadios.find(r => r.checked) || {}).value || 'food',
+          fMonster: (getMonsterRadios().find(r => r.checked) || {}).value || '1',
+          fLv: (dom.fLvRadios.find(r => r.checked) || {}).value || '4',
           fChat: dom.fChatChk.checked,
           fUseCount: dom.fUseCountChk.checked,
           fCount: dom.fCountInput.value,
-          stPrefix: activeStPrefix ? activeStPrefix.value : '8',
-          stMode: activeStMode ? activeStMode.value : 'self',
+          stPrefix: (dom.stPrefixRadios.find(r => r.checked) || {}).value || '8',
+          stMode: (dom.stModeRadios.find(r => r.checked) || {}).value || 'self',
           stPlayerName: dom.stPlayerInput.value,
-          bcPrefix: activeBcPrefix ? activeBcPrefix.value : '8',
-          bcSection: activeBcSection ? activeBcSection.value : 'relocate',
-          bcReloMode: activeBcRelo ? activeBcRelo.value : 'rand',
+          bcPrefix: (dom.bcPrefixRadios.find(r => r.checked) || {}).value || '9',
+          bcPosBanks: dom.bcPosBankChks.filter(c => c.checked).map(c => c.value),
+          bcSection: (dom.bcSectionRadios.find(r => r.checked) || {}).value || 'relocate',
+          bcReloMode: (dom.bcReloModeRadios.find(r => r.checked) || {}).value || 'rand',
           bcCoordX: dom.bcCoordX.value,
           bcCoordY: dom.bcCoordY.value,
           bcClip: dom.bcClipInput.value,
           bcGuildTag: dom.bcGuildTag.value,
-          bcArenaAct: activeBcArena ? activeBcArena.value : 'joiningvg',
+          bcArenaAct: (dom.bcArenaActRadios.find(r => r.checked) || {}).value || 'joiningvg',
           bcCaArenaNum: dom.bcCaArenaNum.value,
-          bcCaForce: dom.bcCaForceChk.checked
+          bcCaForce: dom.bcCaForceChk.checked,
+          bcPosChat: dom.bcPosChatChk.checked,
+          tiPrefix: (dom.tiPrefixRadios.find(r => r.checked) || {}).value || '&',
+          tiAct: (dom.tiActRadios.find(r => r.checked) || {}).value || 'add',
+          tiPlayerName: dom.tiPlayerInput.value,
+          tiType: dom.tiTypeInput.value
         }));
       } catch (_) {}
+    }
+
+    function setRadioByValue(radios, val) {
+      const target = radios.find(r => r.value === String(val));
+      if (target) target.checked = true;
     }
 
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return;
-        const state = JSON.parse(raw);
+        const s = JSON.parse(raw);
 
-        if (state.lang) currentLang = state.lang;
-        if (state.view) currentView = state.view;
-        if (state.bank) {
-          const target = dom.bankRadios.find(r => r.value === String(state.bank));
-          if (target) target.checked = true;
-        }
-        if (typeof state.playerName === 'string') {
-          dom.playerInput.value = state.playerName;
-        }
-        if (state.rss && typeof state.rss === 'object') {
+        if (s.lang) currentLang = s.lang;
+        if (s.view) currentView = s.view;
+        if (s.bank) setRadioByValue(dom.bankRadios, s.bank);
+        if (typeof s.playerName === 'string') dom.playerInput.value = s.playerName;
+        if (s.rss) {
           getRows().forEach(row => {
             const chk = row.querySelector('.rss-chk');
             const input = row.querySelector('.spin-input');
-            const saved = state.rss[chk.dataset.rss];
+            const saved = s.rss[chk.dataset.rss];
             if (saved) {
               chk.checked = Boolean(saved.checked);
-              if (saved.amount !== undefined && saved.amount !== '') {
-                input.value = saved.amount;
-              }
+              if (saved.amount !== undefined && saved.amount !== '') input.value = saved.amount;
             }
           });
         }
+        if (Array.isArray(s.qBanks)) dom.qBankChks.forEach(c => { c.checked = s.qBanks.includes(c.value); });
+        if (s.qMode) setRadioByValue(dom.qModeRadios, s.qMode);
+        if (typeof s.qPlayerName === 'string') dom.qPlayerInput.value = s.qPlayerName;
+        if (typeof s.qChat === 'boolean') dom.qChatChk.checked = s.qChat;
 
-        if (Array.isArray(state.qBanks)) {
-          dom.qBankChks.forEach(chk => {
-            chk.checked = state.qBanks.includes(chk.value);
-          });
-        }
-        if (state.qMode) {
-          const qmTarget = dom.qModeRadios.find(r => r.value === String(state.qMode));
-          if (qmTarget) qmTarget.checked = true;
-        }
-        if (typeof state.qPlayerName === 'string') {
-          dom.qPlayerInput.value = state.qPlayerName;
-        }
-        if (typeof state.qChat === 'boolean') {
-          dom.qChatChk.checked = state.qChat;
-        }
+        if (s.fPrefix) setRadioByValue(dom.fPrefixRadios, s.fPrefix);
+        if (s.fCat) setRadioByValue(dom.fCatRadios, s.fCat);
+        if (s.fScope) setRadioByValue(dom.fScopeRadios, s.fScope);
+        if (s.fType) setRadioByValue(dom.fTypeRadios, s.fType);
+        if (s.fMonster) setRadioByValue(getMonsterRadios(), s.fMonster);
+        if (s.fLv) setRadioByValue(dom.fLvRadios, s.fLv);
+        if (typeof s.fChat === 'boolean') dom.fChatChk.checked = s.fChat;
+        if (typeof s.fUseCount === 'boolean') dom.fUseCountChk.checked = s.fUseCount;
+        if (s.fCount !== undefined && s.fCount !== '') dom.fCountInput.value = s.fCount;
 
-        if (state.fPrefix) {
-          const fpTarget = dom.fPrefixRadios.find(r => r.value === String(state.fPrefix));
-          if (fpTarget) fpTarget.checked = true;
-        }
-        if (state.fCat) {
-          const cTarget = dom.fCatRadios.find(r => r.value === String(state.fCat));
-          if (cTarget) cTarget.checked = true;
-        }
-        if (state.fScope) {
-          const sTarget = dom.fScopeRadios.find(r => r.value === String(state.fScope));
-          if (sTarget) sTarget.checked = true;
-        }
-        if (state.fType) {
-          const tTarget = dom.fTypeRadios.find(r => r.value === String(state.fType));
-          if (tTarget) tTarget.checked = true;
-        }
-        if (state.fMonster) {
-          const mTarget = getMonsterRadios().find(r => r.value === String(state.fMonster));
-          if (mTarget) mTarget.checked = true;
-        }
-        if (state.fLv) {
-          const lTarget = dom.fLvRadios.find(r => r.value === String(state.fLv));
-          if (lTarget) lTarget.checked = true;
-        }
-        if (typeof state.fChat === 'boolean') dom.fChatChk.checked = state.fChat;
-        if (typeof state.fUseCount === 'boolean') dom.fUseCountChk.checked = state.fUseCount;
-        if (state.fCount !== undefined && state.fCount !== '') dom.fCountInput.value = state.fCount;
+        if (s.stPrefix === '8' || s.stPrefix === '9') setRadioByValue(dom.stPrefixRadios, s.stPrefix);
+        if (s.stMode) setRadioByValue(dom.stModeRadios, s.stMode);
+        if (typeof s.stPlayerName === 'string') dom.stPlayerInput.value = s.stPlayerName;
 
-        if (state.stPrefix && (state.stPrefix === '8' || state.stPrefix === '9')) {
-          const stpTarget = dom.stPrefixRadios.find(r => r.value === String(state.stPrefix));
-          if (stpTarget) stpTarget.checked = true;
-        }
-        if (state.stMode) {
-          const stmTarget = dom.stModeRadios.find(r => r.value === String(state.stMode));
-          if (stmTarget) stmTarget.checked = true;
-        }
-        if (typeof state.stPlayerName === 'string') {
-          dom.stPlayerInput.value = state.stPlayerName;
-        }
+        if (s.bcPrefix) setRadioByValue(dom.bcPrefixRadios, s.bcPrefix);
+        if (Array.isArray(s.bcPosBanks)) dom.bcPosBankChks.forEach(c => { c.checked = s.bcPosBanks.includes(c.value); });
+        if (s.bcSection) setRadioByValue(dom.bcSectionRadios, s.bcSection);
+        if (s.bcReloMode) setRadioByValue(dom.bcReloModeRadios, s.bcReloMode);
+        if (s.bcCoordX !== undefined && s.bcCoordX !== '') dom.bcCoordX.value = s.bcCoordX;
+        if (s.bcCoordY !== undefined && s.bcCoordY !== '') dom.bcCoordY.value = s.bcCoordY;
+        if (typeof s.bcClip === 'string') dom.bcClipInput.value = s.bcClip;
+        if (typeof s.bcGuildTag === 'string') dom.bcGuildTag.value = s.bcGuildTag;
+        if (s.bcArenaAct) setRadioByValue(dom.bcArenaActRadios, s.bcArenaAct);
+        if (s.bcCaArenaNum !== undefined && s.bcCaArenaNum !== '') dom.bcCaArenaNum.value = String(clampChaosArenaNum(s.bcCaArenaNum));
+        if (typeof s.bcCaForce === 'boolean') dom.bcCaForceChk.checked = s.bcCaForce;
+        if (typeof s.bcPosChat === 'boolean') dom.bcPosChatChk.checked = s.bcPosChat;
 
-        if (state.bcPrefix) {
-          const bcpTarget = dom.bcPrefixRadios.find(r => r.value === String(state.bcPrefix));
-          if (bcpTarget) bcpTarget.checked = true;
-        }
-        if (state.bcSection) {
-          const bcsTarget = dom.bcSectionRadios.find(r => r.value === String(state.bcSection));
-          if (bcsTarget) bcsTarget.checked = true;
-        }
-        if (state.bcReloMode) {
-          const bcrTarget = dom.bcReloModeRadios.find(r => r.value === String(state.bcReloMode));
-          if (bcrTarget) bcrTarget.checked = true;
-        }
-        if (state.bcCoordX !== undefined && state.bcCoordX !== '') dom.bcCoordX.value = state.bcCoordX;
-        if (state.bcCoordY !== undefined && state.bcCoordY !== '') dom.bcCoordY.value = state.bcCoordY;
-        if (typeof state.bcClip === 'string') dom.bcClipInput.value = state.bcClip;
-        if (typeof state.bcGuildTag === 'string') dom.bcGuildTag.value = state.bcGuildTag;
-        if (state.bcArenaAct) {
-          const arenaVal = state.bcArenaAct === 'joinca0' ? 'leaveca' : String(state.bcArenaAct);
-          const bcaTarget = dom.bcArenaActRadios.find(r => r.value === arenaVal);
-          if (bcaTarget) bcaTarget.checked = true;
-        }
-        if (state.bcCaArenaNum !== undefined && state.bcCaArenaNum !== '') {
-          dom.bcCaArenaNum.value = String(clampChaosArenaNum(state.bcCaArenaNum));
-        }
-        if (typeof state.bcCaForce === 'boolean') dom.bcCaForceChk.checked = state.bcCaForce;
+        if (s.tiPrefix) setRadioByValue(dom.tiPrefixRadios, s.tiPrefix);
+        if (s.tiAct) setRadioByValue(dom.tiActRadios, s.tiAct);
+        if (typeof s.tiPlayerName === 'string') dom.tiPlayerInput.value = s.tiPlayerName;
+        if (typeof s.tiType === 'string') dom.tiTypeInput.value = s.tiType;
 
-        const allChks = getRows().map(r => r.querySelector('.rss-chk'));
-        dom.chkAll.checked = allChks.every(c => c.checked);
+        dom.chkAll.checked = getRows().every(r => r.querySelector('.rss-chk').checked);
       } catch (_) {}
     }
 
     function syncCommands() {
-      const activeBank = dom.bankRadios.find(r => r.checked);
-      const bankPrefix = activeBank ? activeBank.value : '1';
-      const playerName = formatPlayerName(dom.playerInput.value, DEFAULT_PLAYER_NAME);
+      const bankPrefix = (dom.bankRadios.find(r => r.checked) || {}).value || '1';
+      const playerName = formatPlayerName(dom.playerInput.value);
       dom.formattedName.textContent = playerName;
 
       const lines = [];
@@ -2324,11 +1802,10 @@
         const chk = row.querySelector('.rss-chk');
         const input = row.querySelector('.spin-input');
         const unitSpan = row.querySelector('.unit-preview');
-        const formattedUnit = formatAmount(input.value);
-        unitSpan.textContent = formattedUnit;
-
+        const amt = formatAmount(input.value);
+        unitSpan.textContent = amt;
         if (chk.checked && lines.length < MAX_LINES) {
-          lines.push(`${bankPrefix}setbal ${playerName} ${chk.dataset.rss} ${formattedUnit}`);
+          lines.push(`${bankPrefix}setbal ${playerName} ${chk.dataset.rss} ${amt}`);
         }
       });
 
@@ -2337,11 +1814,10 @@
     }
 
     function syncQueryCommands() {
-      const activeMode = dom.qModeRadios.find(r => r.checked);
-      const qMode = activeMode ? activeMode.value : 'self';
+      const qMode = (dom.qModeRadios.find(r => r.checked) || {}).value || 'self';
       const isPlayerMode = qMode === 'player';
       const isBankMode = qMode === 'bank';
-      const formattedQPlayer = formatPlayerName(dom.qPlayerInput.value, DEFAULT_PLAYER_NAME);
+      const formattedQPlayer = formatPlayerName(dom.qPlayerInput.value);
       const useChat = isBankMode && dom.qChatChk.checked;
 
       dom.qPlayerInput.disabled = !isPlayerMode;
@@ -2350,21 +1826,16 @@
       dom.qFormattedName.textContent = formattedQPlayer;
 
       dom.qBankTags.forEach(tag => {
-        const bNum = tag.dataset.bankTag;
-        tag.textContent = qMode === 'self' ? `${bNum}bal` : `${bNum}adminbal`;
+        tag.textContent = qMode === 'self' ? `${tag.dataset.bankTag}bal` : `${tag.dataset.bankTag}adminbal`;
       });
 
       const lines = [];
       dom.qBankChks.forEach(chk => {
         if (chk.checked && lines.length < MAX_LINES) {
-          const bankNum = chk.value;
-          if (qMode === 'self') {
-            lines.push(`${bankNum}bal`);
-          } else if (qMode === 'bank') {
-            lines.push(useChat ? `${bankNum}adminbal chat` : `${bankNum}adminbal`);
-          } else {
-            lines.push(`${bankNum}adminbal ${formattedQPlayer}`);
-          }
+          const b = chk.value;
+          if (qMode === 'self') lines.push(`${b}bal`);
+          else if (qMode === 'bank') lines.push(useChat ? `${b}adminbal chat` : `${b}adminbal`);
+          else lines.push(`${b}adminbal ${formattedQPlayer}`);
         }
       });
 
@@ -2378,41 +1849,13 @@
       return Math.min(15, Math.max(1, n));
     }
 
-    function buildSearchCmd(prefix, cat, isLocal, typeVal, monsterCn, lvVal, isChat, useCount, countVal) {
-      const baseCmd = isLocal ? `find${cat}local` : `find${cat}`;
-      const parts = [`${prefix}${baseCmd}`];
-
-      if (cat === 'tile') {
-        parts.push(typeVal);
-      } else if (cat === 'monster') {
-        parts.push(monsterCn.replace(/\s+/g, '_'));
-      }
-
-      parts.push(String(lvVal));
-
-      if (isChat) {
-        parts.push('chat');
-        const isNumericLv = /^[1-6]$/.test(String(lvVal));
-        if (cat === 'tile' && useCount && isNumericLv) {
-          parts.push(String(countVal));
-        }
-      }
-
-      return parts.join(' ');
-    }
-
     function syncFindCommands() {
-      const activePrefix = dom.fPrefixRadios.find(r => r.checked);
-      const activeCat = dom.fCatRadios.find(r => r.checked);
-      const activeScope = dom.fScopeRadios.find(r => r.checked);
-      const activeType = dom.fTypeRadios.find(r => r.checked);
-      const activeMonsterRadio = getMonsterRadios().find(r => r.checked);
-
-      const prefix = activePrefix ? activePrefix.value : '&';
-      const cat = activeCat ? activeCat.value : 'tile';
-      const isLocal = (activeScope ? activeScope.value : 'local') === 'local';
-      const typeVal = activeType ? activeType.value : 'food';
-      const monsterObj = MONSTERS.find(m => m.id === (activeMonsterRadio ? activeMonsterRadio.value : '1')) || MONSTERS[1];
+      const prefix = (dom.fPrefixRadios.find(r => r.checked) || {}).value || '&';
+      const cat = (dom.fCatRadios.find(r => r.checked) || {}).value || 'tile';
+      const isLocal = ((dom.fScopeRadios.find(r => r.checked) || {}).value || 'local') === 'local';
+      const typeVal = (dom.fTypeRadios.find(r => r.checked) || {}).value || 'food';
+      const monsterRadio = getMonsterRadios().find(r => r.checked);
+      const monsterObj = MONSTERS.find(m => m.id === (monsterRadio ? monsterRadio.value : '1')) || MONSTERS[1];
 
       const maxLv = cat === 'nest' ? 6 : (cat === 'monster' ? monsterObj.maxLv : 5);
       const isLv1Only = cat === 'monster' && monsterObj.maxLv === 1;
@@ -2421,10 +1864,7 @@
       dom.fLvRadios.forEach(radio => {
         if (radio.value === 'any') {
           radio.disabled = isLv1Only;
-          if (isLv1Only && radio.checked) {
-            const lv1 = dom.fLvRadios.find(r => r.value === '1');
-            if (lv1) lv1.checked = true;
-          }
+          if (isLv1Only && radio.checked) setRadioByValue(dom.fLvRadios, '1');
           return;
         }
         const lvNum = parseInt(radio.value, 10);
@@ -2433,16 +1873,12 @@
           if (lvNum === 1) radio.checked = true;
         } else {
           radio.disabled = lvNum > maxLv;
-          if (radio.checked && lvNum > maxLv) {
-            const fallbackRadio = dom.fLvRadios.find(r => r.value === String(maxLv)) || dom.fLvRadios[0];
-            if (fallbackRadio) fallbackRadio.checked = true;
-          }
+          if (radio.checked && lvNum > maxLv) setRadioByValue(dom.fLvRadios, String(maxLv));
         }
       });
 
       const activeLv = dom.fLvRadios.find(r => r.checked && !r.disabled) || dom.fLvRadios[0];
       const baseLv = isLv1Only ? '1' : (activeLv ? activeLv.value : '4');
-
       const isChat = dom.fChatChk.checked;
       const useCount = dom.fUseCountChk.checked;
       const countVal = sanitizeCount(dom.fCountInput.value);
@@ -2455,98 +1891,114 @@
       dom.fUseCountChk.disabled = !(cat === 'tile' && isChat && isNumericLv);
       dom.fCountInput.disabled = !(cat === 'tile' && isChat && isNumericLv && useCount);
 
-      const cmd = buildSearchCmd(prefix, cat, isLocal, typeVal, monsterObj.cn, baseLv, isChat, useCount, countVal);
-      dom.fOutputBox.value = cmd;
+      const parts = [`${prefix}${isLocal ? `find${cat}local` : `find${cat}`}`];
+      if (cat === 'tile') parts.push(typeVal);
+      else if (cat === 'monster') parts.push(monsterObj.cn.replace(/\s+/g, '_'));
+      parts.push(String(baseLv));
+      if (isChat) {
+        parts.push('chat');
+        if (cat === 'tile' && useCount && isNumericLv) parts.push(String(countVal));
+      }
+
+      dom.fOutputBox.value = parts.join(' ');
       dom.fLineCount.textContent = `1 / ${MAX_LINES}${I18N[currentLang].lineSuffix}`;
     }
 
     function syncStatsCommands() {
-      const activePrefix = dom.stPrefixRadios.find(r => r.checked);
-      const activeMode = dom.stModeRadios.find(r => r.checked);
-      const prefix = (activePrefix && (activePrefix.value === '8' || activePrefix.value === '9')) ? activePrefix.value : '8';
-      const stMode = activeMode ? activeMode.value : 'self';
+      const prefix = (dom.stPrefixRadios.find(r => r.checked) || {}).value || '8';
+      const stMode = (dom.stModeRadios.find(r => r.checked) || {}).value || 'self';
       const isPlayerMode = stMode === 'player';
-      const formattedStPlayer = formatPlayerName(dom.stPlayerInput.value, DEFAULT_PLAYER_NAME);
+      const formattedStPlayer = formatPlayerName(dom.stPlayerInput.value);
 
       dom.stPlayerInput.disabled = !isPlayerMode;
       dom.stPlayerInputWrap.classList.toggle('disabled', !isPlayerMode);
       dom.stFormattedName.textContent = formattedStPlayer;
 
       let cmd = `${prefix}stats`;
-      if (stMode === 'all') {
-        cmd = `${prefix}stats all`;
-      } else if (stMode === 'player') {
-        cmd = `${prefix}pstats ${formattedStPlayer}`;
-      }
+      if (stMode === 'all') cmd = `${prefix}stats all`;
+      else if (stMode === 'player') cmd = `${prefix}pstats ${formattedStPlayer}`;
 
       dom.stOutputBox.value = cmd;
       dom.stLineCount.textContent = `1 / ${MAX_LINES}${I18N[currentLang].lineSuffix}`;
     }
 
     function syncBankControlCommands() {
-      const activePrefix = dom.bcPrefixRadios.find(r => r.checked);
-      const prefix = activePrefix ? activePrefix.value : '8';
+      const prefix = (dom.bcPrefixRadios.find(r => r.checked) || {}).value || '9';
+      const section = (dom.bcSectionRadios.find(r => r.checked) || {}).value || 'relocate';
+      const isPosSection = section === 'pos';
+      const posWithChat = dom.bcPosChatChk.checked;
 
-      const activeSection = dom.bcSectionRadios.find(r => r.checked);
-      const section = activeSection ? activeSection.value : 'relocate';
+      dom.bcMultiHint.style.display = isPosSection ? 'inline' : 'none';
+      dom.bcPrefixSingleGroup.style.display = isPosSection ? 'none' : 'grid';
+      dom.bcPrefixMultiGroup.style.display = isPosSection ? 'grid' : 'none';
+
+      dom.bcPosTags.forEach(tag => {
+        tag.textContent = posWithChat ? `${tag.dataset.posTag}pos chat` : `${tag.dataset.posTag}pos`;
+      });
 
       dom.bcRelocateCard.style.display = section === 'relocate' ? 'block' : 'none';
       dom.bcGuildCard.style.display = section === 'guild' ? 'block' : 'none';
       dom.bcArenaCard.style.display = section === 'arena' ? 'block' : 'none';
+      dom.bcPosCard.style.display = isPosSection ? 'block' : 'none';
+
+      if (isPosSection) {
+        const lines = [];
+        dom.bcPosBankChks.forEach(chk => {
+          if (chk.checked && lines.length < MAX_LINES) {
+            lines.push(posWithChat ? `${chk.value}pos chat` : `${chk.value}pos`);
+          }
+        });
+        dom.bcOutputBox.value = lines.join('\n');
+        dom.bcLineCount.textContent = `${lines.length} / ${MAX_LINES}${I18N[currentLang].lineSuffix}`;
+        return;
+      }
 
       let singleCmd = '';
-
       if (section === 'relocate') {
-        const activeRelo = dom.bcReloModeRadios.find(r => r.checked);
-        const reloMode = activeRelo ? activeRelo.value : 'rand';
-
+        const reloMode = (dom.bcReloModeRadios.find(r => r.checked) || {}).value || 'rand';
         dom.bcXyBox.style.display = reloMode === 'xy' ? 'block' : 'none';
         dom.bcCopyCoordBox.style.display = reloMode === 'copy' ? 'block' : 'none';
 
-        if (reloMode === 'rand') {
-          singleCmd = `${prefix}relocate rand`;
-        } else if (reloMode === 'xy') {
-          const xVal = (dom.bcCoordX.value || '200').trim();
-          const yVal = (dom.bcCoordY.value || '254').trim();
-          singleCmd = `${prefix}relocate ${xVal} ${yVal}`;
-        } else {
-          const copiedText = normalizeCopiedCoordText(dom.bcClipInput.value);
-          singleCmd = `${prefix}relocate ${copiedText}`;
-        }
+        if (reloMode === 'rand') singleCmd = `${prefix}relocate rand`;
+        else if (reloMode === 'xy') singleCmd = `${prefix}relocate ${(dom.bcCoordX.value || '200').trim()} ${(dom.bcCoordY.value || '254').trim()}`;
+        else singleCmd = `${prefix}relocate ${(dom.bcClipInput.value || '').trim().replace(/\s+/g, ' ') || '草原 K:1968 X:225 Y:551'}`;
       } else if (section === 'guild') {
-        const guildTag = (dom.bcGuildTag.value || '52A').trim() || '52A';
-        singleCmd = `${prefix}guild ${guildTag}`;
+        singleCmd = `${prefix}guild ${(dom.bcGuildTag.value || '52A').trim() || '52A'}`;
       } else {
-        const activeArena = dom.bcArenaActRadios.find(r => r.checked);
-        const arenaAct = activeArena ? activeArena.value : 'joiningvg';
+        const arenaAct = (dom.bcArenaActRadios.find(r => r.checked) || {}).value || 'joiningvg';
         const isJoinca = arenaAct === 'joinca';
-
         dom.bcCaArenaNum.disabled = !isJoinca;
         dom.bcCaForceChk.disabled = !isJoinca;
 
-        if (arenaAct === 'joiningvg') {
-          singleCmd = `${prefix}joiningvg`;
-        } else if (arenaAct === 'leavegvg') {
-          singleCmd = `${prefix}leavegvg`;
-        } else if (arenaAct === 'joinda') {
-          singleCmd = `${prefix}joinda`;
-        } else if (arenaAct === 'leaveda') {
-          singleCmd = `${prefix}leaveda`;
-        } else if (arenaAct === 'joinca') {
+        if (isJoinca) {
           const arenaNum = clampChaosArenaNum(dom.bcCaArenaNum.value);
           if (dom.bcCaArenaNum.value !== '' && String(parseInt(dom.bcCaArenaNum.value, 10)) !== String(arenaNum)) {
             dom.bcCaArenaNum.value = String(arenaNum);
           }
-          singleCmd = dom.bcCaForceChk.checked
-            ? `${prefix}joinca ${arenaNum} f`
-            : `${prefix}joinca ${arenaNum}`;
-        } else if (arenaAct === 'leaveca') {
-          singleCmd = `${prefix}leaveca`;
+          singleCmd = dom.bcCaForceChk.checked ? `${prefix}joinca ${arenaNum} f` : `${prefix}joinca ${arenaNum}`;
+        } else {
+          singleCmd = `${prefix}${arenaAct}`;
         }
       }
 
       dom.bcOutputBox.value = singleCmd;
       dom.bcLineCount.textContent = I18N[currentLang].singleLineCount;
+    }
+
+    // 指令中的 Type 固定為簡體中文
+    function syncTitleCommands() {
+      const prefix = (dom.tiPrefixRadios.find(r => r.checked) || {}).value || '&';
+      const isAdd = ((dom.tiActRadios.find(r => r.checked) || {}).value || 'add') === 'add';
+      const pName = formatPlayerName(dom.tiPlayerInput.value);
+      const tTypeCn = ((dom.tiTypeInput.value || '').trim() || DEFAULT_TITLE_CN).replace(/\s+/g, '_');
+
+      dom.tiFormattedName.textContent = pName;
+      dom.tiPlayerInput.disabled = !isAdd;
+      dom.tiPlayerWrap.classList.toggle('disabled', !isAdd);
+      highlightActiveTitleChip();
+
+      dom.tiOutputBox.value = isAdd ? `${prefix}addtitle ${pName} ${tTypeCn}` : `${prefix}deltitle ${tTypeCn}`;
+      dom.tiLineCount.textContent = I18N[currentLang].singleLineCount;
     }
 
     function syncAll() {
@@ -2555,6 +2007,7 @@
       syncFindCommands();
       syncStatsCommands();
       syncBankControlCommands();
+      syncTitleCommands();
       saveState();
     }
 
@@ -2563,21 +2016,11 @@
       const done = () => {
         btnEl.textContent = I18N[currentLang].copiedBtn;
         btnEl.classList.add('copied');
-        const prevTimer = slot === 'q' ? qCopyTimer
-          : slot === 'f' ? fCopyTimer
-          : slot === 'st' ? stCopyTimer
-          : slot === 'bc' ? bcCopyTimer
-          : copyTimer;
-        clearTimeout(prevTimer);
-        const nextTimer = setTimeout(() => {
+        clearTimeout(copyTimers[slot]);
+        copyTimers[slot] = setTimeout(() => {
           btnEl.textContent = I18N[currentLang].copyBtn;
           btnEl.classList.remove('copied');
         }, 1200);
-        if (slot === 'q') qCopyTimer = nextTimer;
-        else if (slot === 'f') fCopyTimer = nextTimer;
-        else if (slot === 'st') stCopyTimer = nextTimer;
-        else if (slot === 'bc') bcCopyTimer = nextTimer;
-        else copyTimer = nextTimer;
       };
 
       const fallback = () => {
@@ -2586,15 +2029,9 @@
         ta.style.position = 'fixed';
         ta.style.opacity = '0';
         document.body.appendChild(ta);
-        ta.focus();
         ta.select();
-        ta.setSelectionRange(0, ta.value.length);
-        try {
-          document.execCommand('copy');
-          done();
-        } catch (_) {
-          alert(I18N[currentLang].copyFail);
-        }
+        try { document.execCommand('copy'); done(); }
+        catch (_) { alert(I18N[currentLang].copyFail); }
         document.body.removeChild(ta);
       };
 
@@ -2607,12 +2044,10 @@
 
     async function readClipboardIntoCoordInput() {
       const btn = dom.bcPasteClipBtn;
-      const showBtnMsg = (msg) => {
+      const showMsg = msg => {
         btn.textContent = msg;
         clearTimeout(clipBtnTimer);
-        clipBtnTimer = setTimeout(() => {
-          btn.textContent = I18N[currentLang].bcPasteClipBtn;
-        }, 1300);
+        clipBtnTimer = setTimeout(() => { btn.textContent = I18N[currentLang].bcPasteClipBtn; }, 1300);
       };
 
       if (navigator.clipboard && navigator.clipboard.readText) {
@@ -2621,47 +2056,35 @@
           if (clipText && clipText.trim()) {
             dom.bcClipInput.value = clipText.trim();
             syncAll();
-            showBtnMsg(I18N[currentLang].clipReadOk);
+            showMsg(I18N[currentLang].clipReadOk);
             return;
           }
         } catch (_) {}
       }
       dom.bcClipInput.focus();
-      showBtnMsg(I18N[currentLang].clipReadFail);
+      showMsg(I18N[currentLang].clipReadFail);
     }
 
     function bindEvents() {
-      window.addEventListener('resize', refreshAllTabMarquees);
-
-      dom.navTabs.forEach(tab => {
-        tab.addEventListener('click', () => switchView(tab.dataset.view));
-      });
-
-      dom.jumpBtns.forEach(btn => {
-        btn.addEventListener('click', () => switchView(btn.dataset.jump));
-      });
-
-      dom.langBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
-          applyLanguage(btn.dataset.lang);
-          syncAll();
-        });
-      });
+      window.addEventListener('resize', refreshTabLabels);
+      dom.navTabs.forEach(tab => tab.addEventListener('click', () => switchView(tab.dataset.view)));
+      dom.jumpBtns.forEach(btn => btn.addEventListener('click', () => switchView(btn.dataset.jump)));
+      dom.langBtns.forEach(btn => btn.addEventListener('click', () => {
+        applyLanguage(btn.dataset.lang);
+        syncAll();
+      }));
 
       dom.rssList.addEventListener('click', e => {
         const btn = e.target.closest('.spin-btn');
         if (!btn) return;
         const input = btn.closest('.spinner-wrap').querySelector('.spin-input');
-        let val = parseFloat(input.value) || 0;
-        val = btn.classList.contains('btn-up') ? val + STEP_UNIT : Math.max(0, val - STEP_UNIT);
-        input.value = val;
+        const val = parseFloat(input.value) || 0;
+        input.value = btn.classList.contains('btn-up') ? val + STEP_UNIT : Math.max(0, val - STEP_UNIT);
         syncAll();
       });
 
       dom.chkAll.addEventListener('change', () => {
-        getRows().forEach(row => {
-          row.querySelector('.rss-chk').checked = dom.chkAll.checked;
-        });
+        getRows().forEach(row => { row.querySelector('.rss-chk').checked = dom.chkAll.checked; });
         syncAll();
       });
 
@@ -2673,46 +2096,27 @@
       });
 
       dom.rssList.addEventListener('input', e => {
-        if (e.target.classList.contains('spin-input')) {
-          syncAll();
-        }
+        if (e.target.classList.contains('spin-input')) syncAll();
       });
 
-      dom.bankRadios.forEach(radio => radio.addEventListener('change', syncAll));
-      dom.playerInput.addEventListener('input', syncAll);
+      [...dom.bankRadios, ...dom.qBankChks, ...dom.qModeRadios, dom.qChatChk,
+       ...dom.fPrefixRadios, ...dom.fCatRadios, ...dom.fScopeRadios, ...dom.fTypeRadios, ...dom.fLvRadios,
+       dom.fChatChk, dom.fUseCountChk,
+       ...dom.stPrefixRadios, ...dom.stModeRadios,
+       ...dom.bcPrefixRadios, ...dom.bcPosBankChks, ...dom.bcSectionRadios, ...dom.bcReloModeRadios,
+       ...dom.bcArenaActRadios, dom.bcCaForceChk, dom.bcPosChatChk,
+       ...dom.tiPrefixRadios, ...dom.tiActRadios].forEach(el => el.addEventListener('change', syncAll));
 
-      dom.qBankChks.forEach(chk => chk.addEventListener('change', syncAll));
-      dom.qModeRadios.forEach(radio => radio.addEventListener('change', syncAll));
-      dom.qPlayerInput.addEventListener('input', syncAll);
-      dom.qChatChk.addEventListener('change', syncAll);
-
-      dom.fPrefixRadios.forEach(radio => radio.addEventListener('change', syncAll));
-      dom.fCatRadios.forEach(radio => radio.addEventListener('change', syncAll));
-      dom.fScopeRadios.forEach(radio => radio.addEventListener('change', syncAll));
-      dom.fTypeRadios.forEach(radio => radio.addEventListener('change', syncAll));
       dom.fMonsterGrid.addEventListener('change', syncAll);
-      dom.fLvRadios.forEach(radio => radio.addEventListener('change', syncAll));
-      dom.fCountInput.addEventListener('input', syncAll);
-      [dom.fChatChk, dom.fUseCountChk].forEach(chk => {
-        chk.addEventListener('change', syncAll);
-      });
 
-      dom.stPrefixRadios.forEach(radio => radio.addEventListener('change', syncAll));
-      dom.stModeRadios.forEach(radio => radio.addEventListener('change', syncAll));
-      dom.stPlayerInput.addEventListener('input', syncAll);
+      [dom.playerInput, dom.qPlayerInput, dom.fCountInput, dom.stPlayerInput,
+       dom.bcCoordX, dom.bcCoordY, dom.bcClipInput, dom.bcGuildTag,
+       dom.tiPlayerInput, dom.tiTypeInput].forEach(el => el.addEventListener('input', syncAll));
 
-      dom.bcPrefixRadios.forEach(radio => radio.addEventListener('change', syncAll));
-      dom.bcSectionRadios.forEach(radio => radio.addEventListener('change', syncAll));
-      dom.bcReloModeRadios.forEach(radio => radio.addEventListener('change', syncAll));
-      [dom.bcCoordX, dom.bcCoordY, dom.bcClipInput, dom.bcGuildTag].forEach(inp => {
-        inp.addEventListener('input', syncAll);
-      });
       dom.bcCaArenaNum.addEventListener('input', () => {
         if (dom.bcCaArenaNum.value !== '') {
           const clamped = clampChaosArenaNum(dom.bcCaArenaNum.value);
-          if (String(parseInt(dom.bcCaArenaNum.value, 10)) !== String(clamped)) {
-            dom.bcCaArenaNum.value = String(clamped);
-          }
+          if (String(parseInt(dom.bcCaArenaNum.value, 10)) !== String(clamped)) dom.bcCaArenaNum.value = String(clamped);
         }
         syncAll();
       });
@@ -2720,18 +2124,35 @@
         dom.bcCaArenaNum.value = String(clampChaosArenaNum(dom.bcCaArenaNum.value));
         syncAll();
       });
-      dom.bcArenaActRadios.forEach(radio => radio.addEventListener('change', syncAll));
-      dom.bcCaForceChk.addEventListener('change', syncAll);
+
       dom.bcPasteClipBtn.addEventListener('click', readClipboardIntoCoordInput);
+
+      dom.tiChipGrid.addEventListener('click', e => {
+        const btn = e.target.closest('.title-chip-btn');
+        if (!btn) return;
+        dom.tiTypeInput.value = btn.dataset.titleCn;
+        syncAll();
+      });
+
+      dom.tiRefImg.addEventListener('load', () => {
+        dom.tiRefImg.style.display = 'block';
+        dom.tiRefFallback.style.display = 'none';
+      });
+      dom.tiRefImg.addEventListener('error', () => {
+        dom.tiRefImg.style.display = 'none';
+        dom.tiRefFallback.style.display = 'block';
+      });
 
       dom.copyBtn.addEventListener('click', () => triggerCopy(dom.outputBox.value, dom.copyBtn, 's'));
       dom.qCopyBtn.addEventListener('click', () => triggerCopy(dom.qOutputBox.value, dom.qCopyBtn, 'q'));
       dom.fCopyBtn.addEventListener('click', () => triggerCopy(dom.fOutputBox.value, dom.fCopyBtn, 'f'));
       dom.stCopyBtn.addEventListener('click', () => triggerCopy(dom.stOutputBox.value, dom.stCopyBtn, 'st'));
       dom.bcCopyBtn.addEventListener('click', () => triggerCopy(dom.bcOutputBox.value, dom.bcCopyBtn, 'bc'));
+      dom.tiCopyBtn.addEventListener('click', () => triggerCopy(dom.tiOutputBox.value, dom.tiCopyBtn, 'ti'));
     }
 
     renderMonsterRadios();
+    renderTitleChips();
     loadState();
     applyLanguage(currentLang);
     switchView(currentView);
