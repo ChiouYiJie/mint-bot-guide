@@ -306,7 +306,6 @@
       color: #86efac;
     }
 
-    /* 头衔芯片：正面浅蓝色，负面红色 */
     .title-chip-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 8px; }
     .title-chip-btn {
       border: 1.5px solid #bfdbfe;
@@ -384,6 +383,7 @@
       max-height: 230px;
       overflow-y: auto;
       padding-right: 2px;
+      margin-top: 8px;
     }
     .monster-radio-item { position: relative; cursor: pointer; }
     .monster-radio-item input { position: absolute; opacity: 0; }
@@ -858,8 +858,13 @@
 
     <div class="card" id="fMonsterCard" style="display:none;">
       <div class="section-title">
-        <span id="t_fMonsterTitle">2. 選擇魔物</span>
+        <span id="t_fMonsterTitle">2. 魔物分類與選擇</span>
         <span style="font-size:12px;color:#07c160;font-weight:600;" id="t_fMonsterCmdPreview">冰霜翼龙</span>
+      </div>
+      <div class="mode-group-3" id="fMonsterGroupFilter">
+        <label class="mode-item"><input type="radio" name="fMonsterGroup" value="normal" checked><span class="mode-label" id="t_mGroupNormal">一般魔物</span></label>
+        <label class="mode-item"><input type="radio" name="fMonsterGroup" value="special"><span class="mode-label" id="t_mGroupSpecial">特殊魔物</span></label>
+        <label class="mode-item"><input type="radio" name="fMonsterGroup" value="resource"><span class="mode-label" id="t_mGroupResource">資源魔物</span></label>
       </div>
       <div class="monster-radio-grid" id="fMonsterGrid"></div>
     </div>
@@ -1138,32 +1143,31 @@
 
 <script>
   (() => {
-    const STORAGE_KEY = 'mint_bot_cmd_tool_v34';
+    const STORAGE_KEY = 'mint_bot_cmd_tool_v35';
     const STEP_UNIT = 100;
     const MAX_LINES = 5;
     const DEFAULT_PLAYER_NAME = 'Player_Name';
     const DEFAULT_TITLE_CN = '国王礼官';
 
-    // cn 為機器人比對用簡體中文；tw / en 僅供介面顯示
     const TITLE_LIST = [
-      { cn: '国王礼官', tw: '國王禮官', en: 'Overlord Regent', debuff: false },
+      { cn: '国王礼官', tw: '國王禮官', en: 'Royal Steward', debuff: false },
       { cn: '王后', tw: '王后', en: 'Queen', debuff: false },
       { cn: '将军', tw: '將軍', en: 'General', debuff: false },
-      { cn: '首相', tw: '首相', en: 'Premier', debuff: false },
-      { cn: '参谋', tw: '參謀', en: 'Chief', debuff: false },
+      { cn: '首相', tw: '首相', en: 'Prime Minister', debuff: false },
+      { cn: '参谋', tw: '參謀', en: 'Advisor', debuff: false },
       { cn: '典狱长', tw: '典獄長', en: 'Warden', debuff: false },
       { cn: '祭司', tw: '祭司', en: 'Priest', debuff: false },
       { cn: '军需官', tw: '軍需官', en: 'Quartermaster', debuff: false },
-      { cn: '建筑师', tw: '建築師', en: 'Engineer', debuff: false },
-      { cn: '大学士', tw: '大學士', en: 'Scholar', debuff: false },
+      { cn: '建筑师', tw: '建築師', en: 'Architect', debuff: false },
+      { cn: '大学士', tw: '大學士', en: 'Grand Scholar', debuff: false },
       { cn: '懦夫', tw: '懦夫', en: 'Coward', debuff: true },
-      { cn: '小人', tw: '小人', en: 'Scoundrel', debuff: true },
-      { cn: '小丑', tw: '小丑', en: 'Clown', debuff: true },
-      { cn: '奴隶', tw: '奴隸', en: 'Thrall', debuff: true },
+      { cn: '小人', tw: '小人', en: 'Villian', debuff: true },
+      { cn: '小丑', tw: '小丑', en: 'Jester', debuff: true },
+      { cn: '奴隶', tw: '奴隸', en: 'Slave', debuff: true },
       { cn: '奸细', tw: '奸細', en: 'Traitor', debuff: true },
       { cn: '重刑犯', tw: '重刑犯', en: 'Felon', debuff: true },
-      { cn: '脏鬼', tw: '髒鬼', en: 'Slob', debuff: true },
-      { cn: '懒人', tw: '懶人', en: 'Bum', debuff: true },
+      { cn: '脏鬼', tw: '髒鬼', en: 'Filth', debuff: true },
+      { cn: '懒人', tw: '懶人', en: 'Sloth', debuff: true },
       { cn: '傻瓜', tw: '傻瓜', en: 'Fool', debuff: true }
     ];
 
@@ -1178,32 +1182,40 @@
     };
 
     const MONSTERS = [
-      { id: 'any', cn: 'any', tw: '全部魔物 (any)', sc: '全部魔物 (any)', en: 'any', maxLv: 5 },
-      { id: '1', cn: '冰霜翼龙', tw: '1. 冰霜翼龍', sc: '1. 冰霜翼龙', en: '1. Frostwing', maxLv: 5 },
-      { id: '2', cn: '独眼巨人', tw: '2. 獨眼巨人', sc: '2. 独眼巨人', en: '2. Gargantua', maxLv: 5 },
-      { id: '3', cn: '大脚雪怪', tw: '3. 大腳雪怪', sc: '3. 大脚雪怪', en: '3. Snow Beast', maxLv: 5 },
-      { id: '4', cn: '翡翠云蛟', tw: '4. 翡翠雲蛟', sc: '4. 翡翠云蛟', en: '4. Jade Wyrm', maxLv: 5 },
-      { id: '5', cn: '格里芬', tw: '5. 格里芬', sc: '5. 格里芬', en: '5. Gryphon', maxLv: 5 },
-      { id: '6', cn: '掘地蛆虫', tw: '6. 掘地蛆蟲', sc: '6. 掘地蛆虫', en: '6. Mega Maggot', maxLv: 5 },
-      { id: '7', cn: '荆棘花妖', tw: '7. 荊棘花妖', sc: '7. 荆棘花妖', en: '7. Terrorthorn', maxLv: 5 },
-      { id: '8', cn: '地狱公爵', tw: '8. 地獄公爵', sc: '8. 地狱公爵', en: '8. Hell Drider', maxLv: 5 },
-      { id: '9', cn: '哈普刚啃', tw: '9. 哈普剛啃', sc: '9. 哈普刚啃', en: '9. Noceros', maxLv: 5 },
-      { id: '10', cn: '夺魂使者', tw: '10. 奪魂使者', sc: '10. 夺魂使者', en: '10. Grim Reaper', maxLv: 5 },
-      { id: '11', cn: '布莱斯', tw: '11. 布萊斯', sc: '11. 布莱斯', en: '11. Saberfang', maxLv: 5 },
-      { id: '12', cn: '远古魔像', tw: '12. 遠古魔像', sc: '12. 远古魔像', en: '12. Hardrox', maxLv: 5 },
-      { id: '13', cn: '潮汐巨人', tw: '13. 潮汐巨人', sc: '13. 潮汐巨人', en: '13. Tidal Titan', maxLv: 5 },
-      { id: '14', cn: '贪食天使', tw: '14. 貪食天使', sc: '14. 贪食天使', en: '14. Bon Appeti', maxLv: 5 },
-      { id: '15', cn: '女王蜂', tw: '15. 女王蜂', sc: '15. 女王蜂', en: '15. Queen Bee', maxLv: 5 },
-      { id: '16', cn: '双头冥龙', tw: '16. 雙頭冥龍', sc: '16. 双头冥龙', en: '16. Blackwing', maxLv: 5 },
-      { id: '17', cn: '机关木马', tw: '17. 機關木馬', sc: '17. 机关木马', en: '17. Mecha Trojan', maxLv: 5 },
-      { id: '18', cn: '沙漠蛇王', tw: '18. 沙漠蛇王', sc: '18. 沙漠蛇王', en: '18. Serpent Gladiator', maxLv: 5 },
-      { id: '19', cn: '腐化僵尸', tw: '19. 腐化殭屍', sc: '19. 腐化僵尸', en: '19. Necrosis', maxLv: 5 },
-      { id: '20', cn: '巫毒萨满', tw: '20. 巫毒薩滿', sc: '20. 巫毒萨满', en: '20. Voodoo Shaman', maxLv: 5 },
-      { id: '21', cn: '阿萨库苏', tw: '21. 阿薩庫蘇', sc: '21. 阿萨库苏', en: '21. Hootclaw', maxLv: 5 },
-      { id: '22', cn: '怪怪屋', tw: '22. 怪怪屋', sc: '22. 怪怪屋', en: '22. Cottageroar', maxLv: 5 },
-      { id: '23', cn: '大长鲸', tw: '23. 大長鯨', sc: '23. 大长鲸', en: '23. Arctic Flipper', maxLv: 5 },
-      { id: '24', cn: '玛鲁巴顿', tw: '24. 瑪魯巴頓', sc: '24. 玛鲁巴顿', en: '24. Gawrilla', maxLv: 5 },
-      { id: '25', cn: '深渊领主', tw: '25. 深淵領主', sc: '25. 深渊领主', en: '25. Phantom Knight', maxLv: 1 }
+      { id: 'any', group: 'normal', cn: 'any', tw: '全部魔物 (any)', sc: '全部魔物 (any)', en: 'any', maxLv: 5 },
+      { id: '1', group: 'normal', cn: '冰霜翼龙', tw: '1. 冰霜翼龍', sc: '1. 冰霜翼龙', en: '1. Frostwing', maxLv: 5 },
+      { id: '2', group: 'normal', cn: '独眼巨人', tw: '2. 獨眼巨人', sc: '2. 独眼巨人', en: '2. Gargantua', maxLv: 5 },
+      { id: '3', group: 'normal', cn: '大脚雪怪', tw: '3. 大腳雪怪', sc: '3. 大脚雪怪', en: '3. Snow Beast', maxLv: 5 },
+      { id: '4', group: 'normal', cn: '翡翠云蛟', tw: '4. 翡翠雲蛟', sc: '4. 翡翠云蛟', en: '4. Jade Wyrm', maxLv: 5 },
+      { id: '5', group: 'normal', cn: '格里芬', tw: '5. 格里芬', sc: '5. 格里芬', en: '5. Gryphon', maxLv: 5 },
+      { id: '6', group: 'normal', cn: '掘地蛆虫', tw: '6. 掘地蛆蟲', sc: '6. 掘地蛆虫', en: '6. Mega Maggot', maxLv: 5 },
+      { id: '7', group: 'normal', cn: '荆棘花妖', tw: '7. 荊棘花妖', sc: '7. 荆棘花妖', en: '7. Terrorthorn', maxLv: 5 },
+      { id: '8', group: 'normal', cn: '地狱公爵', tw: '8. 地獄公爵', sc: '8. 地狱公爵', en: '8. Hell Drider', maxLv: 5 },
+      { id: '9', group: 'normal', cn: '哈普刚啃', tw: '9. 哈普剛啃', sc: '9. 哈普刚啃', en: '9. Noceros', maxLv: 5 },
+      { id: '10', group: 'normal', cn: '夺魂使者', tw: '10. 奪魂使者', sc: '10. 夺魂使者', en: '10. Grim Reaper', maxLv: 5 },
+      { id: '11', group: 'normal', cn: '布莱斯', tw: '11. 布萊斯', sc: '11. 布莱斯', en: '11. Saberfang', maxLv: 5 },
+      { id: '12', group: 'normal', cn: '远古魔像', tw: '12. 遠古魔像', sc: '12. 远古魔像', en: '12. Hardrox', maxLv: 5 },
+      { id: '13', group: 'normal', cn: '潮汐巨人', tw: '13. 潮汐巨人', sc: '13. 潮汐巨人', en: '13. Tidal Titan', maxLv: 5 },
+      { id: '14', group: 'normal', cn: '贪食天使', tw: '14. 貪食天使', sc: '14. 贪食天使', en: '14. Bon Appeti', maxLv: 5 },
+      { id: '15', group: 'normal', cn: '女王蜂', tw: '15. 女王蜂', sc: '15. 女王蜂', en: '15. Queen Bee', maxLv: 5 },
+      { id: '16', group: 'normal', cn: '双头冥龙', tw: '16. 雙頭冥龍', sc: '16. 双头冥龙', en: '16. Blackwing', maxLv: 5 },
+      { id: '17', group: 'normal', cn: '机关木马', tw: '17. 機關木馬', sc: '17. 机关木马', en: '17. Mecha Trojan', maxLv: 5 },
+      { id: '18', group: 'normal', cn: '沙漠蛇王', tw: '18. 沙漠蛇王', sc: '18. 沙漠蛇王', en: '18. Serpent Gladiator', maxLv: 5 },
+      { id: '19', group: 'normal', cn: '腐化僵尸', tw: '19. 腐化殭屍', sc: '19. 腐化僵尸', en: '19. Necrosis', maxLv: 5 },
+      { id: '20', group: 'normal', cn: '巫毒萨满', tw: '20. 巫毒薩滿', sc: '20. 巫毒萨满', en: '20. Voodoo Shaman', maxLv: 5 },
+      { id: '21', group: 'normal', cn: '阿萨库苏', tw: '21. 阿薩庫蘇', sc: '21. 阿萨库苏', en: '21. Hootclaw', maxLv: 5 },
+      { id: '22', group: 'normal', cn: '怪怪屋', tw: '22. 怪怪屋', sc: '22. 怪怪屋', en: '22. Cottageroar', maxLv: 5 },
+      { id: '23', group: 'normal', cn: '大长鲸', tw: '23. 大長鯨', sc: '23. 大长鲸', en: '23. Arctic Flipper', maxLv: 5 },
+      { id: '24', group: 'normal', cn: '玛鲁巴顿', tw: '24. 瑪魯巴頓', sc: '24. 玛鲁巴顿', en: '24. Gawrilla', maxLv: 5 },
+
+      { id: '25', group: 'special', cn: '深渊领主', tw: '深淵領主', sc: '深渊领主', en: 'Phantom Knight', maxLv: 1 },
+      { id: 'water_spirit', group: 'special', cn: '水精灵', tw: '水精靈', sc: '水精灵', en: 'Water Spirit', maxLv: 1 },
+
+      { id: 'evil_weevil', group: 'resource', cn: '米奇灵', tw: '米奇靈', sc: '米奇灵', en: 'Evil Weevil', maxLv: 1 },
+      { id: 'totempest', group: 'resource', cn: '木不灵', tw: '木不靈', sc: '木不灵', en: 'Totempest', maxLv: 1 },
+      { id: 'bouldur_stone', group: 'resource', cn: '石不灵', tw: '石不靈', sc: '石不灵', en: 'Stone', maxLv: 1 },
+      { id: 'bouldur_iron', group: 'resource', cn: '铁载灵', tw: '鐵載靈', sc: '铁载灵', en: 'Bouldur', maxLv: 1 },
+      { id: 'goblin', group: 'resource', cn: '金布尔', tw: '金布爾', sc: '金布尔', en: 'Goblin', maxLv: 1 }
     ];
 
     const I18N = {
@@ -1236,7 +1248,9 @@
         fPrefixTitle: '1. 選擇前綴 (Bank 001, 006-9 或 &)', fCatTitle: '搜尋目標',
         fCatTile: '資源田 (tile)', fCatMonster: '魔物 (monster)', fCatNest: '巢穴 (nest)',
         fScopeTitle: '搜尋範圍', fScopeLocal: '我附近 (local)', fScopeBot: '機器人附近',
-        fTypeTitle: '2. 資源田類型', fMonsterTitle: '2. 選擇魔物', fLvTitle: '3. 等級 (level)', fLvLockHint: '僅限 LV1',
+        fTypeTitle: '2. 資源田類型', fMonsterTitle: '2. 魔物分類與選擇',
+        mGroupNormal: '一般魔物', mGroupSpecial: '特殊魔物', mGroupResource: '資源魔物',
+        fLvTitle: '3. 等級 (level)', fLvLockHint: '僅限 LV1',
         fExtrasTitle: '4. 發送與筆數', fChatLabel: '發送至聊天頻道 (chat)', fChatNote: '未勾選改寄信',
         fUseCountLabel: '指定筆數 (1-15)', fOutTitle: '5. 生成搜尋指令',
         stPrefixTitle: '1. 選擇統計銀行（008 一天重置 / 009 一週重置）', stBank8Tag: '一天重置', stBank9Tag: '一週重置',
@@ -1295,7 +1309,9 @@
         fPrefixTitle: '1. 选择前缀 (Bank 001, 006-9 或 &)', fCatTitle: '搜索目标',
         fCatTile: '资源田 (tile)', fCatMonster: '魔物 (monster)', fCatNest: '巢穴 (nest)',
         fScopeTitle: '搜索范围', fScopeLocal: '我附近 (local)', fScopeBot: '机器人附近',
-        fTypeTitle: '2. 资源田类型', fMonsterTitle: '2. 选择魔物', fLvTitle: '3. 等级 (level)', fLvLockHint: '仅限 LV1',
+        fTypeTitle: '2. 资源田类型', fMonsterTitle: '2. 魔物分类与选择',
+        mGroupNormal: '一般魔物', mGroupSpecial: '特殊魔物', mGroupResource: '资源魔物',
+        fLvTitle: '3. 等级 (level)', fLvLockHint: '仅限 LV1',
         fExtrasTitle: '4. 发送与笔数', fChatLabel: '发送到聊天频道 (chat)', fChatNote: '未勾选改寄信',
         fUseCountLabel: '指定笔数 (1-15)', fOutTitle: '5. 生成搜索指令',
         stPrefixTitle: '1. 选择统计银行（008 一天重置 / 009 一周重置）', stBank8Tag: '一天重置', stBank9Tag: '一周重置',
@@ -1354,7 +1370,9 @@
         fPrefixTitle: '1. Select Prefix (Bank 001, 006-9 or &)', fCatTitle: 'Search Target',
         fCatTile: 'Tile (tile)', fCatMonster: 'Monster (monster)', fCatNest: 'Nest (nest)',
         fScopeTitle: 'Search Scope', fScopeLocal: 'Near Me (local)', fScopeBot: 'Near Bot',
-        fTypeTitle: '2. Tile Type', fMonsterTitle: '2. Select Monster', fLvTitle: '3. Level', fLvLockHint: 'LV1 Only',
+        fTypeTitle: '2. Tile Type', fMonsterTitle: '2. Monster Category & Selection',
+        mGroupNormal: 'Normal', mGroupSpecial: 'Special', mGroupResource: 'Resource',
+        fLvTitle: '3. Level', fLvLockHint: 'LV1 Only',
         fExtrasTitle: '4. Delivery & Count', fChatLabel: 'Send to Chat (chat)', fChatNote: 'Uncheck for mail',
         fUseCountLabel: 'Result Count (1-15)', fOutTitle: '5. Generated Search Commands',
         stPrefixTitle: '1. Select Stats Bank (008 Daily / 009 Weekly)', stBank8Tag: 'Daily Reset', stBank9Tag: 'Weekly Reset',
@@ -1413,6 +1431,7 @@
       fTypeRadios: Array.from(document.querySelectorAll('input[name="fType"]')),
       fTypeSpans: Array.from(document.querySelectorAll('[data-tile-type]')),
       fMonsterCard: document.getElementById('fMonsterCard'),
+      fMonsterGroupRadios: Array.from(document.querySelectorAll('input[name="fMonsterGroup"]')),
       fMonsterGrid: document.getElementById('fMonsterGrid'),
       fMonsterCmdPreview: document.getElementById('t_fMonsterCmdPreview'),
       fLvRadios: Array.from(document.querySelectorAll('input[name="fLv"]')),
@@ -1513,11 +1532,21 @@
       Object.entries(map).forEach(([id, txt]) => setTabLabel(document.getElementById(id), txt));
     }
 
-    function renderMonsterRadios() {
-      dom.fMonsterGrid.innerHTML = MONSTERS.map((m, idx) => `
+    const getMonsterRadios = () => Array.from(document.querySelectorAll('input[name="fMonster"]'));
+    const getRows = () => Array.from(dom.rssList.querySelectorAll('.rss-row'));
+
+    function renderMonsterRadios(group = 'normal', selectedId = null) {
+      const filtered = MONSTERS.filter(m => m.group === group);
+      const list = filtered.length ? filtered : MONSTERS.filter(m => m.group === 'normal');
+      const prop = currentLang === 'en' ? 'en' : (currentLang === 'zh-CN' ? 'sc' : 'tw');
+      const activeId = selectedId && list.some(m => m.id === selectedId)
+        ? selectedId
+        : (list.find(m => m.id === '1') || list[0]).id;
+
+      dom.fMonsterGrid.innerHTML = list.map(m => `
         <label class="monster-radio-item" title="${m.cn}">
-          <input type="radio" name="fMonster" value="${m.id}" ${idx === 1 ? 'checked' : ''}>
-          <span class="monster-radio-label" data-id="${m.id}">${m.tw}</span>
+          <input type="radio" name="fMonster" value="${m.id}" ${m.id === activeId ? 'checked' : ''}>
+          <span class="monster-radio-label" data-id="${m.id}">${m[prop]}</span>
         </label>
       `).join('');
     }
@@ -1563,9 +1592,6 @@
         if (TILE_TYPE_LABELS[key]) span.textContent = TILE_TYPE_LABELS[key][prop];
       });
     }
-
-    const getMonsterRadios = () => Array.from(document.querySelectorAll('input[name="fMonster"]'));
-    const getRows = () => Array.from(dom.rssList.querySelectorAll('.rss-row'));
 
     function formatAmount(rawVal) {
       const num = parseFloat(rawVal);
@@ -1621,8 +1647,9 @@
         t_fPrefixTitle: dict.fPrefixTitle, t_fCatTitle: dict.fCatTitle,
         t_fCatTile: dict.fCatTile, t_fCatMonster: dict.fCatMonster, t_fCatNest: dict.fCatNest,
         t_fScopeTitle: dict.fScopeTitle, t_fScopeLocal: dict.fScopeLocal, t_fScopeBot: dict.fScopeBot,
-        t_fTypeTitle: dict.fTypeTitle, t_fMonsterTitle: dict.fMonsterTitle, t_fLvTitle: dict.fLvTitle,
-        t_fLvLockHint: dict.fLvLockHint, t_fExtrasTitle: dict.fExtrasTitle,
+        t_fTypeTitle: dict.fTypeTitle, t_fMonsterTitle: dict.fMonsterTitle,
+        t_mGroupNormal: dict.mGroupNormal, t_mGroupSpecial: dict.mGroupSpecial, t_mGroupResource: dict.mGroupResource,
+        t_fLvTitle: dict.fLvTitle, t_fLvLockHint: dict.fLvLockHint, t_fExtrasTitle: dict.fExtrasTitle,
         t_fChatLabel: dict.fChatLabel, t_fChatNote: dict.fChatNote, t_fUseCountLabel: dict.fUseCountLabel,
         t_fOutTitle: dict.fOutTitle,
         t_stPrefixTitle: dict.stPrefixTitle, t_stBank8Tag: dict.stBank8Tag, t_stBank9Tag: dict.stBank9Tag,
@@ -1697,6 +1724,7 @@
           fCat: (dom.fCatRadios.find(r => r.checked) || {}).value || 'tile',
           fScope: (dom.fScopeRadios.find(r => r.checked) || {}).value || 'local',
           fType: (dom.fTypeRadios.find(r => r.checked) || {}).value || 'food',
+          fMonsterGroup: (dom.fMonsterGroupRadios.find(r => r.checked) || {}).value || 'normal',
           fMonster: (getMonsterRadios().find(r => r.checked) || {}).value || '1',
           fLv: (dom.fLvRadios.find(r => r.checked) || {}).value || '4',
           fChat: dom.fChatChk.checked,
@@ -1760,7 +1788,11 @@
         if (s.fCat) setRadioByValue(dom.fCatRadios, s.fCat);
         if (s.fScope) setRadioByValue(dom.fScopeRadios, s.fScope);
         if (s.fType) setRadioByValue(dom.fTypeRadios, s.fType);
-        if (s.fMonster) setRadioByValue(getMonsterRadios(), s.fMonster);
+
+        const groupVal = ['normal', 'special', 'resource'].includes(s.fMonsterGroup) ? s.fMonsterGroup : 'normal';
+        setRadioByValue(dom.fMonsterGroupRadios, groupVal);
+        renderMonsterRadios(groupVal, s.fMonster || null);
+
         if (s.fLv) setRadioByValue(dom.fLvRadios, s.fLv);
         if (typeof s.fChat === 'boolean') dom.fChatChk.checked = s.fChat;
         if (typeof s.fUseCount === 'boolean') dom.fUseCountChk.checked = s.fUseCount;
@@ -1985,7 +2017,6 @@
       dom.bcLineCount.textContent = I18N[currentLang].singleLineCount;
     }
 
-    // 指令中的 Type 固定為簡體中文
     function syncTitleCommands() {
       const prefix = (dom.tiPrefixRadios.find(r => r.checked) || {}).value || '&';
       const isAdd = ((dom.tiActRadios.find(r => r.checked) || {}).value || 'add') === 'add';
@@ -2107,6 +2138,11 @@
        ...dom.bcArenaActRadios, dom.bcCaForceChk, dom.bcPosChatChk,
        ...dom.tiPrefixRadios, ...dom.tiActRadios].forEach(el => el.addEventListener('change', syncAll));
 
+      dom.fMonsterGroupRadios.forEach(radio => radio.addEventListener('change', () => {
+        renderMonsterRadios(radio.value);
+        syncAll();
+      }));
+
       dom.fMonsterGrid.addEventListener('change', syncAll);
 
       [dom.playerInput, dom.qPlayerInput, dom.fCountInput, dom.stPlayerInput,
@@ -2151,7 +2187,7 @@
       dom.tiCopyBtn.addEventListener('click', () => triggerCopy(dom.tiOutputBox.value, dom.tiCopyBtn, 'ti'));
     }
 
-    renderMonsterRadios();
+    renderMonsterRadios('normal');
     renderTitleChips();
     loadState();
     applyLanguage(currentLang);
