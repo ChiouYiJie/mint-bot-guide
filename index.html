@@ -649,7 +649,7 @@
         <li id="t_guide1">餘額查詢：<span class="code-inline">bal</span> 查自身、<span class="code-inline">adminbal</span> 查銀行（可加 <span class="code-inline">chat</span>）、<span class="code-inline">adminbal player_name</span> 查玩家。</li>
         <li id="t_guide2">禮物統計（打怪與買禮包）：<span class="code-inline">008</span> 一天重置、<span class="code-inline">009</span> 一週重置；支援 <span class="code-inline">stats</span>、<span class="code-inline">stats all</span>、<span class="code-inline">pstats &lt;player&gt;</span>。</li>
         <li id="t_guide3">操控銀行：支援傳送、換盟、特殊戰場與多選銀行 <span class="code-inline">pos</span>（可加 <span class="code-inline">chat</span>）。</li>
-        <li id="t_guide4">頭銜管理：<span class="code-inline">addtitle Player_name Type</span> 與 <span class="code-inline">deltitle Type</span>，指令 <span class="code-inline">Type</span> 固定簡體中文；參考圖放 <span class="code-inline">assets/titles.png</span>。</li>
+        <li id="t_guide4">頭銜管理：<span class="code-inline">addtitle Player_name Type</span> 與 <span class="code-inline">deltitle Type</span>，指令 <span class="code-inline">Type</span> 固定簡體中文；參考圖放 <span class="code-inline">assets/titles-tw.png</span>。</li>
       </ul>
     </div>
   </section>
@@ -1109,7 +1109,7 @@
       </div>
 
       <div class="ref-scroll-box" id="tiRefScrollBox">
-        <img id="tiRefImg" src="./assets/titles.png" alt="王國頭銜一覽">
+        <img id="tiRefImg" src="./assets/titles-tw.png" alt="王國頭銜一覽">
         <div class="ref-img-fallback" id="tiRefFallback"></div>
       </div>
 
@@ -1143,7 +1143,7 @@
 
 <script>
   (() => {
-    const STORAGE_KEY = 'mint_bot_cmd_tool_v35';
+    const STORAGE_KEY = 'mint_bot_cmd_tool_v36';
     const STEP_UNIT = 100;
     const MAX_LINES = 5;
     const DEFAULT_PLAYER_NAME = 'Player_Name';
@@ -1235,7 +1235,7 @@
         guide1: '餘額查詢：<span class="code-inline">bal</span> 查自身、<span class="code-inline">adminbal</span> 查銀行（可加 <span class="code-inline">chat</span>）、<span class="code-inline">adminbal player_name</span> 查玩家。',
         guide2: '禮物統計（打怪與買禮包）：<span class="code-inline">008</span> 一天重置、<span class="code-inline">009</span> 一週重置；支援 <span class="code-inline">stats</span>、<span class="code-inline">stats all</span>、<span class="code-inline">pstats &lt;player&gt;</span>。',
         guide3: '操控銀行：支援傳送、換盟、特殊戰場與多選銀行 <span class="code-inline">pos</span>（可加 <span class="code-inline">chat</span>）。',
-        guide4: '頭銜管理：<span class="code-inline">addtitle Player_name Type</span> 與 <span class="code-inline">deltitle Type</span>，指令 <span class="code-inline">Type</span> 固定簡體中文；參考圖放 <span class="code-inline">assets/titles.png</span>。',
+        guide4: '頭銜管理：<span class="code-inline">addtitle Player_name Type</span> 與 <span class="code-inline">deltitle Type</span>，指令 <span class="code-inline">Type</span> 固定簡體中文；參考圖放 <span class="code-inline">assets/titles-tw.png</span>。',
         bankTitle: '1. 選擇銀行前綴 (Bank 001, 006-9)',
         playerTitle: '2. 玩家名稱 (Player Name)', playerPlaceholder: '輸入玩家名稱（空格自動轉 _ ）', previewLabel: '格式化預覽：',
         rssTitle: '3. 資源類型與數量', stepHint: '▲▼ ±100', allLabel: 'All',
@@ -1274,7 +1274,9 @@
         tiPlayerTitle: '4. 玩家名稱 (Player_name)', tiPlayerPlaceholder: '輸入玩家名稱（空格自動轉 _ ）', tiPreviewLabel: '格式化預覽：',
         tiTypeTitle: '5. 頭銜 Type（簡體中文）', tiTypePlaceholder: '輸入簡體中文頭銜名稱',
         tiRefTitle: '3. 頭銜參考圖', tiQuickHint: '點選頭銜填入簡中 Type（藍框正面／紅框負面）：',
-        tiImgFallback: '找不到 <code>assets/titles.png</code>，請將圖檔放至同層 <code>assets/titles.png</code>。',
+        tiImgSrc: './assets/titles-tw.png',
+        tiImgAlt: '王國頭銜一覽（繁體中文）',
+        tiImgFallback: '找不到 <code>assets/titles-tw.png</code>，請將繁中參考圖放至同層 <code>assets/titles-tw.png</code>。',
         tiOutTitle: '6. 生成頭銜指令',
         singleLineCount: '1 / 1 行', lineSuffix: ' 行',
         copyBtn: '一鍵複製指令', copiedBtn: '已複製指令 ✓', copyFail: '複製失敗，請手動複製',
@@ -1296,7 +1298,7 @@
         guide1: '余额查询：<span class="code-inline">bal</span> 查自身、<span class="code-inline">adminbal</span> 查银行（可加 <span class="code-inline">chat</span>）、<span class="code-inline">adminbal player_name</span> 查玩家。',
         guide2: '礼物统计（打怪与买礼包）：<span class="code-inline">008</span> 一天重置、<span class="code-inline">009</span> 一周重置；支持 <span class="code-inline">stats</span>、<span class="code-inline">stats all</span>、<span class="code-inline">pstats &lt;player&gt;</span>。',
         guide3: '操控银行：支持传送、换盟、特殊战场与多选银行 <span class="code-inline">pos</span>（可加 <span class="code-inline">chat</span>）。',
-        guide4: '头衔管理：<span class="code-inline">addtitle Player_name Type</span> 与 <span class="code-inline">deltitle Type</span>，指令 <span class="code-inline">Type</span> 固定简体中文；参考图放 <span class="code-inline">assets/titles.png</span>。',
+        guide4: '头衔管理：<span class="code-inline">addtitle Player_name Type</span> 与 <span class="code-inline">deltitle Type</span>，指令 <span class="code-inline">Type</span> 固定简体中文；参考图放 <span class="code-inline">assets/titles-cn.png</span>。',
         bankTitle: '1. 选择银行前缀 (Bank 001, 006-9)',
         playerTitle: '2. 玩家名称 (Player Name)', playerPlaceholder: '输入玩家名称（空格自动转 _ ）', previewLabel: '格式化预览：',
         rssTitle: '3. 资源类型与数量', stepHint: '▲▼ ±100', allLabel: 'All',
@@ -1335,7 +1337,9 @@
         tiPlayerTitle: '4. 玩家名称 (Player_name)', tiPlayerPlaceholder: '输入玩家名称（空格自动转 _ ）', tiPreviewLabel: '格式化预览：',
         tiTypeTitle: '5. 头衔 Type（简体中文）', tiTypePlaceholder: '输入简体中文头衔名称',
         tiRefTitle: '3. 头衔参考图', tiQuickHint: '点选头衔填入简中 Type（蓝框正面／红框负面）：',
-        tiImgFallback: '找不到 <code>assets/titles.png</code>，请将图档放至同层 <code>assets/titles.png</code>。',
+        tiImgSrc: './assets/titles-cn.png',
+        tiImgAlt: '王国头衔一览（简体中文）',
+        tiImgFallback: '找不到 <code>assets/titles-cn.png</code>，请将简中参考图放至同层 <code>assets/titles-cn.png</code>。',
         tiOutTitle: '6. 生成头衔指令',
         singleLineCount: '1 / 1 行', lineSuffix: ' 行',
         copyBtn: '一键复制指令', copiedBtn: '已复制指令 ✓', copyFail: '复制失败，请手动复制',
@@ -1357,7 +1361,7 @@
         guide1: 'Balance: <span class="code-inline">bal</span> for self, <span class="code-inline">adminbal</span> for bank (optional <span class="code-inline">chat</span>), <span class="code-inline">adminbal player_name</span> for player.',
         guide2: 'Gift stats (hunts &amp; purchases): <span class="code-inline">008</span> daily reset, <span class="code-inline">009</span> weekly reset; <span class="code-inline">stats</span>, <span class="code-inline">stats all</span>, <span class="code-inline">pstats &lt;player&gt;</span>.',
         guide3: 'Bank Control: Relocate, Guild, Special Arena, and multi-bank <span class="code-inline">pos</span> (optional <span class="code-inline">chat</span>).',
-        guide4: 'Titles: <span class="code-inline">addtitle Player_name Type</span> &amp; <span class="code-inline">deltitle Type</span> with Simplified Chinese <span class="code-inline">Type</span>; save image at <span class="code-inline">assets/titles.png</span>.',
+        guide4: 'Titles: <span class="code-inline">addtitle Player_name Type</span> &amp; <span class="code-inline">deltitle Type</span> with Simplified Chinese <span class="code-inline">Type</span>; save image at <span class="code-inline">assets/titles-en.png</span>.',
         bankTitle: '1. Select Bank Prefix (Bank 001, 006-9)',
         playerTitle: '2. Player Name', playerPlaceholder: 'Enter player name (spaces become _ )', previewLabel: 'Formatted: ',
         rssTitle: '3. Resource Type & Amount', stepHint: '▲▼ ±100', allLabel: 'All',
@@ -1396,7 +1400,9 @@
         tiPlayerTitle: '4. Player Name (Player_name)', tiPlayerPlaceholder: 'Enter player name (spaces become _ )', tiPreviewLabel: 'Formatted: ',
         tiTypeTitle: '5. Title Type (Simplified Chinese)', tiTypePlaceholder: 'Enter Simplified Chinese title',
         tiRefTitle: '3. Title Reference Chart', tiQuickHint: 'Tap to fill Simplified Chinese Type (blue = buff / red = debuff):',
-        tiImgFallback: '<code>assets/titles.png</code> not found. Place image at <code>assets/titles.png</code> next to <code>index.html</code>.',
+        tiImgSrc: './assets/titles-en.png',
+        tiImgAlt: 'Kingdom Titles Reference (English)',
+        tiImgFallback: '<code>assets/titles-en.png</code> not found. Place image at <code>assets/titles-en.png</code> next to <code>index.html</code>.',
         tiOutTitle: '6. Generated Title Command',
         singleLineCount: '1 / 1 行', lineSuffix: ' 行',
         copyBtn: 'Copy Command', copiedBtn: 'Copied ✓', copyFail: 'Copy failed',
@@ -1577,6 +1583,15 @@
       });
     }
 
+    function updateTitleReferenceImage(lang) {
+      const dict = I18N[lang] || I18N['zh-TW'];
+      dom.tiRefFallback.innerHTML = dict.tiImgFallback;
+      dom.tiRefImg.alt = dict.tiImgAlt;
+      dom.tiRefImg.style.display = 'none';
+      dom.tiRefFallback.style.display = 'none';
+      dom.tiRefImg.src = dict.tiImgSrc;
+    }
+
     function updateMonsterLabels(lang) {
       const prop = lang === 'en' ? 'en' : (lang === 'zh-CN' ? 'sc' : 'tw');
       dom.fMonsterGrid.querySelectorAll('.monster-radio-label').forEach(span => {
@@ -1680,7 +1695,6 @@
       document.getElementById('t_guide3').innerHTML = dict.guide3;
       document.getElementById('t_guide4').innerHTML = dict.guide4;
       document.getElementById('t_stMailHint').innerHTML = dict.stMailHint;
-      dom.tiRefFallback.innerHTML = dict.tiImgFallback;
 
       dom.playerInput.placeholder = dict.playerPlaceholder;
       dom.qPlayerInput.placeholder = dict.qPlayerPlaceholder;
@@ -1692,6 +1706,7 @@
       updateTileTypeLabels(currentLang);
       updateMonsterLabels(currentLang);
       updateTitleChipTexts(currentLang);
+      updateTitleReferenceImage(currentLang);
       refreshTabLabels();
 
       [dom.copyBtn, dom.qCopyBtn, dom.fCopyBtn, dom.stCopyBtn, dom.bcCopyBtn, dom.tiCopyBtn].forEach(btn => {
