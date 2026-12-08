@@ -434,6 +434,7 @@
     }
 
     .option-row { display: flex; align-items: center; justify-content: space-between; padding: 6px 0; gap: 10px; }
+    .option-row.disabled { opacity: 0.55; }
     .option-note { font-size: 12px; color: #8f959e; text-align: right; }
     .count-row {
       display: flex;
@@ -636,7 +637,7 @@
         <button type="button" class="menu-item" data-jump="title">
           <div>
             <div class="menu-item-title" id="t_menuTitleMgr">7. 頭銜管理 (addtitle / deltitle)</div>
-            <div class="menu-item-desc" id="t_menuTitleMgrDesc">新增或移除頭銜（Type 固定簡體中文）</div>
+            <div class="menu-item-desc" id="t_menuTitleMgrDesc">新增或移除頭銜（Type 固定簡體中文，預設銀行 9）</div>
           </div>
           <span class="menu-badge" id="t_badgeReady6">可用</span>
         </button>
@@ -648,8 +649,8 @@
       <ul class="guide-list">
         <li id="t_guide1">餘額查詢：<span class="code-inline">bal</span> 查自身、<span class="code-inline">adminbal</span> 查銀行（可加 <span class="code-inline">chat</span>）、<span class="code-inline">adminbal player_name</span> 查玩家。</li>
         <li id="t_guide2">禮物統計（打怪與買禮包）：<span class="code-inline">008</span> 一天重置、<span class="code-inline">009</span> 一週重置；支援 <span class="code-inline">stats</span>、<span class="code-inline">stats all</span>、<span class="code-inline">pstats &lt;player&gt;</span>。</li>
-        <li id="t_guide3">操控銀行：支援傳送、換盟、特殊戰場與多選銀行 <span class="code-inline">pos</span>（可加 <span class="code-inline">chat</span>）。</li>
-        <li id="t_guide4">頭銜管理：<span class="code-inline">addtitle Player_name Type</span> 與 <span class="code-inline">deltitle Type</span>，指令 <span class="code-inline">Type</span> 固定簡體中文；參考圖放 <span class="code-inline">assets/titles-tw.png</span>。</li>
+        <li id="t_guide3">操控銀行：支援傳送（隨機可勾選「報位置」帶出 <span class="code-inline">9pos chat</span>）、換盟、特殊戰場與多選銀行 <span class="code-inline">pos</span>（可加 <span class="code-inline">chat</span>）。</li>
+        <li id="t_guide4">頭銜管理：<span class="code-inline">addtitle Player_name Type</span> 與 <span class="code-inline">deltitle Type</span>，預設前綴 <span class="code-inline">009</span>、指令 <span class="code-inline">Type</span> 固定簡體中文；參考圖放 <span class="code-inline">assets/titles-tw.png</span>。</li>
       </ul>
     </div>
   </section>
@@ -987,6 +988,11 @@
         <label class="mode-item"><input type="radio" name="bcReloMode" value="copy"><span class="mode-label" id="t_bcReloCopy">複製座標</span></label>
       </div>
 
+      <div class="count-row" id="bcRandPosRow">
+        <label class="chk-label"><input type="checkbox" id="bcRandPosChk" checked><span id="t_bcRandPosLabel">報位置 (9pos chat)</span></label>
+        <span class="option-note" id="t_bcRandPosNote">勾選後第二行加 9pos chat</span>
+      </div>
+
       <div id="bcXyBox" style="display:none;margin-top:10px;">
         <div class="coord-xy-row">
           <div>
@@ -1086,12 +1092,12 @@
     <div class="card">
       <div class="section-title" id="t_tiPrefixTitle">1. 選擇前綴 (Bank 001, 006-9 或 &amp;)</div>
       <div class="prefix-6-group" id="tiPrefixGroup">
-        <label class="bank-item"><input type="radio" name="tiPrefix" value="&" checked><span class="bank-label">&amp;</span></label>
+        <label class="bank-item"><input type="radio" name="tiPrefix" value="&"><span class="bank-label">&amp;</span></label>
         <label class="bank-item"><input type="radio" name="tiPrefix" value="1"><span class="bank-label">001</span></label>
         <label class="bank-item"><input type="radio" name="tiPrefix" value="6"><span class="bank-label">006</span></label>
         <label class="bank-item"><input type="radio" name="tiPrefix" value="7"><span class="bank-label">007</span></label>
         <label class="bank-item"><input type="radio" name="tiPrefix" value="8"><span class="bank-label">008</span></label>
-        <label class="bank-item"><input type="radio" name="tiPrefix" value="9"><span class="bank-label">009</span></label>
+        <label class="bank-item"><input type="radio" name="tiPrefix" value="9" checked><span class="bank-label">009</span></label>
       </div>
 
       <div style="margin-top:10px;padding-top:10px;border-top:1px dashed #f0f1f2;">
@@ -1126,7 +1132,7 @@
 
       <div id="tiTypeWrap" style="margin-top:10px;padding-top:10px;border-top:1px dashed #f0f1f2;">
         <div class="section-title" id="t_tiTypeTitle">5. 頭銜 Type（簡體中文）</div>
-        <input type="text" id="tiTypeInput" class="text-input" value="国王礼官" placeholder="輸入簡體中文頭銜名稱" autocomplete="off">
+        <input type="text" id="tiTypeInput" class="text-input" value="银行9" placeholder="輸入簡體中文頭銜名稱" autocomplete="off">
       </div>
     </div>
 
@@ -1143,13 +1149,14 @@
 
 <script>
   (() => {
-    const STORAGE_KEY = 'mint_bot_cmd_tool_v37';
+    const STORAGE_KEY = 'mint_bot_cmd_tool_v38';
     const STEP_UNIT = 100;
     const MAX_LINES = 5;
     const DEFAULT_PLAYER_NAME = 'Player_Name';
-    const DEFAULT_TITLE_CN = '国王礼官';
+    const DEFAULT_TITLE_CN = '银行9';
 
     const TITLE_LIST = [
+      { cn: '银行9', tw: '銀行9', en: 'Bank 9', debuff: false },
       { cn: '国王礼官', tw: '國王禮官', en: 'Overlord Regent', debuff: false },
       { cn: '王后', tw: '王后', en: 'Queen', debuff: false },
       { cn: '将军', tw: '將軍', en: 'General', debuff: false },
@@ -1229,13 +1236,13 @@
         menuFindTitle: '4. 搜尋指令 (findtile / monster / nest)', menuFindDesc: 'Bank 001、006-9 與 & 前綴',
         menuStatsTitle: '5. 禮物統計 (stats / pstats)', menuStatsDesc: '008 一天重置 / 009 一週重置',
         menuBankctlTitle: '6. 操控銀行', menuBankctlDesc: '傳送、換盟、特殊戰場、位置 (pos)',
-        menuTitleMgr: '7. 頭銜管理 (addtitle / deltitle)', menuTitleMgrDesc: '新增或移除頭銜（Type 固定簡體中文）',
+        menuTitleMgr: '7. 頭銜管理 (addtitle / deltitle)', menuTitleMgrDesc: '新增或移除頭銜（Type 固定簡體中文，預設銀行 9）',
         badgeReady: '可用',
         guideCardTitle: '使用說明',
         guide1: '餘額查詢：<span class="code-inline">bal</span> 查自身、<span class="code-inline">adminbal</span> 查銀行（可加 <span class="code-inline">chat</span>）、<span class="code-inline">adminbal player_name</span> 查玩家。',
         guide2: '禮物統計（打怪與買禮包）：<span class="code-inline">008</span> 一天重置、<span class="code-inline">009</span> 一週重置；支援 <span class="code-inline">stats</span>、<span class="code-inline">stats all</span>、<span class="code-inline">pstats &lt;player&gt;</span>。',
-        guide3: '操控銀行：支援傳送、換盟、特殊戰場與多選銀行 <span class="code-inline">pos</span>（可加 <span class="code-inline">chat</span>）。',
-        guide4: '頭銜管理：<span class="code-inline">addtitle Player_name Type</span> 與 <span class="code-inline">deltitle Type</span>，指令 <span class="code-inline">Type</span> 固定簡體中文；參考圖放 <span class="code-inline">assets/titles-tw.png</span>。',
+        guide3: '操控銀行：支援傳送（隨機可勾選「報位置」帶出 <span class="code-inline">9pos chat</span>）、換盟、特殊戰場與多選銀行 <span class="code-inline">pos</span>（可加 <span class="code-inline">chat</span>）。',
+        guide4: '頭銜管理：<span class="code-inline">addtitle Player_name Type</span> 與 <span class="code-inline">deltitle Type</span>，預設前綴 <span class="code-inline">009</span>、指令 <span class="code-inline">Type</span> 固定簡體中文；參考圖放 <span class="code-inline">assets/titles-tw.png</span>。',
         bankTitle: '1. 選擇銀行前綴 (Bank 001, 006-9)',
         playerTitle: '2. 玩家名稱 (Player Name)', playerPlaceholder: '輸入玩家名稱（空格自動轉 _ ）', previewLabel: '格式化預覽：',
         rssTitle: '3. 資源類型與數量', stepHint: '▲▼ ±100', allLabel: 'All',
@@ -1261,6 +1268,7 @@
         bcPrefixTitle: '1. 選擇銀行前綴 (Bank 001, 006-9)', bcMultiHint: '可多選', bcSectionTitle: '2. 選擇操作',
         bcSecRelocate: '傳送', bcSecGuild: '換盟', bcSecArena: '特殊戰場', bcSecPos: '位置',
         bcRelocateTitle: '3. 傳送 (relocate)', bcReloRand: '隨機 (rand)', bcReloXy: '座標 (X Y)', bcReloCopy: '複製座標',
+        bcRandPosLabel: '報位置 (9pos chat)', bcRandPosNote: '勾選後第二行加 9pos chat',
         bcClipLabel: '遊戲內複製座標', bcPasteClipBtn: '讀取剪貼簿',
         bcGuildTitle: '3. 換盟 (guild <tag>)', bcGuildPlaceholder: '聯盟縮寫（區分大小寫，如 52A）',
         bcGuildWarn: '⚠️ 銀行不可為盟主；縮寫須完全相符含大小寫。',
@@ -1292,13 +1300,13 @@
         menuFindTitle: '4. 搜索指令 (findtile / monster / nest)', menuFindDesc: 'Bank 001、006-9 与 & 前缀',
         menuStatsTitle: '5. 礼物统计 (stats / pstats)', menuStatsDesc: '008 一天重置 / 009 一周重置',
         menuBankctlTitle: '6. 操控银行', menuBankctlDesc: '传送、换盟、特殊战场、位置 (pos)',
-        menuTitleMgr: '7. 头衔管理 (addtitle / deltitle)', menuTitleMgrDesc: '新增或移除头衔（Type 固定简体中文）',
+        menuTitleMgr: '7. 头衔管理 (addtitle / deltitle)', menuTitleMgrDesc: '新增或移除头衔（Type 固定简体中文，默认银行 9）',
         badgeReady: '可用',
         guideCardTitle: '使用说明',
         guide1: '余额查询：<span class="code-inline">bal</span> 查自身、<span class="code-inline">adminbal</span> 查银行（可加 <span class="code-inline">chat</span>）、<span class="code-inline">adminbal player_name</span> 查玩家。',
         guide2: '礼物统计（打怪与买礼包）：<span class="code-inline">008</span> 一天重置、<span class="code-inline">009</span> 一周重置；支持 <span class="code-inline">stats</span>、<span class="code-inline">stats all</span>、<span class="code-inline">pstats &lt;player&gt;</span>。',
-        guide3: '操控银行：支持传送、换盟、特殊战场与多选银行 <span class="code-inline">pos</span>（可加 <span class="code-inline">chat</span>）。',
-        guide4: '头衔管理：<span class="code-inline">addtitle Player_name Type</span> 与 <span class="code-inline">deltitle Type</span>，指令 <span class="code-inline">Type</span> 固定简体中文；参考图放 <span class="code-inline">assets/titles-cn.png</span>。',
+        guide3: '操控银行：支持传送（随机可勾选“报位置”带出 <span class="code-inline">9pos chat</span>）、换盟、特殊战场与多选银行 <span class="code-inline">pos</span>（可加 <span class="code-inline">chat</span>）。',
+        guide4: '头衔管理：<span class="code-inline">addtitle Player_name Type</span> 与 <span class="code-inline">deltitle Type</span>，默认前缀 <span class="code-inline">009</span>、指令 <span class="code-inline">Type</span> 固定简体中文；参考图放 <span class="code-inline">assets/titles-cn.png</span>。',
         bankTitle: '1. 选择银行前缀 (Bank 001, 006-9)',
         playerTitle: '2. 玩家名称 (Player Name)', playerPlaceholder: '输入玩家名称（空格自动转 _ ）', previewLabel: '格式化预览：',
         rssTitle: '3. 资源类型与数量', stepHint: '▲▼ ±100', allLabel: 'All',
@@ -1324,6 +1332,7 @@
         bcPrefixTitle: '1. 选择银行前缀 (Bank 001, 006-9)', bcMultiHint: '可多选', bcSectionTitle: '2. 选择操作',
         bcSecRelocate: '传送', bcSecGuild: '换盟', bcSecArena: '特殊战场', bcSecPos: '位置',
         bcRelocateTitle: '3. 传送 (relocate)', bcReloRand: '随机 (rand)', bcReloXy: '坐标 (X Y)', bcReloCopy: '复制坐标',
+        bcRandPosLabel: '报位置 (9pos chat)', bcRandPosNote: '勾选后第二行加 9pos chat',
         bcClipLabel: '游戏内复制坐标', bcPasteClipBtn: '读取剪贴簿',
         bcGuildTitle: '3. 换盟 (guild <tag>)', bcGuildPlaceholder: '联盟缩写（区分大小写，如 52A）',
         bcGuildWarn: '⚠️ 银行不可为盟主；缩写须完全相符含大小写。',
@@ -1355,13 +1364,13 @@
         menuFindTitle: '4. Search (findtile / monster / nest)', menuFindDesc: 'Bank 001, 006-9 & & prefixes',
         menuStatsTitle: '5. Gift Stats (stats / pstats)', menuStatsDesc: '008 Daily Reset / 009 Weekly Reset',
         menuBankctlTitle: '6. Bank Control', menuBankctlDesc: 'Relocate, Guild, Special Arena, Position (pos)',
-        menuTitleMgr: '7. Title Management (addtitle / deltitle)', menuTitleMgrDesc: 'Grant or remove titles (Type fixed to Simplified Chinese)',
+        menuTitleMgr: '7. Title Management (addtitle / deltitle)', menuTitleMgrDesc: 'Grant or remove titles (Type fixed to Simplified Chinese, default Bank 9)',
         badgeReady: 'Ready',
         guideCardTitle: 'How to Use',
         guide1: 'Balance: <span class="code-inline">bal</span> for self, <span class="code-inline">adminbal</span> for bank (optional <span class="code-inline">chat</span>), <span class="code-inline">adminbal player_name</span> for player.',
         guide2: 'Gift stats (hunts &amp; purchases): <span class="code-inline">008</span> daily reset, <span class="code-inline">009</span> weekly reset; <span class="code-inline">stats</span>, <span class="code-inline">stats all</span>, <span class="code-inline">pstats &lt;player&gt;</span>.',
-        guide3: 'Bank Control: Relocate, Guild, Special Arena, and multi-bank <span class="code-inline">pos</span> (optional <span class="code-inline">chat</span>).',
-        guide4: 'Titles: <span class="code-inline">addtitle Player_name Type</span> &amp; <span class="code-inline">deltitle Type</span> with Simplified Chinese <span class="code-inline">Type</span>; save image at <span class="code-inline">assets/titles-en.png</span>.',
+        guide3: 'Bank Control: Relocate (random can include <span class="code-inline">9pos chat</span>), Guild, Special Arena, and multi-bank <span class="code-inline">pos</span> (optional <span class="code-inline">chat</span>).',
+        guide4: 'Titles: <span class="code-inline">addtitle Player_name Type</span> &amp; <span class="code-inline">deltitle Type</span> (default <span class="code-inline">009</span>, Simplified Chinese <span class="code-inline">Type</span>); save image at <span class="code-inline">assets/titles-en.png</span>.',
         bankTitle: '1. Select Bank Prefix (Bank 001, 006-9)',
         playerTitle: '2. Player Name', playerPlaceholder: 'Enter player name (spaces become _ )', previewLabel: 'Formatted: ',
         rssTitle: '3. Resource Type & Amount', stepHint: '▲▼ ±100', allLabel: 'All',
@@ -1387,6 +1396,7 @@
         bcPrefixTitle: '1. Select Bank Prefix (Bank 001, 006-9)', bcMultiHint: 'Multi-select', bcSectionTitle: '2. Select Action',
         bcSecRelocate: 'Relocate', bcSecGuild: 'Guild', bcSecArena: 'Special Arena', bcSecPos: 'Position',
         bcRelocateTitle: '3. Relocate (relocate)', bcReloRand: 'Random (rand)', bcReloXy: 'Coords (X Y)', bcReloCopy: 'Copied Coords',
+        bcRandPosLabel: 'Report Pos (9pos chat)', bcRandPosNote: 'Adds 9pos chat on line 2',
         bcClipLabel: 'In-game copied coords', bcPasteClipBtn: 'Read Clipboard',
         bcGuildTitle: '3. Guild Swap (guild <tag>)', bcGuildPlaceholder: 'Guild tag (case-sensitive, e.g. 52A)',
         bcGuildWarn: '⚠️ Bank cannot be guild leader; tag must match case.',
@@ -1471,6 +1481,8 @@
       bcPosCard: document.getElementById('bcPosCard'),
       bcPosChatChk: document.getElementById('bcPosChatChk'),
       bcReloModeRadios: Array.from(document.querySelectorAll('input[name="bcReloMode"]')),
+      bcRandPosRow: document.getElementById('bcRandPosRow'),
+      bcRandPosChk: document.getElementById('bcRandPosChk'),
       bcXyBox: document.getElementById('bcXyBox'),
       bcCoordX: document.getElementById('bcCoordX'),
       bcCoordY: document.getElementById('bcCoordY'),
@@ -1674,6 +1686,7 @@
         t_bcPrefixTitle: dict.bcPrefixTitle, t_bcMultiHint: dict.bcMultiHint, t_bcSectionTitle: dict.bcSectionTitle,
         t_bcSecRelocate: dict.bcSecRelocate, t_bcSecGuild: dict.bcSecGuild, t_bcSecArena: dict.bcSecArena, t_bcSecPos: dict.bcSecPos,
         t_bcRelocateTitle: dict.bcRelocateTitle, t_bcReloRand: dict.bcReloRand, t_bcReloXy: dict.bcReloXy, t_bcReloCopy: dict.bcReloCopy,
+        t_bcRandPosLabel: dict.bcRandPosLabel, t_bcRandPosNote: dict.bcRandPosNote,
         t_bcClipLabel: dict.bcClipLabel, bcPasteClipBtn: dict.bcPasteClipBtn,
         t_bcGuildTitle: dict.bcGuildTitle, t_bcGuildWarn: dict.bcGuildWarn,
         t_bcArenaTitle: dict.bcArenaTitle, arVgTitle: dict.arVgTitle, t_arVgJoin: dict.arVgJoin, t_arVgLeave: dict.arVgLeave,
@@ -1752,6 +1765,7 @@
           bcPosBanks: dom.bcPosBankChks.filter(c => c.checked).map(c => c.value),
           bcSection: (dom.bcSectionRadios.find(r => r.checked) || {}).value || 'relocate',
           bcReloMode: (dom.bcReloModeRadios.find(r => r.checked) || {}).value || 'rand',
+          bcRandPos: dom.bcRandPosChk.checked,
           bcCoordX: dom.bcCoordX.value,
           bcCoordY: dom.bcCoordY.value,
           bcClip: dom.bcClipInput.value,
@@ -1760,7 +1774,7 @@
           bcCaArenaNum: dom.bcCaArenaNum.value,
           bcCaForce: dom.bcCaForceChk.checked,
           bcPosChat: dom.bcPosChatChk.checked,
-          tiPrefix: (dom.tiPrefixRadios.find(r => r.checked) || {}).value || '&',
+          tiPrefix: (dom.tiPrefixRadios.find(r => r.checked) || {}).value || '9',
           tiAct: (dom.tiActRadios.find(r => r.checked) || {}).value || 'add',
           tiPlayerName: dom.tiPlayerInput.value,
           tiType: dom.tiTypeInput.value
@@ -1821,6 +1835,7 @@
         if (Array.isArray(s.bcPosBanks)) dom.bcPosBankChks.forEach(c => { c.checked = s.bcPosBanks.includes(c.value); });
         if (s.bcSection) setRadioByValue(dom.bcSectionRadios, s.bcSection);
         if (s.bcReloMode) setRadioByValue(dom.bcReloModeRadios, s.bcReloMode);
+        if (typeof s.bcRandPos === 'boolean') dom.bcRandPosChk.checked = s.bcRandPos;
         if (s.bcCoordX !== undefined && s.bcCoordX !== '') dom.bcCoordX.value = s.bcCoordX;
         if (s.bcCoordY !== undefined && s.bcCoordY !== '') dom.bcCoordY.value = s.bcCoordY;
         if (typeof s.bcClip === 'string') dom.bcClipInput.value = s.bcClip;
@@ -1996,20 +2011,38 @@
           }
         });
         dom.bcOutputBox.value = lines.join('\n');
+        dom.bcOutputBox.style.minHeight = lines.length > 1 ? '118px' : '74px';
         dom.bcLineCount.textContent = `${lines.length} / ${MAX_LINES}${I18N[currentLang].lineSuffix}`;
         return;
       }
 
-      let singleCmd = '';
       if (section === 'relocate') {
         const reloMode = (dom.bcReloModeRadios.find(r => r.checked) || {}).value || 'rand';
+        const isRand = reloMode === 'rand';
+        dom.bcRandPosChk.disabled = !isRand;
+        dom.bcRandPosRow.classList.toggle('disabled', !isRand);
         dom.bcXyBox.style.display = reloMode === 'xy' ? 'block' : 'none';
         dom.bcCopyCoordBox.style.display = reloMode === 'copy' ? 'block' : 'none';
 
-        if (reloMode === 'rand') singleCmd = `${prefix}relocate rand`;
-        else if (reloMode === 'xy') singleCmd = `${prefix}relocate ${(dom.bcCoordX.value || '200').trim()} ${(dom.bcCoordY.value || '254').trim()}`;
-        else singleCmd = `${prefix}relocate ${(dom.bcClipInput.value || '').trim().replace(/\s+/g, ' ') || '草原 K:1968 X:225 Y:551'}`;
-      } else if (section === 'guild') {
+        const lines = [];
+        if (reloMode === 'rand') {
+          lines.push(`${prefix}relocate rand`);
+          if (dom.bcRandPosChk.checked) lines.push('9pos chat');
+        } else if (reloMode === 'xy') {
+          lines.push(`${prefix}relocate ${(dom.bcCoordX.value || '200').trim()} ${(dom.bcCoordY.value || '254').trim()}`);
+        } else {
+          lines.push(`${prefix}relocate ${(dom.bcClipInput.value || '').trim().replace(/\s+/g, ' ') || '草原 K:1968 X:225 Y:551'}`);
+        }
+
+        dom.bcOutputBox.value = lines.join('\n');
+        dom.bcOutputBox.style.minHeight = lines.length > 1 ? '118px' : '74px';
+        dom.bcLineCount.textContent = `${lines.length} / ${MAX_LINES}${I18N[currentLang].lineSuffix}`;
+        return;
+      }
+
+      dom.bcOutputBox.style.minHeight = '74px';
+      let singleCmd = '';
+      if (section === 'guild') {
         singleCmd = `${prefix}guild ${(dom.bcGuildTag.value || '52A').trim() || '52A'}`;
       } else {
         const arenaAct = (dom.bcArenaActRadios.find(r => r.checked) || {}).value || 'joiningvg';
@@ -2033,7 +2066,7 @@
     }
 
     function syncTitleCommands() {
-      const prefix = (dom.tiPrefixRadios.find(r => r.checked) || {}).value || '&';
+      const prefix = (dom.tiPrefixRadios.find(r => r.checked) || {}).value || '9';
       const isAdd = ((dom.tiActRadios.find(r => r.checked) || {}).value || 'add') === 'add';
       const pName = formatPlayerName(dom.tiPlayerInput.value);
       const tTypeCn = ((dom.tiTypeInput.value || '').trim() || DEFAULT_TITLE_CN).replace(/\s+/g, '_');
@@ -2150,7 +2183,7 @@
        dom.fChatChk, dom.fUseCountChk,
        ...dom.stPrefixRadios, ...dom.stModeRadios,
        ...dom.bcPrefixRadios, ...dom.bcPosBankChks, ...dom.bcSectionRadios, ...dom.bcReloModeRadios,
-       ...dom.bcArenaActRadios, dom.bcCaForceChk, dom.bcPosChatChk,
+       dom.bcRandPosChk, ...dom.bcArenaActRadios, dom.bcCaForceChk, dom.bcPosChatChk,
        ...dom.tiPrefixRadios, ...dom.tiActRadios].forEach(el => el.addEventListener('change', syncAll));
 
       dom.fMonsterGroupRadios.forEach(radio => radio.addEventListener('change', () => {
