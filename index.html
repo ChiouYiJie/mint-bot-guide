@@ -649,7 +649,7 @@
       <ul class="guide-list">
         <li id="t_guide1">餘額查詢：<span class="code-inline">bal</span> 查自身、<span class="code-inline">adminbal</span> 查銀行（可加 <span class="code-inline">chat</span>）、<span class="code-inline">adminbal player_name</span> 查玩家。</li>
         <li id="t_guide2">禮物統計（打怪與買禮包）：<span class="code-inline">008</span> 一天重置、<span class="code-inline">009</span> 一週重置；支援 <span class="code-inline">stats</span>、<span class="code-inline">stats all</span>、<span class="code-inline">pstats &lt;player&gt;</span>。</li>
-        <li id="t_guide3">操控銀行：支援傳送（隨機可勾選「報位置」帶出 <span class="code-inline">9pos chat</span>）、換盟、特殊戰場與多選銀行 <span class="code-inline">pos</span>（可加 <span class="code-inline">chat</span>）。</li>
+        <li id="t_guide3">操控銀行：傳送為單選；換盟、特殊戰場與位置（<span class="code-inline">pos</span>）皆支援多選銀行（最多 5 行），隨機傳送可勾選「報位置」帶出 <span class="code-inline">&lt;前綴&gt;pos chat</span>。</li>
         <li id="t_guide4">頭銜管理：<span class="code-inline">addtitle Player_name Type</span> 與 <span class="code-inline">deltitle Type</span>，預設前綴 <span class="code-inline">009</span>、指令 <span class="code-inline">Type</span> 固定簡體中文；參考圖放 <span class="code-inline">assets/titles-tw.png</span>。</li>
       </ul>
     </div>
@@ -950,7 +950,7 @@
     <div class="card">
       <div class="section-title">
         <span id="t_bcPrefixTitle">1. 選擇銀行前綴 (Bank 001, 006-9)</span>
-        <span style="font-size:12px;color:#07c160;font-weight:600;display:none;" id="t_bcMultiHint">可多選</span>
+        <span style="font-size:12px;color:#07c160;font-weight:600;display:none;" id="t_bcMultiHint">可多選（最多 5 行）</span>
       </div>
 
       <div class="prefix-5-group" id="bcPrefixSingleGroup">
@@ -962,11 +962,11 @@
       </div>
 
       <div class="multi-bank-grid" id="bcPrefixMultiGroup" style="display:none;">
-        <label class="multi-bank-box"><span class="chk-label"><input type="checkbox" class="bc-pos-bank-chk" value="1"><span>Bank 001</span></span><span class="bank-prefix-tag" data-pos-tag="1">1pos</span></label>
-        <label class="multi-bank-box"><span class="chk-label"><input type="checkbox" class="bc-pos-bank-chk" value="6"><span>Bank 006</span></span><span class="bank-prefix-tag" data-pos-tag="6">6pos</span></label>
-        <label class="multi-bank-box"><span class="chk-label"><input type="checkbox" class="bc-pos-bank-chk" value="7"><span>Bank 007</span></span><span class="bank-prefix-tag" data-pos-tag="7">7pos</span></label>
-        <label class="multi-bank-box"><span class="chk-label"><input type="checkbox" class="bc-pos-bank-chk" value="8"><span>Bank 008</span></span><span class="bank-prefix-tag" data-pos-tag="8">8pos</span></label>
-        <label class="multi-bank-box" style="grid-column: span 2;"><span class="chk-label"><input type="checkbox" class="bc-pos-bank-chk" value="9" checked><span>Bank 009</span></span><span class="bank-prefix-tag" data-pos-tag="9">9pos</span></label>
+        <label class="multi-bank-box"><span class="chk-label"><input type="checkbox" class="bc-multi-bank-chk" value="1"><span>Bank 001</span></span><span class="bank-prefix-tag" data-bc-tag="1">1pos chat</span></label>
+        <label class="multi-bank-box"><span class="chk-label"><input type="checkbox" class="bc-multi-bank-chk" value="6"><span>Bank 006</span></span><span class="bank-prefix-tag" data-bc-tag="6">6pos chat</span></label>
+        <label class="multi-bank-box"><span class="chk-label"><input type="checkbox" class="bc-multi-bank-chk" value="7"><span>Bank 007</span></span><span class="bank-prefix-tag" data-bc-tag="7">7pos chat</span></label>
+        <label class="multi-bank-box"><span class="chk-label"><input type="checkbox" class="bc-multi-bank-chk" value="8"><span>Bank 008</span></span><span class="bank-prefix-tag" data-bc-tag="8">8pos chat</span></label>
+        <label class="multi-bank-box" style="grid-column: span 2;"><span class="chk-label"><input type="checkbox" class="bc-multi-bank-chk" value="9" checked><span>Bank 009</span></span><span class="bank-prefix-tag" data-bc-tag="9">9pos chat</span></label>
       </div>
 
       <div style="margin-top:10px;padding-top:10px;border-top:1px dashed #f0f1f2;">
@@ -989,8 +989,8 @@
       </div>
 
       <div class="count-row" id="bcRandPosRow">
-        <label class="chk-label"><input type="checkbox" id="bcRandPosChk" checked><span id="t_bcRandPosLabel">報位置 (9pos chat)</span></label>
-        <span class="option-note" id="t_bcRandPosNote">勾選後第二行加 9pos chat</span>
+        <label class="chk-label"><input type="checkbox" id="bcRandPosChk" checked><span id="t_bcRandPosLabel">報位置 (pos chat)</span></label>
+        <span class="option-note" id="t_bcRandPosNote">勾選後第二行加 pos chat</span>
       </div>
 
       <div id="bcXyBox" style="display:none;margin-top:10px;">
@@ -1081,7 +1081,7 @@
     <div class="card">
       <div class="section-title">
         <span id="t_bcOutTitle">4. 生成指令</span>
-        <span id="bcLineCount">1 / 1 行</span>
+        <span id="bcLineCount">1 / 5 行</span>
       </div>
       <textarea id="bcOutputBox" class="output-area" style="min-height:74px;" readonly></textarea>
       <button id="bcCopyBtn" class="btn-copy">一鍵複製指令</button>
@@ -1132,7 +1132,7 @@
 
       <div id="tiTypeWrap" style="margin-top:10px;padding-top:10px;border-top:1px dashed #f0f1f2;">
         <div class="section-title" id="t_tiTypeTitle">5. 頭銜 Type（簡體中文）</div>
-        <input type="text" id="tiTypeInput" class="text-input" value="银行9" placeholder="輸入簡體中文頭銜名稱" autocomplete="off">
+        <input type="text" id="tiTypeInput" class="text-input" value="国王礼官" placeholder="輸入簡體中文頭銜名稱" autocomplete="off">
       </div>
     </div>
 
@@ -1149,14 +1149,13 @@
 
 <script>
   (() => {
-    const STORAGE_KEY = 'mint_bot_cmd_tool_v38';
+    const STORAGE_KEY = 'mint_bot_cmd_tool_v41';
     const STEP_UNIT = 100;
     const MAX_LINES = 5;
     const DEFAULT_PLAYER_NAME = 'Player_Name';
-    const DEFAULT_TITLE_CN = '银行9';
+    const DEFAULT_TITLE_CN = '国王礼官';
 
     const TITLE_LIST = [
-      { cn: '银行9', tw: '銀行9', en: 'Bank 9', debuff: false },
       { cn: '国王礼官', tw: '國王禮官', en: 'Overlord Regent', debuff: false },
       { cn: '王后', tw: '王后', en: 'Queen', debuff: false },
       { cn: '将军', tw: '將軍', en: 'General', debuff: false },
@@ -1241,7 +1240,7 @@
         guideCardTitle: '使用說明',
         guide1: '餘額查詢：<span class="code-inline">bal</span> 查自身、<span class="code-inline">adminbal</span> 查銀行（可加 <span class="code-inline">chat</span>）、<span class="code-inline">adminbal player_name</span> 查玩家。',
         guide2: '禮物統計（打怪與買禮包）：<span class="code-inline">008</span> 一天重置、<span class="code-inline">009</span> 一週重置；支援 <span class="code-inline">stats</span>、<span class="code-inline">stats all</span>、<span class="code-inline">pstats &lt;player&gt;</span>。',
-        guide3: '操控銀行：支援傳送（隨機可勾選「報位置」帶出 <span class="code-inline">9pos chat</span>）、換盟、特殊戰場與多選銀行 <span class="code-inline">pos</span>（可加 <span class="code-inline">chat</span>）。',
+        guide3: '操控銀行：傳送為單選；換盟、特殊戰場與位置（<span class="code-inline">pos</span>）皆支援多選銀行（最多 5 行），隨機傳送可勾選「報位置」帶出 <span class="code-inline">&lt;前綴&gt;pos chat</span>。',
         guide4: '頭銜管理：<span class="code-inline">addtitle Player_name Type</span> 與 <span class="code-inline">deltitle Type</span>，預設前綴 <span class="code-inline">009</span>、指令 <span class="code-inline">Type</span> 固定簡體中文；參考圖放 <span class="code-inline">assets/titles-tw.png</span>。',
         bankTitle: '1. 選擇銀行前綴 (Bank 001, 006-9)',
         playerTitle: '2. 玩家名稱 (Player Name)', playerPlaceholder: '輸入玩家名稱（空格自動轉 _ ）', previewLabel: '格式化預覽：',
@@ -1265,10 +1264,10 @@
         stModeSelf: '自己 (stats)', stModeAll: '全盟 (stats all)', stModePlayer: '玩家 (pstats)',
         stPlayerTitle: '2. 玩家名稱 (pstats <player>)', stPlayerPlaceholder: '輸入玩家名稱（空格自動轉 _ ）',
         stPreviewLabel: '格式化預覽：', stMailHint: '統計結果預設透過郵件寄送。', stOutTitle: '3. 生成統計指令',
-        bcPrefixTitle: '1. 選擇銀行前綴 (Bank 001, 006-9)', bcMultiHint: '可多選', bcSectionTitle: '2. 選擇操作',
+        bcPrefixTitle: '1. 選擇銀行前綴 (Bank 001, 006-9)', bcMultiHint: '可多選（最多 5 行）', bcSectionTitle: '2. 選擇操作',
         bcSecRelocate: '傳送', bcSecGuild: '換盟', bcSecArena: '特殊戰場', bcSecPos: '位置',
         bcRelocateTitle: '3. 傳送 (relocate)', bcReloRand: '隨機 (rand)', bcReloXy: '座標 (X Y)', bcReloCopy: '複製座標',
-        bcRandPosLabel: '報位置 (9pos chat)', bcRandPosNote: '勾選後第二行加 9pos chat',
+        bcRandPosLabel: '報位置 (pos chat)', bcRandPosNote: '勾選後第二行加 pos chat',
         bcClipLabel: '遊戲內複製座標', bcPasteClipBtn: '讀取剪貼簿',
         bcGuildTitle: '3. 換盟 (guild <tag>)', bcGuildPlaceholder: '聯盟縮寫（區分大小寫，如 52A）',
         bcGuildWarn: '⚠️ 銀行不可為盟主；縮寫須完全相符含大小寫。',
@@ -1305,7 +1304,7 @@
         guideCardTitle: '使用说明',
         guide1: '余额查询：<span class="code-inline">bal</span> 查自身、<span class="code-inline">adminbal</span> 查银行（可加 <span class="code-inline">chat</span>）、<span class="code-inline">adminbal player_name</span> 查玩家。',
         guide2: '礼物统计（打怪与买礼包）：<span class="code-inline">008</span> 一天重置、<span class="code-inline">009</span> 一周重置；支持 <span class="code-inline">stats</span>、<span class="code-inline">stats all</span>、<span class="code-inline">pstats &lt;player&gt;</span>。',
-        guide3: '操控银行：支持传送（随机可勾选“报位置”带出 <span class="code-inline">9pos chat</span>）、换盟、特殊战场与多选银行 <span class="code-inline">pos</span>（可加 <span class="code-inline">chat</span>）。',
+        guide3: '操控银行为单选传送；换盟、特殊战场与位置（<span class="code-inline">pos</span>）均支持多选银行（最多 5 行），随机传送可勾选“报位置”带出 <span class="code-inline">&lt;前缀&gt;pos chat</span>。',
         guide4: '头衔管理：<span class="code-inline">addtitle Player_name Type</span> 与 <span class="code-inline">deltitle Type</span>，默认前缀 <span class="code-inline">009</span>、指令 <span class="code-inline">Type</span> 固定简体中文；参考图放 <span class="code-inline">assets/titles-cn.png</span>。',
         bankTitle: '1. 选择银行前缀 (Bank 001, 006-9)',
         playerTitle: '2. 玩家名称 (Player Name)', playerPlaceholder: '输入玩家名称（空格自动转 _ ）', previewLabel: '格式化预览：',
@@ -1329,10 +1328,10 @@
         stModeSelf: '自己 (stats)', stModeAll: '全盟 (stats all)', stModePlayer: '玩家 (pstats)',
         stPlayerTitle: '2. 玩家名称 (pstats <player>)', stPlayerPlaceholder: '输入玩家名称（空格自动转 _ ）',
         stPreviewLabel: '格式化预览：', stMailHint: '统计结果默认通过邮件寄送。', stOutTitle: '3. 生成统计指令',
-        bcPrefixTitle: '1. 选择银行前缀 (Bank 001, 006-9)', bcMultiHint: '可多选', bcSectionTitle: '2. 选择操作',
+        bcPrefixTitle: '1. 选择银行前缀 (Bank 001, 006-9)', bcMultiHint: '可多选（最多 5 行）', bcSectionTitle: '2. 选择操作',
         bcSecRelocate: '传送', bcSecGuild: '换盟', bcSecArena: '特殊战场', bcSecPos: '位置',
         bcRelocateTitle: '3. 传送 (relocate)', bcReloRand: '随机 (rand)', bcReloXy: '坐标 (X Y)', bcReloCopy: '复制坐标',
-        bcRandPosLabel: '报位置 (9pos chat)', bcRandPosNote: '勾选后第二行加 9pos chat',
+        bcRandPosLabel: '报位置 (pos chat)', bcRandPosNote: '勾选后第二行加 pos chat',
         bcClipLabel: '游戏内复制坐标', bcPasteClipBtn: '读取剪贴簿',
         bcGuildTitle: '3. 换盟 (guild <tag>)', bcGuildPlaceholder: '联盟缩写（区分大小写，如 52A）',
         bcGuildWarn: '⚠️ 银行不可为盟主；缩写须完全相符含大小写。',
@@ -1369,7 +1368,7 @@
         guideCardTitle: 'How to Use',
         guide1: 'Balance: <span class="code-inline">bal</span> for self, <span class="code-inline">adminbal</span> for bank (optional <span class="code-inline">chat</span>), <span class="code-inline">adminbal player_name</span> for player.',
         guide2: 'Gift stats (hunts &amp; purchases): <span class="code-inline">008</span> daily reset, <span class="code-inline">009</span> weekly reset; <span class="code-inline">stats</span>, <span class="code-inline">stats all</span>, <span class="code-inline">pstats &lt;player&gt;</span>.',
-        guide3: 'Bank Control: Relocate (random can include <span class="code-inline">9pos chat</span>), Guild, Special Arena, and multi-bank <span class="code-inline">pos</span> (optional <span class="code-inline">chat</span>).',
+        guide3: 'Bank Control: Single bank for Relocate; multi-bank (up to 5 lines) for Guild, Special Arena, and <span class="code-inline">pos</span>; random relocate can append <span class="code-inline">&lt;prefix&gt;pos chat</span>.',
         guide4: 'Titles: <span class="code-inline">addtitle Player_name Type</span> &amp; <span class="code-inline">deltitle Type</span> (default <span class="code-inline">009</span>, Simplified Chinese <span class="code-inline">Type</span>); save image at <span class="code-inline">assets/titles-en.png</span>.',
         bankTitle: '1. Select Bank Prefix (Bank 001, 006-9)',
         playerTitle: '2. Player Name', playerPlaceholder: 'Enter player name (spaces become _ )', previewLabel: 'Formatted: ',
@@ -1393,10 +1392,10 @@
         stModeSelf: 'Self (stats)', stModeAll: 'Guild (stats all)', stModePlayer: 'Player (pstats)',
         stPlayerTitle: '2. Player Name (pstats <player>)', stPlayerPlaceholder: 'Enter player name (spaces become _ )',
         stPreviewLabel: 'Formatted: ', stMailHint: 'Sent via mail by default.', stOutTitle: '3. Generated Stats Command',
-        bcPrefixTitle: '1. Select Bank Prefix (Bank 001, 006-9)', bcMultiHint: 'Multi-select', bcSectionTitle: '2. Select Action',
+        bcPrefixTitle: '1. Select Bank Prefix (Bank 001, 006-9)', bcMultiHint: 'Multi-select (max 5)', bcSectionTitle: '2. Select Action',
         bcSecRelocate: 'Relocate', bcSecGuild: 'Guild', bcSecArena: 'Special Arena', bcSecPos: 'Position',
         bcRelocateTitle: '3. Relocate (relocate)', bcReloRand: 'Random (rand)', bcReloXy: 'Coords (X Y)', bcReloCopy: 'Copied Coords',
-        bcRandPosLabel: 'Report Pos (9pos chat)', bcRandPosNote: 'Adds 9pos chat on line 2',
+        bcRandPosLabel: 'Report Pos (pos chat)', bcRandPosNote: 'Adds <prefix>pos chat on line 2',
         bcClipLabel: 'In-game copied coords', bcPasteClipBtn: 'Read Clipboard',
         bcGuildTitle: '3. Guild Swap (guild <tag>)', bcGuildPlaceholder: 'Guild tag (case-sensitive, e.g. 52A)',
         bcGuildWarn: '⚠️ Bank cannot be guild leader; tag must match case.',
@@ -1471,8 +1470,8 @@
       bcMultiHint: document.getElementById('t_bcMultiHint'),
       bcPrefixSingleGroup: document.getElementById('bcPrefixSingleGroup'),
       bcPrefixMultiGroup: document.getElementById('bcPrefixMultiGroup'),
-      bcPosBankChks: Array.from(document.querySelectorAll('.bc-pos-bank-chk')),
-      bcPosTags: Array.from(document.querySelectorAll('[data-pos-tag]')),
+      bcMultiBankChks: Array.from(document.querySelectorAll('.bc-multi-bank-chk')),
+      bcTags: Array.from(document.querySelectorAll('[data-bc-tag]')),
       bcPrefixRadios: Array.from(document.querySelectorAll('input[name="bcPrefix"]')),
       bcSectionRadios: Array.from(document.querySelectorAll('input[name="bcSection"]')),
       bcRelocateCard: document.getElementById('bcRelocateCard'),
@@ -1762,7 +1761,7 @@
           stMode: (dom.stModeRadios.find(r => r.checked) || {}).value || 'self',
           stPlayerName: dom.stPlayerInput.value,
           bcPrefix: (dom.bcPrefixRadios.find(r => r.checked) || {}).value || '9',
-          bcPosBanks: dom.bcPosBankChks.filter(c => c.checked).map(c => c.value),
+          bcMultiBanks: dom.bcMultiBankChks.filter(c => c.checked).map(c => c.value),
           bcSection: (dom.bcSectionRadios.find(r => r.checked) || {}).value || 'relocate',
           bcReloMode: (dom.bcReloModeRadios.find(r => r.checked) || {}).value || 'rand',
           bcRandPos: dom.bcRandPosChk.checked,
@@ -1832,7 +1831,8 @@
         if (typeof s.stPlayerName === 'string') dom.stPlayerInput.value = s.stPlayerName;
 
         if (s.bcPrefix) setRadioByValue(dom.bcPrefixRadios, s.bcPrefix);
-        if (Array.isArray(s.bcPosBanks)) dom.bcPosBankChks.forEach(c => { c.checked = s.bcPosBanks.includes(c.value); });
+        const multiBanks = Array.isArray(s.bcMultiBanks) ? s.bcMultiBanks : (Array.isArray(s.bcPosBanks) ? s.bcPosBanks : null);
+        if (multiBanks) dom.bcMultiBankChks.forEach(c => { c.checked = multiBanks.includes(c.value); });
         if (s.bcSection) setRadioByValue(dom.bcSectionRadios, s.bcSection);
         if (s.bcReloMode) setRadioByValue(dom.bcReloModeRadios, s.bcReloMode);
         if (typeof s.bcRandPos === 'boolean') dom.bcRandPosChk.checked = s.bcRandPos;
@@ -1848,7 +1848,9 @@
         if (s.tiPrefix) setRadioByValue(dom.tiPrefixRadios, s.tiPrefix);
         if (s.tiAct) setRadioByValue(dom.tiActRadios, s.tiAct);
         if (typeof s.tiPlayerName === 'string') dom.tiPlayerInput.value = s.tiPlayerName;
-        if (typeof s.tiType === 'string') dom.tiTypeInput.value = s.tiType;
+        if (typeof s.tiType === 'string') {
+          dom.tiTypeInput.value = s.tiType === '银行9' ? DEFAULT_TITLE_CN : s.tiType;
+        }
 
         dom.chkAll.checked = getRows().every(r => r.querySelector('.rss-chk').checked);
       } catch (_) {}
@@ -1984,37 +1986,59 @@
       dom.stLineCount.textContent = `1 / ${MAX_LINES}${I18N[currentLang].lineSuffix}`;
     }
 
+    function buildBankControlCommandForPrefix(prefix, section, context) {
+      if (section === 'pos') {
+        return context.posWithChat ? `${prefix}pos chat` : `${prefix}pos`;
+      }
+      if (section === 'guild') {
+        return `${prefix}guild ${context.guildTag}`;
+      }
+      if (section === 'arena') {
+        if (context.isJoinca) {
+          return context.caForce ? `${prefix}joinca ${context.arenaNum} f` : `${prefix}joinca ${context.arenaNum}`;
+        }
+        return `${prefix}${context.arenaAct}`;
+      }
+      return '';
+    }
+
     function syncBankControlCommands() {
       const prefix = (dom.bcPrefixRadios.find(r => r.checked) || {}).value || '9';
       const section = (dom.bcSectionRadios.find(r => r.checked) || {}).value || 'relocate';
-      const isPosSection = section === 'pos';
+      const isMultiBankSection = section !== 'relocate';
       const posWithChat = dom.bcPosChatChk.checked;
+      const guildTag = (dom.bcGuildTag.value || '52A').trim() || '52A';
+      const arenaAct = (dom.bcArenaActRadios.find(r => r.checked) || {}).value || 'joiningvg';
+      const isJoinca = arenaAct === 'joinca';
 
-      dom.bcMultiHint.style.display = isPosSection ? 'inline' : 'none';
-      dom.bcPrefixSingleGroup.style.display = isPosSection ? 'none' : 'grid';
-      dom.bcPrefixMultiGroup.style.display = isPosSection ? 'grid' : 'none';
+      dom.bcCaArenaNum.disabled = !isJoinca;
+      dom.bcCaForceChk.disabled = !isJoinca;
+      const arenaNum = clampChaosArenaNum(dom.bcCaArenaNum.value);
+      if (dom.bcCaArenaNum.value !== '' && String(parseInt(dom.bcCaArenaNum.value, 10)) !== String(arenaNum)) {
+        dom.bcCaArenaNum.value = String(arenaNum);
+      }
 
-      dom.bcPosTags.forEach(tag => {
-        tag.textContent = posWithChat ? `${tag.dataset.posTag}pos chat` : `${tag.dataset.posTag}pos`;
-      });
+      dom.bcMultiHint.style.display = isMultiBankSection ? 'inline' : 'none';
+      dom.bcPrefixSingleGroup.style.display = isMultiBankSection ? 'none' : 'grid';
+      dom.bcPrefixMultiGroup.style.display = isMultiBankSection ? 'grid' : 'none';
 
       dom.bcRelocateCard.style.display = section === 'relocate' ? 'block' : 'none';
       dom.bcGuildCard.style.display = section === 'guild' ? 'block' : 'none';
       dom.bcArenaCard.style.display = section === 'arena' ? 'block' : 'none';
-      dom.bcPosCard.style.display = isPosSection ? 'block' : 'none';
+      dom.bcPosCard.style.display = section === 'pos' ? 'block' : 'none';
 
-      if (isPosSection) {
-        const lines = [];
-        dom.bcPosBankChks.forEach(chk => {
-          if (chk.checked && lines.length < MAX_LINES) {
-            lines.push(posWithChat ? `${chk.value}pos chat` : `${chk.value}pos`);
-          }
-        });
-        dom.bcOutputBox.value = lines.join('\n');
-        dom.bcOutputBox.style.minHeight = lines.length > 1 ? '118px' : '74px';
-        dom.bcLineCount.textContent = `${lines.length} / ${MAX_LINES}${I18N[currentLang].lineSuffix}`;
-        return;
-      }
+      const ctx = {
+        posWithChat,
+        guildTag,
+        arenaAct,
+        isJoinca,
+        arenaNum,
+        caForce: dom.bcCaForceChk.checked
+      };
+
+      dom.bcTags.forEach(tag => {
+        tag.textContent = buildBankControlCommandForPrefix(tag.dataset.bcTag, section, ctx);
+      });
 
       if (section === 'relocate') {
         const reloMode = (dom.bcReloModeRadios.find(r => r.checked) || {}).value || 'rand';
@@ -2027,7 +2051,7 @@
         const lines = [];
         if (reloMode === 'rand') {
           lines.push(`${prefix}relocate rand`);
-          if (dom.bcRandPosChk.checked) lines.push('9pos chat');
+          if (dom.bcRandPosChk.checked) lines.push(`${prefix}pos chat`);
         } else if (reloMode === 'xy') {
           lines.push(`${prefix}relocate ${(dom.bcCoordX.value || '200').trim()} ${(dom.bcCoordY.value || '254').trim()}`);
         } else {
@@ -2040,29 +2064,16 @@
         return;
       }
 
-      dom.bcOutputBox.style.minHeight = '74px';
-      let singleCmd = '';
-      if (section === 'guild') {
-        singleCmd = `${prefix}guild ${(dom.bcGuildTag.value || '52A').trim() || '52A'}`;
-      } else {
-        const arenaAct = (dom.bcArenaActRadios.find(r => r.checked) || {}).value || 'joiningvg';
-        const isJoinca = arenaAct === 'joinca';
-        dom.bcCaArenaNum.disabled = !isJoinca;
-        dom.bcCaForceChk.disabled = !isJoinca;
-
-        if (isJoinca) {
-          const arenaNum = clampChaosArenaNum(dom.bcCaArenaNum.value);
-          if (dom.bcCaArenaNum.value !== '' && String(parseInt(dom.bcCaArenaNum.value, 10)) !== String(arenaNum)) {
-            dom.bcCaArenaNum.value = String(arenaNum);
-          }
-          singleCmd = dom.bcCaForceChk.checked ? `${prefix}joinca ${arenaNum} f` : `${prefix}joinca ${arenaNum}`;
-        } else {
-          singleCmd = `${prefix}${arenaAct}`;
+      const lines = [];
+      dom.bcMultiBankChks.forEach(chk => {
+        if (chk.checked && lines.length < MAX_LINES) {
+          lines.push(buildBankControlCommandForPrefix(chk.value, section, ctx));
         }
-      }
+      });
 
-      dom.bcOutputBox.value = singleCmd;
-      dom.bcLineCount.textContent = I18N[currentLang].singleLineCount;
+      dom.bcOutputBox.value = lines.join('\n');
+      dom.bcOutputBox.style.minHeight = lines.length > 1 ? '118px' : '74px';
+      dom.bcLineCount.textContent = `${lines.length} / ${MAX_LINES}${I18N[currentLang].lineSuffix}`;
     }
 
     function syncTitleCommands() {
@@ -2182,7 +2193,7 @@
        ...dom.fPrefixRadios, ...dom.fCatRadios, ...dom.fScopeRadios, ...dom.fTypeRadios, ...dom.fLvRadios,
        dom.fChatChk, dom.fUseCountChk,
        ...dom.stPrefixRadios, ...dom.stModeRadios,
-       ...dom.bcPrefixRadios, ...dom.bcPosBankChks, ...dom.bcSectionRadios, ...dom.bcReloModeRadios,
+       ...dom.bcPrefixRadios, ...dom.bcMultiBankChks, ...dom.bcSectionRadios, ...dom.bcReloModeRadios,
        dom.bcRandPosChk, ...dom.bcArenaActRadios, dom.bcCaForceChk, dom.bcPosChatChk,
        ...dom.tiPrefixRadios, ...dom.tiActRadios].forEach(el => el.addEventListener('change', syncAll));
 
