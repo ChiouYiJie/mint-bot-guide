@@ -6,12 +6,18 @@
   <title>Mint Bot 指令工具</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html {
+      overflow-y: scroll;
+      overflow-x: hidden;
+      scrollbar-gutter: stable;
+    }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang TC", "Microsoft JhengHei", sans-serif;
       background: #f2f4f7;
       color: #1f2329;
       padding: 12px;
       line-height: 1.45;
+      overflow-x: hidden;
     }
     .container { max-width: 480px; margin: 0 auto; }
     .top-bar {
@@ -649,7 +655,7 @@
       <ul class="guide-list">
         <li id="t_guide1">餘額查詢：<span class="code-inline">bal</span> 查自身、<span class="code-inline">adminbal</span> 查銀行（可加 <span class="code-inline">chat</span>）、<span class="code-inline">adminbal player_name</span> 查玩家。</li>
         <li id="t_guide2">禮物統計（打怪與買禮包）：<span class="code-inline">008</span> 一天重置、<span class="code-inline">009</span> 一週重置；支援 <span class="code-inline">stats</span>、<span class="code-inline">stats all</span>、<span class="code-inline">pstats &lt;player&gt;</span>。</li>
-        <li id="t_guide3">操控銀行：傳送為單選；換盟、特殊戰場與位置（<span class="code-inline">pos</span>）皆支援多選銀行（最多 5 行），隨機傳送可勾選「報位置」帶出 <span class="code-inline">&lt;前綴&gt;pos chat</span>。</li>
+        <li id="t_guide3">操控銀行：傳送為單選；換盟、特殊戰場與位置（<span class="code-inline">pos</span>）皆支援多選銀行（最多 5 個），隨機傳送可勾選「報位置」帶出 <span class="code-inline">&lt;前綴&gt;pos chat</span>。</li>
         <li id="t_guide4">頭銜管理：<span class="code-inline">addtitle Player_name Type</span> 與 <span class="code-inline">deltitle Type</span>，預設前綴 <span class="code-inline">009</span>、指令 <span class="code-inline">Type</span> 固定簡體中文；參考圖放 <span class="code-inline">assets/titles-tw.png</span>。</li>
       </ul>
     </div>
@@ -771,8 +777,8 @@
   <section id="view-query" class="view-section">
     <div class="card" id="qBanksCard">
       <div class="section-title">
-        <span id="t_qBanksTitle">1. 選擇銀行（可多選）</span>
-        <span style="font-size:12px;color:#8f959e;font-weight:400;" id="t_qMaxHint">最多 5 行</span>
+        <span id="t_qBanksTitle">1. 選擇銀行（最多 5 個）</span>
+        <span style="font-size:12px;color:#8f959e;font-weight:400;" id="t_qMaxHint">最多 5 個</span>
       </div>
       <div class="multi-bank-grid">
         <label class="multi-bank-box"><span class="chk-label"><input type="checkbox" class="q-bank-chk" value="1"><span>Bank 001</span></span><span class="bank-prefix-tag" data-bank-tag="1">1bal</span></label>
@@ -953,7 +959,7 @@
     <div class="card">
       <div class="section-title">
         <span id="t_bcPrefixTitle">1. 選擇銀行前綴 (Bank 001, 005-9)</span>
-        <span style="font-size:12px;color:#07c160;font-weight:600;display:none;" id="t_bcMultiHint">可多選（最多 5 行）</span>
+        <span style="font-size:12px;color:#07c160;font-weight:600;display:none;" id="t_bcMultiHint">最多 5 個</span>
       </div>
 
       <div class="prefix-6-group" id="bcPrefixSingleGroup">
@@ -1155,9 +1161,10 @@
 
 <script>
   (() => {
-    const STORAGE_KEY = 'mint_bot_cmd_tool_v42';
+    const STORAGE_KEY = 'mint_bot_cmd_tool_v43';
     const STEP_UNIT = 100;
     const MAX_LINES = 5;
+    const MAX_SELECTED_BANKS = 5;
     const DEFAULT_PLAYER_NAME = 'Player_Name';
     const DEFAULT_TITLE_CN = '国王礼官';
 
@@ -1246,14 +1253,14 @@
         guideCardTitle: '使用說明',
         guide1: '餘額查詢：<span class="code-inline">bal</span> 查自身、<span class="code-inline">adminbal</span> 查銀行（可加 <span class="code-inline">chat</span>）、<span class="code-inline">adminbal player_name</span> 查玩家。',
         guide2: '禮物統計（打怪與買禮包）：<span class="code-inline">008</span> 一天重置、<span class="code-inline">009</span> 一週重置；支援 <span class="code-inline">stats</span>、<span class="code-inline">stats all</span>、<span class="code-inline">pstats &lt;player&gt;</span>。',
-        guide3: '操控銀行：傳送為單選；換盟、特殊戰場與位置（<span class="code-inline">pos</span>）皆支援多選銀行（最多 5 行），隨機傳送可勾選「報位置」帶出 <span class="code-inline">&lt;前綴&gt;pos chat</span>。',
+        guide3: '操控銀行：傳送為單選；換盟、特殊戰場與位置（<span class="code-inline">pos</span>）皆支援多選銀行（最多 5 個），隨機傳送可勾選「報位置」帶出 <span class="code-inline">&lt;前綴&gt;pos chat</span>。',
         guide4: '頭銜管理：<span class="code-inline">addtitle Player_name Type</span> 與 <span class="code-inline">deltitle Type</span>，預設前綴 <span class="code-inline">009</span>、指令 <span class="code-inline">Type</span> 固定簡體中文；參考圖放 <span class="code-inline">assets/titles-tw.png</span>。',
         bankTitle: '1. 選擇銀行前綴 (Bank 001, 005-9)',
         playerTitle: '2. 玩家名稱 (Player Name)', playerPlaceholder: '輸入玩家名稱（空格自動轉 _ ）', previewLabel: '格式化預覽：',
         rssTitle: '3. 資源類型與數量', stepHint: '▲▼ ±100', allLabel: 'All',
         food: 'Food (糧食)', stone: 'Stone (石頭)', wood: 'Wood (木材)', ore: 'Ore (鐵礦)', gold: 'Gold (金幣)',
         outTitle: '4. 生成指令',
-        qBanksTitle: '1. 選擇銀行（可多選）', qMaxHint: '最多 5 行', qModeTitle: '查詢對象',
+        qBanksTitle: '1. 選擇銀行（最多 5 個）', qMaxHint: '最多 5 個', qModeTitle: '查詢對象',
         qModeSelf: '自身 (bal)', qModeBank: '銀行 (adminbal)', qModePlayer: '玩家 (adminbal)',
         qPlayerTitle: '2. 玩家名稱 (adminbal player_name)', qPlayerPlaceholder: '輸入玩家名稱（空格自動轉 _ ）', qPreviewLabel: '格式化預覽：',
         qChatLabel: '發在聯盟聊天中 (chat)', qChatNote: '僅銀行查詢可用', qOutTitle: '3. 生成查詢指令',
@@ -1270,7 +1277,7 @@
         stModeSelf: '自己 (stats)', stModeAll: '全盟 (stats all)', stModePlayer: '玩家 (pstats)',
         stPlayerTitle: '2. 玩家名稱 (pstats <player>)', stPlayerPlaceholder: '輸入玩家名稱（空格自動轉 _ ）',
         stPreviewLabel: '格式化預覽：', stMailHint: '統計結果預設透過郵件寄送。', stOutTitle: '3. 生成統計指令',
-        bcPrefixTitle: '1. 選擇銀行前綴 (Bank 001, 005-9)', bcMultiHint: '可多選（最多 5 行）', bcSectionTitle: '2. 選擇操作',
+        bcPrefixTitle: '1. 選擇銀行前綴 (Bank 001, 005-9)', bcMultiHint: '最多 5 個', bcSectionTitle: '2. 選擇操作',
         bcSecRelocate: '傳送', bcSecGuild: '換盟', bcSecArena: '特殊戰場', bcSecPos: '位置',
         bcRelocateTitle: '3. 傳送 (relocate)', bcReloRand: '隨機 (rand)', bcReloXy: '座標 (X Y)', bcReloCopy: '複製座標',
         bcRandPosLabel: '報位置 (pos chat)', bcRandPosNote: '勾選後第二行加 pos chat',
@@ -1310,14 +1317,14 @@
         guideCardTitle: '使用说明',
         guide1: '余额查询：<span class="code-inline">bal</span> 查自身、<span class="code-inline">adminbal</span> 查银行（可加 <span class="code-inline">chat</span>）、<span class="code-inline">adminbal player_name</span> 查玩家。',
         guide2: '礼物统计（打怪与买礼包）：<span class="code-inline">008</span> 一天重置、<span class="code-inline">009</span> 一周重置；支持 <span class="code-inline">stats</span>、<span class="code-inline">stats all</span>、<span class="code-inline">pstats &lt;player&gt;</span>。',
-        guide3: '操控银行：传送为单选；换盟、特殊战场与位置（<span class="code-inline">pos</span>）均支持多选银行（最多 5 行），随机传送可勾选“报位置”带出 <span class="code-inline">&lt;前缀&gt;pos chat</span>。',
+        guide3: '操控银行：传送为单选；换盟、特殊战场与位置（<span class="code-inline">pos</span>）均支持多选银行（最多 5 个），随机传送可勾选“报位置”带出 <span class="code-inline">&lt;前缀&gt;pos chat</span>。',
         guide4: '头衔管理：<span class="code-inline">addtitle Player_name Type</span> 与 <span class="code-inline">deltitle Type</span>，默认前缀 <span class="code-inline">009</span>、指令 <span class="code-inline">Type</span> 固定简体中文；参考图放 <span class="code-inline">assets/titles-cn.png</span>。',
         bankTitle: '1. 选择银行前缀 (Bank 001, 005-9)',
         playerTitle: '2. 玩家名称 (Player Name)', playerPlaceholder: '输入玩家名称（空格自动转 _ ）', previewLabel: '格式化预览：',
         rssTitle: '3. 资源类型与数量', stepHint: '▲▼ ±100', allLabel: 'All',
         food: 'Food (粮食)', stone: 'Stone (石头)', wood: 'Wood (木材)', ore: 'Ore (铁矿)', gold: 'Gold (金币)',
         outTitle: '4. 生成指令',
-        qBanksTitle: '1. 选择银行（可多选）', qMaxHint: '最多 5 行', qModeTitle: '查询对象',
+        qBanksTitle: '1. 选择银行（最多 5 个）', qMaxHint: '最多 5 个', qModeTitle: '查询对象',
         qModeSelf: '自身 (bal)', qModeBank: '银行 (adminbal)', qModePlayer: '玩家 (adminbal)',
         qPlayerTitle: '2. 玩家名称 (adminbal player_name)', qPlayerPlaceholder: '输入玩家名称（空格自动转 _ ）', qPreviewLabel: '格式化预览：',
         qChatLabel: '发在联盟聊天中 (chat)', qChatNote: '仅银行查询可用', qOutTitle: '3. 生成查询指令',
@@ -1334,7 +1341,7 @@
         stModeSelf: '自己 (stats)', stModeAll: '全盟 (stats all)', stModePlayer: '玩家 (pstats)',
         stPlayerTitle: '2. 玩家名称 (pstats <player>)', stPlayerPlaceholder: '输入玩家名称（空格自动转 _ ）',
         stPreviewLabel: '格式化预览：', stMailHint: '统计结果默认通过邮件寄送。', stOutTitle: '3. 生成统计指令',
-        bcPrefixTitle: '1. 选择银行前缀 (Bank 001, 005-9)', bcMultiHint: '可多选（最多 5 行）', bcSectionTitle: '2. 选择操作',
+        bcPrefixTitle: '1. 选择银行前缀 (Bank 001, 005-9)', bcMultiHint: '最多 5 个', bcSectionTitle: '2. 选择操作',
         bcSecRelocate: '传送', bcSecGuild: '换盟', bcSecArena: '特殊战场', bcSecPos: '位置',
         bcRelocateTitle: '3. 传送 (relocate)', bcReloRand: '随机 (rand)', bcReloXy: '坐标 (X Y)', bcReloCopy: '复制坐标',
         bcRandPosLabel: '报位置 (pos chat)', bcRandPosNote: '勾选后第二行加 pos chat',
@@ -1374,14 +1381,14 @@
         guideCardTitle: 'How to Use',
         guide1: 'Balance: <span class="code-inline">bal</span> for self, <span class="code-inline">adminbal</span> for bank (optional <span class="code-inline">chat</span>), <span class="code-inline">adminbal player_name</span> for player.',
         guide2: 'Gift stats (hunts &amp; purchases): <span class="code-inline">008</span> daily reset, <span class="code-inline">009</span> weekly reset; <span class="code-inline">stats</span>, <span class="code-inline">stats all</span>, <span class="code-inline">pstats &lt;player&gt;</span>.',
-        guide3: 'Bank Control: Single bank for Relocate; multi-bank (up to 5 lines) for Guild, Special Arena, and <span class="code-inline">pos</span>; random relocate can append <span class="code-inline">&lt;prefix&gt;pos chat</span>.',
+        guide3: 'Bank Control: Single bank for Relocate; multi-bank (up to 5) for Guild, Special Arena, and <span class="code-inline">pos</span>; random relocate can append <span class="code-inline">&lt;prefix&gt;pos chat</span>.',
         guide4: 'Titles: <span class="code-inline">addtitle Player_name Type</span> &amp; <span class="code-inline">deltitle Type</span> (default <span class="code-inline">009</span>, Simplified Chinese <span class="code-inline">Type</span>); save image at <span class="code-inline">assets/titles-en.png</span>.',
         bankTitle: '1. Select Bank Prefix (Bank 001, 005-9)',
         playerTitle: '2. Player Name', playerPlaceholder: 'Enter player name (spaces become _ )', previewLabel: 'Formatted: ',
         rssTitle: '3. Resource Type & Amount', stepHint: '▲▼ ±100', allLabel: 'All',
         food: 'Food', stone: 'Stone', wood: 'Wood', ore: 'Ore', gold: 'Gold',
         outTitle: '4. Generated Commands',
-        qBanksTitle: '1. Select Banks', qMaxHint: 'Max 5 lines', qModeTitle: 'Query Target',
+        qBanksTitle: '1. Select Banks (Max 5)', qMaxHint: 'Max 5', qModeTitle: 'Query Target',
         qModeSelf: 'Self (bal)', qModeBank: 'Bank (adminbal)', qModePlayer: 'Player (adminbal)',
         qPlayerTitle: '2. Player Name (adminbal player_name)', qPlayerPlaceholder: 'Enter player name (spaces become _ )', qPreviewLabel: 'Formatted: ',
         qChatLabel: 'Post in guild chat (chat)', qChatNote: 'Bank query only', qOutTitle: '3. Generated Balance Commands',
@@ -1398,7 +1405,7 @@
         stModeSelf: 'Self (stats)', stModeAll: 'Guild (stats all)', stModePlayer: 'Player (pstats)',
         stPlayerTitle: '2. Player Name (pstats <player>)', stPlayerPlaceholder: 'Enter player name (spaces become _ )',
         stPreviewLabel: 'Formatted: ', stMailHint: 'Sent via mail by default.', stOutTitle: '3. Generated Stats Command',
-        bcPrefixTitle: '1. Select Bank Prefix (Bank 001, 005-9)', bcMultiHint: 'Multi-select (max 5)', bcSectionTitle: '2. Select Action',
+        bcPrefixTitle: '1. Select Bank Prefix (Bank 001, 005-9)', bcMultiHint: 'Max 5', bcSectionTitle: '2. Select Action',
         bcSecRelocate: 'Relocate', bcSecGuild: 'Guild', bcSecArena: 'Special Arena', bcSecPos: 'Position',
         bcRelocateTitle: '3. Relocate (relocate)', bcReloRand: 'Random (rand)', bcReloXy: 'Coords (X Y)', bcReloCopy: 'Copied Coords',
         bcRandPosLabel: 'Report Pos (pos chat)', bcRandPosNote: 'Adds <prefix>pos chat on line 2',
@@ -1526,6 +1533,19 @@
     let currentView = 'guide';
     const copyTimers = {};
     let clipBtnTimer = null;
+
+    function enforceMaxBankSelection(checkboxes, changedEl) {
+      const checked = checkboxes.filter(c => c.checked);
+      if (checked.length > MAX_SELECTED_BANKS) {
+        if (changedEl && changedEl.checked) {
+          changedEl.checked = false;
+        } else {
+          for (let i = MAX_SELECTED_BANKS; i < checked.length; i++) {
+            checked[i].checked = false;
+          }
+        }
+      }
+    }
 
     function setTabLabel(tabEl, text) {
       if (!tabEl) return;
@@ -1749,7 +1769,7 @@
           bank: (dom.bankRadios.find(r => r.checked) || {}).value || '1',
           playerName: dom.playerInput.value,
           rss,
-          qBanks: dom.qBankChks.filter(c => c.checked).map(c => c.value),
+          qBanks: dom.qBankChks.filter(c => c.checked).slice(0, MAX_SELECTED_BANKS).map(c => c.value),
           qMode: (dom.qModeRadios.find(r => r.checked) || {}).value || 'self',
           qPlayerName: dom.qPlayerInput.value,
           qChat: dom.qChatChk.checked,
@@ -1767,7 +1787,7 @@
           stMode: (dom.stModeRadios.find(r => r.checked) || {}).value || 'self',
           stPlayerName: dom.stPlayerInput.value,
           bcPrefix: (dom.bcPrefixRadios.find(r => r.checked) || {}).value || '9',
-          bcMultiBanks: dom.bcMultiBankChks.filter(c => c.checked).map(c => c.value),
+          bcMultiBanks: dom.bcMultiBankChks.filter(c => c.checked).slice(0, MAX_SELECTED_BANKS).map(c => c.value),
           bcSection: (dom.bcSectionRadios.find(r => r.checked) || {}).value || 'relocate',
           bcReloMode: (dom.bcReloModeRadios.find(r => r.checked) || {}).value || 'rand',
           bcRandPos: dom.bcRandPosChk.checked,
@@ -1813,7 +1833,10 @@
             }
           });
         }
-        if (Array.isArray(s.qBanks)) dom.qBankChks.forEach(c => { c.checked = s.qBanks.includes(c.value); });
+        if (Array.isArray(s.qBanks)) {
+          const limitedQ = s.qBanks.slice(0, MAX_SELECTED_BANKS);
+          dom.qBankChks.forEach(c => { c.checked = limitedQ.includes(c.value); });
+        }
         if (s.qMode) setRadioByValue(dom.qModeRadios, s.qMode);
         if (typeof s.qPlayerName === 'string') dom.qPlayerInput.value = s.qPlayerName;
         if (typeof s.qChat === 'boolean') dom.qChatChk.checked = s.qChat;
@@ -1838,7 +1861,10 @@
 
         if (s.bcPrefix) setRadioByValue(dom.bcPrefixRadios, s.bcPrefix);
         const multiBanks = Array.isArray(s.bcMultiBanks) ? s.bcMultiBanks : (Array.isArray(s.bcPosBanks) ? s.bcPosBanks : null);
-        if (multiBanks) dom.bcMultiBankChks.forEach(c => { c.checked = multiBanks.includes(c.value); });
+        if (multiBanks) {
+          const limitedBc = multiBanks.slice(0, MAX_SELECTED_BANKS);
+          dom.bcMultiBankChks.forEach(c => { c.checked = limitedBc.includes(c.value); });
+        }
         if (s.bcSection) setRadioByValue(dom.bcSectionRadios, s.bcSection);
         if (s.bcReloMode) setRadioByValue(dom.bcReloModeRadios, s.bcReloMode);
         if (typeof s.bcRandPos === 'boolean') dom.bcRandPosChk.checked = s.bcRandPos;
@@ -1884,6 +1910,7 @@
     }
 
     function syncQueryCommands() {
+      enforceMaxBankSelection(dom.qBankChks);
       const qMode = (dom.qModeRadios.find(r => r.checked) || {}).value || 'self';
       const isPlayerMode = qMode === 'player';
       const isBankMode = qMode === 'bank';
@@ -1901,7 +1928,7 @@
 
       const lines = [];
       dom.qBankChks.forEach(chk => {
-        if (chk.checked && lines.length < MAX_LINES) {
+        if (chk.checked && lines.length < MAX_SELECTED_BANKS) {
           const b = chk.value;
           if (qMode === 'self') lines.push(`${b}bal`);
           else if (qMode === 'bank') lines.push(useChat ? `${b}adminbal chat` : `${b}adminbal`);
@@ -1910,7 +1937,7 @@
       });
 
       dom.qOutputBox.value = lines.join('\n');
-      dom.qLineCount.textContent = `${lines.length} / ${MAX_LINES}${I18N[currentLang].lineSuffix}`;
+      dom.qLineCount.textContent = `${lines.length} / ${MAX_SELECTED_BANKS}${I18N[currentLang].lineSuffix}`;
     }
 
     function sanitizeCount(rawVal) {
@@ -2009,6 +2036,7 @@
     }
 
     function syncBankControlCommands() {
+      enforceMaxBankSelection(dom.bcMultiBankChks);
       const prefix = (dom.bcPrefixRadios.find(r => r.checked) || {}).value || '9';
       const section = (dom.bcSectionRadios.find(r => r.checked) || {}).value || 'relocate';
       const isMultiBankSection = section !== 'relocate';
@@ -2072,14 +2100,14 @@
 
       const lines = [];
       dom.bcMultiBankChks.forEach(chk => {
-        if (chk.checked && lines.length < MAX_LINES) {
+        if (chk.checked && lines.length < MAX_SELECTED_BANKS) {
           lines.push(buildBankControlCommandForPrefix(chk.value, section, ctx));
         }
       });
 
       dom.bcOutputBox.value = lines.join('\n');
       dom.bcOutputBox.style.minHeight = lines.length > 1 ? '118px' : '74px';
-      dom.bcLineCount.textContent = `${lines.length} / ${MAX_LINES}${I18N[currentLang].lineSuffix}`;
+      dom.bcLineCount.textContent = `${lines.length} / ${MAX_SELECTED_BANKS}${I18N[currentLang].lineSuffix}`;
     }
 
     function syncTitleCommands() {
@@ -2195,11 +2223,21 @@
         if (e.target.classList.contains('spin-input')) syncAll();
       });
 
-      [...dom.bankRadios, ...dom.qBankChks, ...dom.qModeRadios, dom.qChatChk,
+      dom.qBankChks.forEach(chk => chk.addEventListener('change', () => {
+        enforceMaxBankSelection(dom.qBankChks, chk);
+        syncAll();
+      }));
+
+      dom.bcMultiBankChks.forEach(chk => chk.addEventListener('change', () => {
+        enforceMaxBankSelection(dom.bcMultiBankChks, chk);
+        syncAll();
+      }));
+
+      [...dom.bankRadios, ...dom.qModeRadios, dom.qChatChk,
        ...dom.fPrefixRadios, ...dom.fCatRadios, ...dom.fScopeRadios, ...dom.fTypeRadios, ...dom.fLvRadios,
        dom.fChatChk, dom.fUseCountChk,
        ...dom.stPrefixRadios, ...dom.stModeRadios,
-       ...dom.bcPrefixRadios, ...dom.bcMultiBankChks, ...dom.bcSectionRadios, ...dom.bcReloModeRadios,
+       ...dom.bcPrefixRadios, ...dom.bcSectionRadios, ...dom.bcReloModeRadios,
        dom.bcRandPosChk, ...dom.bcArenaActRadios, dom.bcCaForceChk, dom.bcPosChatChk,
        ...dom.tiPrefixRadios, ...dom.tiActRadios].forEach(el => el.addEventListener('change', syncAll));
 
